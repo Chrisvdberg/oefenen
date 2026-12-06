@@ -242,10 +242,10 @@ footer p{color:var(--mut);font-size:14px;margin:0;border-top:1px solid var(--lin
 <div class="ctl"><div class="seg" id="s3"><button type="button" data-m="top" aria-pressed="true">y = a(x − p)² + q</button><button type="button" data-m="nul" aria-pressed="false">y = a(x − m)(x − n)</button></div></div>
 <div class="ctl">
 <label class="rng"><span>a</span><input type="range" id="a3" min="-3" max="3" step="0.25" value="1" aria-label="a"><output id="a3o"></output></label>
-<label class="rng" data-f="top"><span>p</span><input type="range" id="p3" min="-6" max="6" step="0.5" value="2" aria-label="p"><output id="p3o"></output></label>
-<label class="rng" data-f="top"><span>q</span><input type="range" id="qq3" min="-8" max="8" step="0.5" value="-3" aria-label="q"><output id="qq3o"></output></label>
-<label class="rng" data-f="nul" hidden><span>m</span><input type="range" id="m3" min="-7" max="7" step="1" value="-2" aria-label="m"><output id="m3o"></output></label>
-<label class="rng" data-f="nul" hidden><span>n</span><input type="range" id="n3" min="-7" max="7" step="1" value="4" aria-label="n"><output id="n3o"></output></label>
+<label class="rng" data-vorm="top"><span>p</span><input type="range" id="p3" min="-6" max="6" step="0.5" value="2" aria-label="p"><output id="p3o"></output></label>
+<label class="rng" data-vorm="top"><span>q</span><input type="range" id="qq3" min="-8" max="8" step="0.5" value="-3" aria-label="q"><output id="qq3o"></output></label>
+<label class="rng" data-vorm="nul" hidden><span>m</span><input type="range" id="m3" min="-7" max="7" step="1" value="-2" aria-label="m"><output id="m3o"></output></label>
+<label class="rng" data-vorm="nul" hidden><span>n</span><input type="range" id="n3" min="-7" max="7" step="1" value="4" aria-label="n"><output id="n3o"></output></label>
 </div>
 <p class="formula" id="f3"></p>
 <div class="read" id="o3"></div>
@@ -539,7 +539,7 @@ const S3 = {m: 'top', a: 1, p: 2, q: -3, mm: -2, n: 4};
 function d3() {
   const {a} = S3;
   $('#a3o').textContent = nf(a); $('#p3o').textContent = nf(S3.p); $('#qq3o').textContent = nf(S3.q); $('#m3o').textContent = nf(S3.mm); $('#n3o').textContent = nf(S3.n);
-  $$('[data-f]').forEach(el => { el.hidden = el.dataset.f !== S3.m; });
+  $$('[data-vorm]').forEach(el => { el.hidden = el.dataset.vorm !== S3.m; });
   if (a === 0) { $('#f3').innerHTML = 'a = 0'; draw($('#g3'), {x: [-8, 8], curves: []}); $('#o3').innerHTML = '<span class="badge">Met a = 0 is er geen parabool. Kies een andere a.</span>'; return; }
   let f, xt, yt, B, C, roots = [], h = '';
   if (S3.m === 'top') {
