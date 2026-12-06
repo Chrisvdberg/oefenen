@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Griekse grammatica</title>
+<meta name="description" content="Griekse grammatica stap voor stap: lezen, lidwoord, naamvallen, verbuigen, voornaamwoorden en werkwoorden. Met tabellen die je zelf bedient en oefeningen die steeds nieuw zijn.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b5fae%27/%3E%3Cpath d=%27M44 22c-2 10-6 22-14 22-6 0-9-5-9-11 0-8 5-13 11-13 7 0 9 9 12 18 1 4 3 6 5 6%27 stroke=%27%23fff%27 stroke-width=%275%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/lexend-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/lexend-latin-700-normal.woff2) format("woff2")}
+
+@font-face{font-family:GrSerif;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/noto-serif-greek-400-normal.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:GrSerif;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/noto-serif-greek-ext-400-normal.woff2) format("woff2");unicode-range:U+1F00-1FFF}
+@font-face{font-family:GrSerif;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/noto-serif-greek-700-normal.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:GrSerif;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/noto-serif-greek-ext-700-normal.woff2) format("woff2");unicode-range:U+1F00-1FFF}
+
+:root{--bg:#fff;--ink:#14202b;--mut:#4a5866;--line:#d3dde7;--paper:#fbfdff;--grid:#e8eff6;--hd:#1b5fae;--acc:#1b5fae;--r1:#d9271c;--r2:#c25f00;--r3:#0a8592;--img:#6b3fd4;--glass:#7eaed6;--hl:#fff2ad;--ok:#137a46;--bad:#c42a20;--okbg:#e3f2ea;--badbg:#fae6e4}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1318);--ink:light-dark(#14202b,#e9eef3);--mut:light-dark(#4a5866,#a3b1be);--line:light-dark(#d3dde7,#2a3642);--paper:light-dark(#fbfdff,#111a22);--grid:light-dark(#e8eff6,#18232d);--hd:light-dark(#1b5fae,#143c69);--acc:light-dark(#1b5fae,#86bbf5);--r1:light-dark(#d9271c,#ff5d4f);--r2:light-dark(#c25f00,#ffb24a);--r3:light-dark(#0a8592,#40cfdb);--img:light-dark(#6b3fd4,#b49cfc);--glass:light-dark(#7eaed6,#5d93c4);--hl:light-dark(#fff2ad,#3a3313);--ok:light-dark(#137a46,#5fd394);--bad:light-dark(#c42a20,#ff7b70)}}
+@supports (color:color-mix(in srgb,red 50%,blue)){:root{--okbg:color-mix(in srgb,var(--ok) 14%,var(--bg));--badbg:color-mix(in srgb,var(--bad) 12%,var(--bg))}}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,output{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--r2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hd{background:var(--hd);color:#fff;padding:clamp(22px,3vw,40px) max(5vw,16px) 0}
+.home{display:inline-block;color:#dce8f6;text-decoration:none;font-size:14px;font-weight:500;margin-bottom:10px}
+.home:hover{color:#fff;text-decoration:underline}
+.hd h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+.hd p{margin:8px 0 20px;max-width:64ch;color:#dce8f6}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;display:flex;align-items:baseline;gap:7px;color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:500;min-height:46px}
+.tabs a:hover{background:rgba(255,255,255,.13)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+
+.les[hidden]{display:none}
+.les h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:4px}
+.par{color:var(--mut);font-size:14px;font-weight:500;margin:0 0 20px}
+.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(min-width:901px){.lg>.pic{position:sticky;top:16px}}
+@media(max-width:900px){.lg{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:clamp(14px,2.2vw,24px)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;background:var(--bg);flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:9px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:500}
+.seg button:hover{background:var(--grid)}
+.seg button[aria-pressed=true]{background:var(--hd);color:#fff}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.lab{font-size:14px;color:var(--mut);font-weight:500}
+.txt>p{margin:0 0 14px;max-width:62ch}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h3{font-size:18px;margin:0 0 4px}
+.card p{margin:0}
+.card p+p,.card p+.tbw,.card .tbw+p{margin-top:8px}
+.card.warn{border-left:4px solid var(--bad)}
+.try{background:var(--hl);border-radius:14px;padding:14px 16px;margin:6px 0 16px}
+.next{display:inline-flex;align-items:center;margin-top:8px;background:var(--hd);color:#fff;text-decoration:none;border-radius:12px;padding:12px 18px;font-weight:500;min-height:44px}
+.btn{background:var(--hd);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:500;min-height:44px;cursor:pointer}
+.btn2{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:500;min-height:44px;cursor:pointer}
+.btn:disabled,.btn2:disabled{opacity:.4;cursor:default}
+.mut{color:var(--mut)}
+.tbw{overflow-x:auto}
+.tb{border-collapse:collapse;margin:10px 0;font-size:15px}
+.tb th,.tb td{border:1px solid var(--line);padding:6px 12px;text-align:center;white-space:nowrap}
+.tb th{font-weight:500;color:var(--mut);background:var(--paper)}
+.tb.tl td,.tb.tl th{text-align:left;white-space:normal}
+.steps{margin:6px 0 0;padding-left:1.3em}
+.steps li{margin:0 0 5px}
+h3.sub{font-size:clamp(22px,2.6vw,28px);margin:clamp(30px,4vw,48px) 0 6px}
+
+/* Grieks */
+.gr{font-family:GrSerif,"Noto Serif","Times New Roman",Georgia,serif;font-size:1.13em;line-height:1.3;font-weight:inherit}
+.gr .gr{font-size:1em}
+mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 2px;box-shadow:0 0 0 1.5px var(--r2)}
+.bigw{font-size:clamp(46px,7vw,72px)!important;margin:4px 0 12px;line-height:1.1}
+.toks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tok{display:flex;flex-direction:column;align-items:center;min-width:42px;border:1px solid var(--line);border-bottom-width:5px;border-radius:10px;padding:4px 8px 2px;background:var(--bg)}
+.tok .g{font-size:28px;line-height:1.25}
+.tok .s{font-size:14px;color:var(--mut);font-weight:500}
+.tok.kt .s{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tok.di{border-bottom-color:var(--r3)}.tok.mc{border-bottom-color:var(--r2)}.tok.dbl{border-bottom-color:var(--img)}.tok.is{border-bottom-color:var(--acc)}.tok.hh{border-bottom-color:var(--r1)}
+.trs{font-size:clamp(24px,2.8vw,30px);font-weight:500;margin:0}
+.trs b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin-top:12px}
+.lgd span{display:inline-flex;align-items:center;gap:6px}
+.lgd i{display:inline-block;width:16px;height:5px;border-radius:3px}
+.info{margin:12px 0 0;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;min-height:42px;cursor:pointer}
+.chip:hover{border-color:var(--acc)}
+.chip[aria-pressed=true]{background:var(--hd);border-color:var(--hd);color:#fff}
+.chiph{font-size:13px;color:var(--mut);font-weight:500;margin:12px 0 0}
+.chiph+.chips{margin-top:6px}
+.alfa{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-top:12px}
+.alfa div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg)}
+.alfa .gr{font-size:30px;display:block;line-height:1.2}
+.alfa span{display:block;font-size:13px;color:var(--mut)}
+.alfa b{font-weight:500;font-size:15px}
+.ptb{margin:0}
+.ptb td{padding:2px}
+.ptb .cell{all:unset;box-sizing:border-box;display:block;cursor:pointer;padding:5px 10px;border-radius:8px;white-space:nowrap;text-align:center}
+.ptb .cell:hover{background:var(--grid)}
+.ptb .cell:focus-visible{outline:3px solid var(--r2)}
+.ptb .cell.on{background:var(--hl)}
+.ptb .cell.sel{box-shadow:inset 0 0 0 2px var(--acc)}
+.ptb .cell.dim{color:var(--mut);cursor:default}
+.ptb tr.sep th{background:none;border:0;text-align:left;color:var(--ink);font-weight:700;padding:12px 4px 2px}
+.ptb th.rh{text-align:left}
+.vtb td{text-align:left}
+.ue{color:var(--r1);font-weight:700}
+.sf{display:none}
+.ptb br.mb{display:none}
+#vnt .tb+.lab+.tb{margin-top:4px}
+@media(max-width:600px){.ptb br.mb{display:inline}.wl{display:none}.vtb td{white-space:normal}.lf{display:none}.sf{display:inline}.ptb .cell{padding:5px 7px}.panel{padding:12px}.tb th,.tb td{padding:6px 8px}.ptb td{padding:2px}}
+.ctlg{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nom{color:var(--acc)}.gen{color:var(--r2)}.dat{color:var(--img)}.acc{color:var(--r1)}.pv{color:var(--ok)}.voc{color:var(--r3)}
+.zin{font-size:clamp(26px,3.2vw,34px)!important;margin:0 0 8px;line-height:1.75}
+.zin span[class],.zinnl span[class]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.zinnl{font-size:clamp(17px,1.9vw,20px);margin:0 0 6px}
+.zinnl span[class]{text-decoration-thickness:2px;text-underline-offset:5px}
+.parts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font-size:15px}
+.parts li{border-left:4px solid var(--line);padding:2px 0 2px 10px}
+.parts li[data-c=nom]{border-left-color:var(--acc)}.parts li[data-c=gen]{border-left-color:var(--r2)}.parts li[data-c=dat]{border-left-color:var(--img)}.parts li[data-c=acc]{border-left-color:var(--r1)}.parts li[data-c=pv]{border-left-color:var(--ok)}.parts li[data-c=x]{border-left-color:var(--bad)}
+.mk{background:var(--hl);border-radius:6px;padding:0 4px;box-shadow:0 0 0 1.5px var(--r2);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* oefenen */
+.ex{margin-top:clamp(30px,4vw,52px)}
+.ex h3{font-size:clamp(22px,2.6vw,28px);margin:0 0 6px}
+.ex .intro{color:var(--mut);margin:0 0 14px;max-width:72ch}
+.quiz{max-width:880px;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,30px);background:var(--bg)}
+.qh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin:0 0 10px}
+.qh b{color:var(--ink);font-weight:500}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;background:var(--acc)}
+.qq{font-size:clamp(18px,2.1vw,21px);line-height:1.7;margin:0 0 14px}
+.qq .big{font-size:1.6em}
+.qq .zq{display:block;font-size:1.25em;margin-top:6px;line-height:1.6}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.opts{display:grid;gap:10px;margin:0 0 14px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 16px;min-height:50px;cursor:pointer;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.yes{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.hintbox{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--hl)}
+.fb{margin-top:14px;padding:14px 16px;border-radius:12px}
+.fb.good{background:var(--okbg)}
+.fb.wrong{background:var(--badbg)}
+.sol{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);line-height:1.8}
+.fb .btn{margin-top:12px}
+.end .score{font-size:clamp(46px,8vw,72px);font-weight:700;line-height:1;margin:0 0 8px}
+.end details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.end summary{cursor:pointer;font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pill{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font-weight:500}
+.pill[aria-pressed=true]{background:var(--hd);border-color:var(--hd);color:#fff}
+</style>
+</head>
+<body>
+
+<header class="hd"><div class="wrap">
+<a class="home" href="../">← Alle oefeningen</a>
+<h1>Griekse grammatica</h1>
+<p>Van letters lezen tot naamvallen en werkwoorden. Stap voor stap uitgelegd, met tabellen die je zelf bedient en oefeningen die steeds nieuw zijn.</p>
+<nav class="tabs" id="tabs" aria-label="Onderwerpen">
+<a href="#lezen">Lezen</a>
+<a href="#lidwoord">Lidwoord</a>
+<a href="#naamvallen">Naamvallen</a>
+<a href="#verbuigen">Verbuigen</a>
+<a href="#voornaamwoorden">Voornaamwoorden</a>
+<a href="#werkwoorden">Werkwoorden</a>
+<a href="#toets">Toetstraining</a>
+</nav>
+</div></header>
+
+<main id="main">
+
+<section class="les band" data-v="lezen">
+<div class="wrap">
+<h2>Lezen en uitspreken</h2>
+<p class="par">Letters, tweeklanken, spiritus, accenten en leestekens</p>
+<div class="lg">
+<div class="pic">
+<div class="panel">
+<div class="ctl" style="margin-top:0"><span class="lab">Uitspraak</span><div class="seg" id="mode" role="group" aria-label="Uitspraak"><button type="button" data-m="0">traditioneel</button><button type="button" data-m="1">oorspronkelijk</button></div></div>
+<p class="bigw gr" id="uw" lang="grc"></p>
+<div class="toks" id="ut"></div>
+<p class="trs" id="utr" aria-live="polite"></p>
+<div class="info" id="ui"></div>
+<div class="lgd"><span><i style="background:var(--r3)"></i>tweeklank</span><span><i style="background:var(--r2)"></i>γ + medeklinker</span><span><i style="background:var(--img)"></i>dubbele medeklinker</span><span><i style="background:var(--r1)"></i>h-klank</span><span><i style="background:var(--acc)"></i>iota subscriptum</span><span><u>onderstreept</u>: klemtoon</span></div>
+</div>
+<div id="uc"></div>
+<button type="button" class="btn2" id="urnd" style="margin-top:4px">Willekeurig woord</button>
+</div>
+<div class="txt">
+<p>Grieks lees je bijna zoals het er staat: elke letter heeft één klank. Klik links op een woord en bekijk hoe het in stukjes uiteenvalt. Een paar dingen werken anders dan in het Nederlands.</p>
+<div class="card"><h3>Tweeklanken</h3><p>Twee klinkers die samen één klank maken. De tweede letter is altijd een <span class="gr">ι</span> of een <span class="gr">υ</span>.</p><div class="tbw" id="dt"></div></div>
+<div class="card"><h3>Medeklinkercombinaties</h3><p>Een <span class="gr">γ</span> vóór <span class="gr">γ, κ, χ</span> of <span class="gr">ξ</span> spreek je uit als <b>n</b>: <span class="gr">Γάγγης</span> = Ganges, <span class="gr">Κεγχρεία</span> = Kenchreia, <span class="gr">λύγξ</span> = lunks (lynx).</p><p><span class="gr">ζ, ξ</span> en <span class="gr">ψ</span> zijn dubbele medeklinkers: één letter, twee klanken. <span class="gr">θ, φ</span> en <span class="gr">χ</span> zijn één letter, maar je schrijft ze in onze letters met twee: th, f (of ph) en ch (of kh).</p></div>
+<div class="card"><h3>Spiritus: wel of geen h</h3><p>Begint een woord met een klinker, dan staat er een haakje boven: de <b>spiritus</b>. Een <b>spiritus lenis</b> (<span class="gr">ἀ</span>) hoor je niet. Een <b>spiritus asper</b> (<span class="gr">ἁ</span>) is een h: <span class="gr">ἵππος</span> = hippos.</p><p>Bij een tweeklank staat de spiritus op de tweede letter (<span class="gr">αὐτόματος, Οὐρανός</span>). Bij een hoofdletter staat hij ervoor (<span class="gr">Ἀθηνᾶ, Ἑρμῆς</span>). Een <span class="gr">ρ</span> aan het begin krijgt altijd een asper: <span class="gr">ῥυθμός</span> (ritme), <span class="gr">Ῥόδος</span>. Een spiritus kan samen met een accent op één letter staan: <span class="gr">ἄ, ὥ</span>. Welke spiritus een woord heeft, zie je in de woordenlijst.</p></div>
+<div class="card"><h3>Accenten</h3><p>Er zijn drie accenten: acutus <span class="gr">ά</span>, gravis <span class="gr">ὰ</span> en circumflexus <span class="gr">ᾶ</span>. Voor het uitspreken maakt het niet uit welke: leg de klemtoon op de lettergreep met het accent.</p><p>Een acutus op de laatste lettergreep wordt een gravis als er nog een woord volgt: <span class="gr">ὁ ποταμός</span>, maar <span class="gr">τὸν ποταμὸν βλέπει</span>.</p></div>
+<div class="card"><h3>Iota subscriptum</h3><p>Ook een tweeklank met iota, maar met een <b>lange</b> klinker (<span class="gr">η, ω</span> of een lange <span class="gr">α</span>). Dan schrijf je de iota klein onder de klinker: <span class="gr">ᾳ ῃ ῳ</span>. Bij een korte klinker (<span class="gr">ε, ο</span> of een korte <span class="gr">α</span>) staat de iota erachter: <span class="gr">ει, οι, αι</span>.</p><p>Uitspraak: <span class="gr">Θρᾴκη</span> = Thraaikè, <span class="gr">Πτῷον</span> = Ptooion. Is een woord helemaal in hoofdletters geschreven, dan staat de iota ernaast.</p></div>
+<div class="card"><h3>Leestekens</h3><p>De meeste leestekens zijn hetzelfde als bij ons. Drie zijn anders: <span class="gr">;</span> is een vraagteken, een punt halverwege de regel (<span class="gr">·</span>) is een dubbele punt of puntkomma, en <span class="gr">« »</span> zijn aanhalingstekens.</p><p><span class="gr">ἡ κόρη λέγει· «τίς ἐστι Ζεύς;»</span> = het meisje zegt: ‘Wie is Zeus?’</p></div>
+<div class="try"><b>Probeer:</b> klik op <span class="gr">Ζεύς</span> en zet de uitspraak op oorspronkelijk. Welke klanken veranderen?</div>
+<a class="next" href="#lidwoord">Volgende: het lidwoord</a>
+</div>
+</div>
+<h3 class="sub">Het alfabet</h3>
+<p class="mut" style="margin:0;max-width:72ch">24 letters. De sigma schrijf je als <span class="gr">ς</span> aan het eind van een woord en als <span class="gr">σ</span> op andere plekken. <span id="alfn"></span></p>
+<div class="alfa" id="alfa"></div>
+<div class="ex"><h3>Oefenen: lezen</h3><p class="intro">Elke vraag is nieuw. Klik op het goede antwoord. Vragen over uitspraak volgen de uitspraak die je bovenaan kiest.</p><div class="quiz" id="ex1"></div></div>
+</div>
+</section>
+
+<section class="les band" data-v="lidwoord" hidden>
+<div class="wrap">
+<h2>Het lidwoord</h2>
+<p class="par">Geslacht, getal en naamval</p>
+<div class="lg">
+<div class="pic">
+<div class="panel">
+<div class="tbw" id="lwt"></div>
+<label class="chk"><input type="checkbox" id="lwx"> met voorbeeldwoord</label>
+<div class="info" id="lwi">Klik op een vorm in de tabel.</div>
+</div>
+</div>
+<div class="txt">
+<p>Het Griekse lidwoord (de, het) heeft veel vormen. Aan de vorm zie je drie dingen tegelijk: het <b>geslacht</b>, het <b>getal</b> en de <b>naamval</b>. Daarom is het lidwoord je beste hulp bij het vertalen.</p>
+<div class="card"><h3>Geslacht</h3><p>Mannelijk (<span class="gr">ὁ</span>), vrouwelijk (<span class="gr">ἡ</span>) of onzijdig (<span class="gr">τό</span>). Dat is grammatica, geen betekenis: <span class="gr">ἡ χώρα</span> (het land) is vrouwelijk en <span class="gr">τὸ τέκνον</span> (het kind) is onzijdig. Het Nederlandse de of het zegt dus niets over het Griekse geslacht.</p></div>
+<div class="card"><h3>Getal en naamval</h3><p>Enkelvoud of meervoud, en vier naamvallen met elk een eigen taak: <b>nominativus</b> (onderwerp), <b>genitivus</b> (van), <b>dativus</b> (aan, voor, met) en <b>accusativus</b> (lijdend voorwerp). Meer daarover bij Naamvallen.</p></div>
+<div class="card"><h3>Patronen die helpen</h3><p>Alle vormen beginnen met <span class="gr">τ</span>, behalve <span class="gr">ὁ, ἡ, οἱ</span> en <span class="gr">αἱ</span>. De genitivus meervoud is altijd <span class="gr">τῶν</span>. In de dativus zit altijd een iota: <span class="gr">τῷ, τῇ, τοῖς, ταῖς</span>.</p><p>Bij onzijdig zijn nominativus en accusativus gelijk (<span class="gr">τό, τά</span>). Mannelijk en onzijdig zijn gelijk in de genitivus en de dativus.</p></div>
+<div class="card"><h3>Het lidwoord past altijd</h3><p>Lidwoord en zelfstandig naamwoord staan in hetzelfde geslacht, getal en dezelfde naamval, ook als de uitgangen niet op elkaar lijken: <span class="gr">τοῦ ναύτου, τῷ ἀνδρί, τὴν χώραν</span>.</p></div>
+<div class="card"><h3>Het lidwoord vertalen</h3><p>Grieks heeft alleen het bepaald lidwoord, geen woord voor een. Zonder lidwoord vertaal je met een of zonder lidwoord: <span class="gr">ὁ θεός</span> = de god, <span class="gr">θεός</span> = (een) god, <span class="gr">θεοί</span> = goden.</p><p>Soms vertaal je het lidwoord met zijn, haar of hun. Bij namen van personen en plaatsen vertaal je het lidwoord niet: <span class="gr">ὁ Ζεὺς καὶ οἱ ἀδελφοί εἰσι θεοί</span> = Zeus en zijn broers zijn goden.</p></div>
+<div class="try"><b>Probeer:</b> klik op <span class="gr">τοῦ</span> in de tabel. Waar staat dezelfde vorm nog meer? En bij <span class="gr">τῶν</span>?</div>
+<a class="next" href="#naamvallen">Volgende: naamvallen</a>
+</div>
+</div>
+<div class="ex"><h3>Oefenen: lidwoord</h3><p class="intro">Elke vraag is nieuw. Klik op het goede antwoord en lees de uitleg.</p><div class="quiz" id="ex2"></div></div>
+</div>
+</section>
+
+<section class="les band" data-v="naamvallen" hidden>
+<div class="wrap">
+<h2>Naamvallen</h2>
+<p class="par">Wie doet wat? Onderwerp, lijdend voorwerp, van, aan en met</p>
+<div class="lg">
+<div class="pic">
+<div class="panel">
+<p class="lab" style="margin:0 0 4px">Zinnenbouwer</p>
+<p class="zin gr" id="zg" lang="grc"></p>
+<p class="zinnl" id="zn"></p>
+<ul class="parts" id="zp"></ul>
+</div>
+<div class="ctl">
+<button type="button" class="btn" id="zNew">Nieuwe zin</button>
+<button type="button" class="btn2" id="zOrd">Andere volgorde</button>
+<button type="button" class="btn2" id="zSwap">Wissel onderwerp en lijdend voorwerp</button>
+</div>
+<div class="ctl">
+<span class="ctlg"><span class="lab">Onderwerp</span><span class="seg" id="zS" role="group" aria-label="Getal van het onderwerp"><button type="button" data-n="0">enkelvoud</button><button type="button" data-n="1">meervoud</button></span></span>
+<span class="ctlg"><span class="lab">Lijdend voorwerp</span><span class="seg" id="zO" role="group" aria-label="Getal van het lijdend voorwerp"><button type="button" data-n="0">enkelvoud</button><button type="button" data-n="1">meervoud</button></span></span>
+</div>
+<div class="ctl">
+<label class="chk"><input type="checkbox" id="zGen"> genitivus erbij</label>
+<label class="chk"><input type="checkbox" id="zDat"> dativus erbij</label>
+</div>
+</div>
+<div class="txt">
+<p>In het Nederlands zie je aan de <b>volgorde</b> wie wat doet. In het Grieks zie je dat aan de <b>naamval</b>: aan het lidwoord en de uitgang. Vergelijk <span class="gr">ἡ θεὰ τὸν θεὸν καλεῖ</span> (de godin roept de god) met <span class="gr">ὁ θεὸς τὴν θεὰν καλεῖ</span> (de god roept de godin). De volgorde is vrij: <span class="gr">τὸν θεὸν καλεῖ ἡ θεά</span> betekent ook: de godin roept de god.</p>
+<div class="card"><h3><span class="nom">Nominativus</span>: onderwerp</h3><p>Wie of wat doet iets? Het onderwerp past bij de persoonsvorm: enkelvoud bij enkelvoud, meervoud bij meervoud. Staat er geen onderwerp, dan zit het in de persoonsvorm: <span class="gr">βλέπει</span> = hij of zij ziet.</p><p>Ook het naamwoordelijk deel bij <span class="gr">εἰμί</span> (zijn) staat in de nominativus: <span class="gr">ἡ Γαῖα θεά ἐστιν</span> = Gaia is een godin.</p></div>
+<div class="card"><h3><span class="acc">Accusativus</span>: lijdend voorwerp</h3><p>Wie of wat ondergaat de handeling? <span class="gr">τὸν ἵππον βλέπει</span> = hij ziet het paard.</p><p>De accusativus staat ook na sommige voorzetsels. In de woordenlijst staat daar <i>+ acc</i> bij.</p></div>
+<div class="card"><h3><span class="gen">Genitivus</span>: van</h3><p>Een genitivus zegt iets over een ander zelfstandig naamwoord: van wie het is, waar het bij hoort. Dat heet een <b>bijvoeglijke bepaling</b>. Vertaal met van: <span class="gr">ὁ ἵππος τοῦ ναύτου</span> = het paard van de zeeman.</p><p>De genitivus kan ook tussen het lidwoord en het zelfstandig naamwoord staan: <span class="gr">ὁ τοῦ Κρόνου υἱός</span>, letterlijk de van Kronos zoon, dus de zoon van Kronos.</p><p>Bij sommige voorzetsels en werkwoorden hoort een genitivus (<i>+ gen</i> in de woordenlijst): <span class="gr">ὁ Ζεὺς τῶν θεῶν ἄρχει</span> = Zeus heerst over de goden.</p></div>
+<div class="card"><h3><span class="dat">Dativus</span>: aan, voor, met</h3><p><b>Meewerkend voorwerp</b>, aan of voor wie: <span class="gr">ὁ πατὴρ ὅπλα τῷ υἱῷ παρέχει</span> = de vader geeft wapens aan zijn zoon.</p><p><b>Bijwoordelijke bepaling</b>, met of door wat: <span class="gr">ὁ πατὴρ τὸν υἱὸν λόγοις πείθει</span> = de vader overtuigt zijn zoon met woorden.</p><p>Bij sommige voorzetsels en werkwoorden hoort een dativus (<i>+ dat</i>): <span class="gr">ὁ Ζεὺς τοῖς ἀνθρώποις βοηθεῖ</span> = Zeus helpt de mensen.</p></div>
+<div class="card"><h3><span class="voc">Vocativus</span>: aanspreken</h3><p>De aanspreekvorm, vaak bij een imperativus en bijna altijd met <span class="gr">ὦ</span> ervoor. Dat woordje hoef je niet te vertalen. Meestal is de vocativus gelijk aan de nominativus. Alleen groep 2 en 3 hebben een eigen vorm: <span class="gr">φίλος</span> wordt <span class="gr">φίλε</span> (uitgang -ε), <span class="gr">πατήρ</span> wordt <span class="gr">πάτερ</span> (de stam).</p><p><span class="gr">ὦ φίλε, ἄκουέ μου</span> = vriend, luister naar mij.</p></div>
+<div class="card warn"><h3>Let op: onzijdig meervoud</h3><p>Is het onderwerp onzijdig meervoud, dan staat de persoonsvorm in het <b>enkelvoud</b>: <span class="gr">τὰ τέκνα χαίρει</span> = de kinderen zijn blij. In het Nederlands vertaal je gewoon met meervoud.</p></div>
+<div class="card"><h3>Zo vertaal je een zin</h3><ol class="steps"><li>Zoek de <b>persoonsvorm</b>, bijvoorbeeld op <span class="gr">-ει</span> of <span class="gr">-ουσι(ν)</span>.</li><li>Zoek het <b>onderwerp</b>: een nominativus die bij de persoonsvorm past. Is er geen, dan zit het onderwerp in de persoonsvorm.</li><li>Zoek de <b>accusativus</b>: dat is het lijdend voorwerp.</li><li>Koppel een <b>genitivus</b> (van) of <b>dativus</b> (aan, met) aan het goede woord.</li><li>Zet alles in Nederlandse volgorde: onderwerp, persoonsvorm, de rest.</li></ol></div>
+<div class="try"><b>Probeer:</b> klik een paar keer op Andere volgorde. Verandert de vertaling? Zet daarna het onderwerp op meervoud en kijk wat de persoonsvorm doet.</div>
+<a class="next" href="#verbuigen">Volgende: verbuigen</a>
+</div>
+</div>
+<div class="ex"><h3>Oefenen: naamvallen</h3><p class="intro">Elke zin is nieuw. Zoek eerst de persoonsvorm en het onderwerp, dan de rest.</p><div class="quiz" id="ex3"></div></div>
+</div>
+</section>
+
+<section class="les band" data-v="verbuigen" hidden>
+<div class="wrap">
+<h2>Verbuigen</h2>
+<p class="par">Stam en uitgang, en de drie verbuigingsgroepen</p>
+<div class="lg">
+<div class="pic">
+<div class="panel">
+<div id="vbp"></div>
+<div class="tbw" id="vbt"></div>
+<label class="chk"><input type="checkbox" id="vbx" checked> met lidwoord</label>
+<div class="info" id="vbi"></div>
+</div>
+</div>
+<div class="txt">
+<p>Een zelfstandig naamwoord bestaat uit een <b>stam</b> en een <b>uitgang</b>. De stam draagt de betekenis, de uitgang laat naamval en getal zien. Die vormverandering heet <b>verbuigen</b>. Niet alle woorden verbuigen op dezelfde manier: er zijn drie <b>verbuigingsgroepen</b>.</p>
+<div class="card"><h3>Groep 1: stam op α of η</h3><p>Bijna altijd vrouwelijk: <span class="gr">ἡ μάχη, ἡ χώρα, ἡ θεά</span>. Er zijn ook mannelijke woorden op <span class="gr">-ης</span>, zoals <span class="gr">ὁ ναύτης</span>. Die hebben in de genitivus enkelvoud <span class="gr">-ου</span> (<span class="gr">ναύτου</span>), verder gaan ze als groep 1.</p></div>
+<div class="card"><h3>Groep 2: op -ος of -ον</h3><p>Op <span class="gr">-ος</span> meestal mannelijk (<span class="gr">ὁ ἵππος</span>), op <span class="gr">-ον</span> onzijdig (<span class="gr">τὸ δῶρον</span>). De uitgangen lijken op het lidwoord: <span class="gr">τοῦ ἵππου, τῷ ἵππῳ, τοὺς ἵππους</span>.</p></div>
+<div class="card"><h3>Groep 3: stam op een medeklinker</h3><p>Aan de nominativus enkelvoud zie je de stam niet: <span class="gr">παῖς</span>, maar <span class="gr">παιδ-ός</span>, en <span class="gr">πρᾶγμα</span>, maar <span class="gr">πράγματ-ος</span>. Zoek de stam daarom in de genitivus enkelvoud en haal <span class="gr">-ος</span> weg. Daarom staat de genitivus in de woordenlijst altijd bij een woord uit groep 3: <span class="gr">παῖς, παιδός</span> en <span class="gr">πρᾶγμα, πράγματος</span>.</p>
+<div class="tbw"><table class="tb"><tr><th></th><th>enkelvoud</th><th>meervoud</th></tr><tr><th>nominativus</th><td>verschilt</td><td class="gr">-ες</td></tr><tr><th>genitivus</th><td class="gr">-ος</td><td class="gr">-ων</td></tr><tr><th>dativus</th><td class="gr">-ι</td><td class="gr">-σι(ν)</td></tr><tr><th>accusativus</th><td class="gr">-α</td><td class="gr">-ας</td></tr></table></div>
+<p>Onzijdige woorden (<span class="gr">τὸ πρᾶγμα</span>) hebben in de accusativus dezelfde vorm als in de nominativus, en in het meervoud <span class="gr">-α</span>.</p></div>
+<div class="card"><h3>Regels voor alle groepen</h3><p>Onzijdig: nominativus en accusativus zijn gelijk, en in het meervoud eindigen ze op <span class="gr">-α</span>.</p><p>De genitivus meervoud eindigt altijd op <span class="gr">-ων</span>.</p><p>Dativus meervoud: groep 1 <span class="gr">-αις</span>, groep 2 <span class="gr">-οις</span>, groep 3 <span class="gr">-σι(ν)</span>.</p></div>
+<div class="card warn"><h3>Dativus meervoud in groep 3</h3><p>De uitgang <span class="gr">-σι(ν)</span> verandert vaak de laatste medeklinker(s) van de stam:</p>
+<div class="tbw"><table class="tb tl">
+<tr><th>stam eindigt op</th><th>met -σι(ν) wordt het</th><th>voorbeeld</th></tr>
+<tr><td class="gr">-π, -β, -φ</td><td class="gr">-ψι(ν)</td><td class="gr">γύψ, γυπ-ός → γυψί(ν)</td></tr>
+<tr><td class="gr">-κ, -γ, -χ</td><td class="gr">-ξι(ν)</td><td class="gr">γυνή, γυναικ-ός → γυναιξί(ν)</td></tr>
+<tr><td class="gr">-τ, -δ, -θ, -ζ, -ν</td><td>de slotletter verdwijnt</td><td class="gr">πρᾶγμα, πράγματ-ος → πράγμασι(ν)<br>ἀσπίς, ἀσπίδ-ος → ἀσπίσι(ν)</td></tr>
+<tr><td class="gr">-οντ</td><td class="gr">-ουσι(ν)</td><td class="gr">λέων, λέοντ-ος → λέουσι(ν)</td></tr>
+</table></div>
+<p>Uitzondering: bij <span class="gr">πατήρ, πατρός</span> en <span class="gr">ἀνήρ, ἀνδρός</span> is de uitgang <span class="gr">-ασι(ν)</span>: <span class="gr">πατράσι(ν), ἀνδράσι(ν)</span>.</p></div>
+<div class="try"><b>Probeer:</b> kies <span class="gr">φύλαξ</span> en kijk naar de dativus meervoud. Vergelijk met <span class="gr">ἀσπίς</span> en <span class="gr">λέων</span>.</div>
+<a class="next" href="#voornaamwoorden">Volgende: voornaamwoorden</a>
+</div>
+</div>
+<div class="ex"><h3>Oefenen: verbuigen</h3><p class="intro">Elke vraag is nieuw. Bij een woord uit groep 3 helpt de genitivus: daar zie je de stam.</p><div class="quiz" id="ex4"></div></div>
+</div>
+</section>
+
+<section class="les band" data-v="voornaamwoorden" hidden>
+<div class="wrap">
+<h2>Persoonlijk voornaamwoord</h2>
+<p class="par">Ik, jij, hij, zij, het, wij, jullie, zij</p>
+<div class="lg">
+<div class="pic">
+<div class="panel">
+<div class="tbw" id="vnt"></div>
+<div class="info" id="vni">Klik op een vorm in de tabel.</div>
+</div>
+</div>
+<div class="txt">
+<p>Een persoonlijk voornaamwoord staat in plaats van een persoon of ding. Ook deze woorden hebben naamvallen, net als in het Nederlands: ik, mij, van mij, aan mij.</p>
+<p class="mut" style="font-size:15px">Eerste persoon: wie over zichzelf spreekt (ik, wij). Tweede persoon: tegen wie je praat (jij, jullie). Derde persoon: over wie of wat het gaat (hij, zij, het, zij).</p>
+<div class="card"><h3>Nominativus: alleen met nadruk</h3><p>Meestal staat er geen woord voor ik of jij, want de persoonsvorm zegt het al: <span class="gr">γράφω</span> = ik schrijf. Staat <span class="gr">ἐγώ</span> of <span class="gr">σύ</span> er toch, dan ligt de nadruk erop: <span class="gr">σὺ μὲν χαίρεις, ἐγὼ δ’ οὔ</span> = jíj bent wel blij, maar ík niet.</p><p>Voor hij, zij en het bestaat in de nominativus geen vorm: <span class="gr">λέγει</span> = hij zegt.</p></div>
+<div class="card"><h3>Twee vormen bij ik</h3><p><span class="gr">ἐμοῦ, ἐμοί, ἐμέ</span> hebben nadruk. <span class="gr">μου, μοι, με</span> zijn de gewone korte vormen zonder eigen accent. Ze leunen tegen het woord ervoor: <span class="gr">ὦ φίλε, ἄκουέ μου</span> = vriend, luister naar mij.</p></div>
+<div class="card"><h3>Derde persoon: αὐ + lidwoord</h3><p>De vormen voor hem, haar, het en hen komen van <span class="gr">αὐτός</span>. Zet <span class="gr">αὐ</span> voor het lidwoord en je hebt de vorm: <span class="gr">τοῦ → αὐτοῦ, τῇ → αὐτῇ, τούς → αὐτούς, ταῖς → αὐταῖς</span>.</p></div>
+<div class="card"><h3>Bezit: mijn, zijn, haar</h3><p>Een genitivus achter een zelfstandig naamwoord betekent van mij, van hem enzovoort. Vertaal met mijn, zijn, haar: <span class="gr">ὁ φίλος μου</span> = de vriend van mij = mijn vriend, <span class="gr">ὁ ἵππος αὐτοῦ</span> = zijn paard, <span class="gr">τὰ τέκνα ἡμῶν</span> = onze kinderen.</p></div>
+<div class="card"><h3>Onzijdig: ervan, ervoor</h3><p>Gaat het om een ding, dan vertaal je <span class="gr">αὐτοῦ</span> met ervan en <span class="gr">αὐτῷ</span> met ervoor. Bij een voorzetsel zeg je in het Nederlands niet achter het, maar erachter.</p></div>
+<div class="try"><b>Probeer:</b> klik op <span class="gr">αὐτοῖς</span>. Welk lidwoord zie je erin? Klik daarna op <span class="gr">ἡμῖν</span> en <span class="gr">ὑμῖν</span>: wat is het verschil?</div>
+<a class="next" href="#werkwoorden">Volgende: werkwoorden</a>
+</div>
+</div>
+<div class="ex"><h3>Oefenen: voornaamwoorden</h3><p class="intro">Elke vraag is nieuw. Let bij hem, haar en hen op het lidwoord dat je in de vorm terugziet.</p><div class="quiz" id="ex5"></div></div>
+</div>
+</section>
+
+<section class="les band" data-v="werkwoorden" hidden>
+<div class="wrap">
+<h2>Werkwoorden</h2>
+<p class="par">Persoonsvorm, infinitivus, imperativus en <span class="gr">εἰμί</span></p>
+<div class="lg">
+<div class="pic">
+<div class="panel">
+<div class="chips" id="wwp" style="margin-top:0"></div>
+<div class="tbw" id="wwt"></div>
+<div class="info" id="wwi"></div>
+</div>
+</div>
+<div class="txt">
+<p>Een persoonsvorm bestaat uit een <b>stam</b> en een <b>uitgang</b>. De uitgang zegt wie het doet. Daarom heb je geen apart woord voor ik, jij of hij nodig: <span class="gr">γράφω</span> = ik schrijf.</p>
+<div class="card"><h3>Indicativus praesens: de uitgangen</h3>
+<div class="tbw"><table class="tb tl"><tr><td class="gr">-ω</td><td>ik</td><td class="gr">-ομεν</td><td>wij</td></tr><tr><td class="gr">-εις</td><td>jij</td><td class="gr">-ετε</td><td>jullie</td></tr><tr><td class="gr">-ει</td><td>hij, zij, het</td><td class="gr">-ουσι(ν)</td><td>zij</td></tr></table></div>
+<p>In de woordenlijst staat altijd de ik-vorm op <span class="gr">-ω</span>: <span class="gr">λύω</span>, losmaken.</p><p>Is het onderwerp onzijdig meervoud, dan staat de persoonsvorm in het enkelvoud: <span class="gr">τὰ τέκνα χαίρει</span> = de kinderen zijn blij.</p></div>
+<div class="card"><h3>Infinitivus: -ειν</h3><p>Het hele werkwoord, zonder persoon: <span class="gr">λύειν</span> = losmaken, los te maken. Hij staat vaak als aanvulling bij een persoonsvorm. Soms vul je te of om te aan: <span class="gr">ὁ ἵππος τρέχειν ἄρχει</span> = het paard begint te draven.</p></div>
+<div class="card"><h3>Imperativus: een bevel of verzoek</h3><p>Tegen één persoon <span class="gr">-ε</span>: <span class="gr">λῦε</span> = maak los! Tegen meer personen <span class="gr">-ετε</span>: <span class="gr">λύετε</span> = maak los! Let op: <span class="gr">λύετε</span> betekent ook jullie maken los. De zin laat zien welke van de twee het is. Bij <span class="gr">εἰμί</span>: <span class="gr">ἴσθι</span> en <span class="gr">ἔστε</span> = wees!</p></div>
+<div class="card"><h3>Niet: οὐ of μή</h3><p>Bij een gewone persoonsvorm <span class="gr">οὐ</span>: <span class="gr">οὐ γράφει</span> = hij schrijft niet. Vóór een klinker wordt dat <span class="gr">οὐκ</span> (<span class="gr">οὐκ ἔχει</span>), vóór een spiritus asper <span class="gr">οὐχ</span>.</p><p>Bij een imperativus gebruik je <span class="gr">μή</span>: <span class="gr">μὴ λύετε</span> = maak niet los!</p></div>
+<div class="card"><h3><span class="gr">εἰμί</span>: zijn</h3><p>Onregelmatig, dus uit je hoofd leren. <span class="gr">ἐστί(ν)</span> betekent is of bestaat, <span class="gr">εἰσί(ν)</span> zijn of bestaan. Het naamwoordelijk deel staat in de nominativus: <span class="gr">ἡ Γαῖα θεά ἐστιν</span> = Gaia is een godin.</p></div>
+<div class="card"><h3>De (ν) aan het eind</h3><p>Bij <span class="gr">-ουσι(ν)</span>, <span class="gr">ἐστί(ν)</span>, <span class="gr">εἰσί(ν)</span> en de dativus meervoud <span class="gr">-σι(ν)</span> schrijf je de ν als het volgende woord met een klinker begint of als de zin ophoudt: <span class="gr">λύουσι τὸν ἵππον</span>, maar <span class="gr">λύουσιν αὐτόν</span>.</p></div>
+<div class="try"><b>Probeer:</b> kies <span class="gr">εἰμί</span> en vergelijk <span class="gr">ἐστέ</span> met <span class="gr">ἔστε</span>. Kies daarna een ander werkwoord: welke twee vormen zijn gelijk?</div>
+<a class="next" href="#toets">Volgende: toetstraining</a>
+</div>
+</div>
+<div class="ex"><h3>Oefenen: werkwoorden</h3><p class="intro">Elke vraag is nieuw. Kijk eerst naar de uitgang.</p><div class="quiz" id="ex6"></div></div>
+</div>
+</section>
+
+<section class="les band" data-v="toets" hidden>
+<div class="wrap">
+<h2>Toetstraining</h2>
+<p class="par">Tien vragen door elkaar uit de onderwerpen die je kiest</p>
+<div class="pills" id="tp" role="group" aria-label="Onderwerpen voor de toetstraining">
+<button type="button" class="pill" data-t="lezen">Lezen</button>
+<button type="button" class="pill" data-t="lidwoord">Lidwoord</button>
+<button type="button" class="pill" data-t="naamvallen">Naamvallen</button>
+<button type="button" class="pill" data-t="verbuigen">Verbuigen</button>
+<button type="button" class="pill" data-t="vnw">Voornaamwoorden</button>
+<button type="button" class="pill" data-t="ww">Werkwoorden</button>
+</div>
+<div class="quiz" id="ex7"></div>
+</div>
+</section>
+
+</main>
+
+<script>
+{
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const coin = () => Math.random() < .5;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const plain = h => String(h).replace(/<[^>]+>/g, '');
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* ================= Griekse tekens ================= */
+const ACU = '\u0301', GRA = '\u0300', ASP = '\u0314', LEN = '\u0313', ISUB = '\u0345', DIA = '\u0308';
+const NFC = s => s.normalize('NFC'), NFD = s => s.normalize('NFD');
+const isMark = c => c >= '\u0300' && c <= '\u036f';
+const VOW = 'αεηιουω';
+const isV = c => VOW.includes(c.toLowerCase());
+const isL = c => /\p{L}/u.test(c);
+function units(w) { const u = []; for (const ch of NFD(w)) { if (isMark(ch)) { if (u.length) u[u.length - 1].m += ch; } else u.push({b: ch, m: ''}); } return u; }
+const fromU = u => NFC(u.map(x => x.b + x.m).join(''));
+// acutus op de laatste lettergreep wordt gravis als er een woord volgt
+function grave(w) {
+  const u = units(w); let lv = -1;
+  u.forEach((x, i) => { if (isV(x.b)) lv = i; });
+  if (lv >= 0 && u[lv].m.includes(ACU)) { u[lv].m = u[lv].m.replace(ACU, GRA); return fromU(u); }
+  return w;
+}
+function startsV(w) { const u = units(w).filter(x => isL(x.b)); return !!u.length && isV(u[0].b); }
+const noAcc = w => NFC(NFD(w).replace(/[\u0300\u0301\u0342]/g, ''));
+const strip = s => s.replace(/\|/g, '');
+const gr = s => `<span class="gr" lang="grc">${s}</span>`;
+// zet Griekse stukken tekst in een gr-span
+const W = s => s.replace(/[Ͱ-Ͽἀ-῿][Ͱ-Ͽἀ-῿\u0300-\u036f]*(?:[ ,]+[Ͱ-Ͽἀ-῿][Ͱ-Ͽἀ-῿\u0300-\u036f]*)*/g, m => gr(m));
+
+// zin bouwen: tokens {w, c, g, enc, ng} of {p}; regelt gravis en de beweeglijke ν
+function zin(toks, html = true) {
+  const out = [];
+  toks.forEach((t, i) => {
+    if (t.p) { out.push({p: t.p}); return; }
+    const nx = toks[i + 1], nw = nx && !nx.p ? nx : null;
+    let w = t.w;
+    if (w.includes('(ν)')) w = w.replace('(ν)', (!nw || startsV(nw.w)) ? 'ν' : '');
+    if (nw && !t.ng && !nw.enc) w = grave(w);
+    out.push({w, c: t.c, g: t.g});
+  });
+  let s = '', open = null, first = true;
+  for (const o of out) {
+    if (o.p) { if (open) { s += '</span>'; open = null; } s += o.p; continue; }
+    const key = html && o.c ? o.c + '#' + (o.g == null ? '' : o.g) : null;
+    if (open && key !== open) { s += '</span>'; open = null; }
+    if (!first) s += ' ';
+    if (key && !open) { s += `<span class="${o.c}">`; open = key; }
+    s += o.w; first = false;
+  }
+  if (open) s += '</span>';
+  return s;
+}
+
+/* ================= gegevens ================= */
+const CASES = ['nominativus', 'genitivus', 'dativus', 'accusativus'];
+const NUMS = ['enkelvoud', 'meervoud'];
+const GEN = {m: 'mannelijk', v: 'vrouwelijk', o: 'onzijdig'};
+const ART = {
+  m: ['ὁ', 'τοῦ', 'τῷ', 'τόν', 'οἱ', 'τῶν', 'τοῖς', 'τούς'],
+  v: ['ἡ', 'τῆς', 'τῇ', 'τήν', 'αἱ', 'τῶν', 'ταῖς', 'τάς'],
+  o: ['τό', 'τοῦ', 'τῷ', 'τό', 'τά', 'τῶν', 'τοῖς', 'τά']
+};
+const AG = ['m', 'v', 'o'];
+const cl = i => CASES[i % 4] + ' ' + NUMS[i >> 2];
+const SH = {nominativus: 'nom', genitivus: 'gen', dativus: 'dat', accusativus: 'acc', vocativus: 'voc', mannelijk: 'm', vrouwelijk: 'v', onzijdig: 'o', enkelvoud: 'ev', meervoud: 'mv'};
+const LS = t => SH[t] ? `<span class="lf">${t}</span><span class="sf">${SH[t]}</span>` : t;
+
+// t: p persoon, a dier, t ding, h bezit, c draagbaar, x abstract
+const NOUNS = [
+  {id: 'mach', g: 'v', grp: 1, t: 't', nl: ['het gevecht', 'de gevechten'], f: 'μάχ|η μάχ|ης μάχ|ῃ μάχ|ην μάχ|αι μαχ|ῶν μάχ|αις μάχ|ας'},
+  {id: 'thea', g: 'v', grp: 1, t: 'p', nl: ['de godin', 'de godinnen'], f: 'θε|ά θε|ᾶς θε|ᾷ θε|άν θε|αί θε|ῶν θε|αῖς θε|άς'},
+  {id: 'kor', g: 'v', grp: 1, t: 'p', nl: ['het meisje', 'de meisjes'], f: 'κόρ|η κόρ|ης κόρ|ῃ κόρ|ην κόρ|αι κορ|ῶν κόρ|αις κόρ|ας'},
+  {id: 'chor', g: 'v', grp: 1, t: 'th', nl: ['het land', 'de landen'], f: 'χώρ|α χώρ|ας χώρ|ᾳ χώρ|αν χῶρ|αι χωρ|ῶν χώρ|αις χώρ|ας'},
+  {id: 'oik', g: 'v', grp: 1, t: 'th', nl: ['het huis', 'de huizen'], f: 'οἰκί|α οἰκί|ας οἰκί|ᾳ οἰκί|αν οἰκί|αι οἰκι|ῶν οἰκί|αις οἰκί|ας'},
+  {id: 'psych', g: 'v', grp: 1, t: 'x', nl: ['de ziel', 'de zielen'], f: 'ψυχ|ή ψυχ|ῆς ψυχ|ῇ ψυχ|ήν ψυχ|αί ψυχ|ῶν ψυχ|αῖς ψυχ|άς'},
+  {id: 'naut', g: 'm', grp: 1, t: 'p', nl: ['de zeeman', 'de zeelieden'], f: 'ναύτ|ης ναύτ|ου ναύτ|ῃ ναύτ|ην ναῦτ|αι ναυτ|ῶν ναύτ|αις ναύτ|ας', v: 'ναῦτ|α'},
+  {id: 'theo', g: 'm', grp: 2, t: 'p', nl: ['de god', 'de goden'], f: 'θε|ός θε|οῦ θε|ῷ θε|όν θε|οί θε|ῶν θε|οῖς θε|ούς'},
+  {id: 'anth', g: 'm', grp: 2, t: 'p', nl: ['de mens', 'de mensen'], f: 'ἄνθρωπ|ος ἀνθρώπ|ου ἀνθρώπ|ῳ ἄνθρωπ|ον ἄνθρωπ|οι ἀνθρώπ|ων ἀνθρώπ|οις ἀνθρώπ|ους', v: 'ἄνθρωπ|ε'},
+  {id: 'hipp', g: 'm', grp: 2, t: 'a', nl: ['het paard', 'de paarden'], f: 'ἵππ|ος ἵππ|ου ἵππ|ῳ ἵππ|ον ἵππ|οι ἵππ|ων ἵππ|οις ἵππ|ους', v: 'ἵππ|ε'},
+  {id: 'phil', g: 'm', grp: 2, t: 'p', nl: ['de vriend', 'de vrienden'], f: 'φίλ|ος φίλ|ου φίλ|ῳ φίλ|ον φίλ|οι φίλ|ων φίλ|οις φίλ|ους', v: 'φίλ|ε'},
+  {id: 'pot', g: 'm', grp: 2, t: 't', nl: ['de rivier', 'de rivieren'], f: 'ποταμ|ός ποταμ|οῦ ποταμ|ῷ ποταμ|όν ποταμ|οί ποταμ|ῶν ποταμ|οῖς ποταμ|ούς', v: 'ποταμ|έ'},
+  {id: 'log', g: 'm', grp: 2, t: 'x', nl: ['het woord', 'de woorden'], f: 'λόγ|ος λόγ|ου λόγ|ῳ λόγ|ον λόγ|οι λόγ|ων λόγ|οις λόγ|ους', v: 'λόγ|ε'},
+  {id: 'tekn', g: 'o', grp: 2, t: 'p', nl: ['het kind', 'de kinderen'], f: 'τέκν|ον τέκν|ου τέκν|ῳ τέκν|ον τέκν|α τέκν|ων τέκν|οις τέκν|α'},
+  {id: 'dor', g: 'o', grp: 2, t: 'thc', nl: ['het geschenk', 'de geschenken'], f: 'δῶρ|ον δώρ|ου δώρ|ῳ δῶρ|ον δῶρ|α δώρ|ων δώρ|οις δῶρ|α'},
+  {id: 'dend', g: 'o', grp: 2, t: 't', nl: ['de boom', 'de bomen'], f: 'δένδρ|ον δένδρ|ου δένδρ|ῳ δένδρ|ον δένδρ|α δένδρ|ων δένδρ|οις δένδρ|α'},
+  {id: 'pais', g: 'm', grp: 3, t: 'p', lx: 'ὁ/ἡ παῖς, παιδός', nl: ['het kind', 'de kinderen'], f: 'παῖς παιδ|ός παιδ|ί παῖδ|α παῖδ|ες παίδ|ων παι|σί(ν) παῖδ|ας', v: 'παῖ', st: 'παιδ-', dr: 'de slotletter δ verdwijnt', dw: ['παιδσί(ν)', 'παιδοῖς', 'παιδαῖς']},
+  {id: 'phyl', g: 'm', grp: 3, t: 'p', nl: ['de wachter', 'de wachters'], f: 'φύλαξ φύλακ|ος φύλακ|ι φύλακ|α φύλακ|ες φυλάκ|ων φύλα|ξι(ν) φύλακ|ας', st: 'φυλακ-', dr: 'κ + σι wordt ξι', dw: ['φύλακσι(ν)', 'φυλάκοις', 'φύλασι(ν)']},
+  {id: 'gyn', g: 'v', grp: 3, t: 'p', nl: ['de vrouw', 'de vrouwen'], f: 'γυνή γυναικ|ός γυναικ|ί γυναῖκ|α γυναῖκ|ες γυναικ|ῶν γυναι|ξί(ν) γυναῖκ|ας', v: 'γύναι', st: 'γυναικ-', dr: 'κ + σι wordt ξι', dw: ['γυναικσί(ν)', 'γυναικαῖς', 'γυναισί(ν)']},
+  {id: 'gyps', g: 'm', grp: 3, t: 'a', nl: ['de gier', 'de gieren'], f: 'γύψ γυπ|ός γυπ|ί γῦπ|α γῦπ|ες γυπ|ῶν γυ|ψί(ν) γῦπ|ας', st: 'γυπ-', dr: 'π + σι wordt ψι', dw: ['γυπσί(ν)', 'γυποῖς', 'γυσί(ν)']},
+  {id: 'asp', g: 'v', grp: 3, t: 'thc', nl: ['het schild', 'de schilden'], f: 'ἀσπίς ἀσπίδ|ος ἀσπίδ|ι ἀσπίδ|α ἀσπίδ|ες ἀσπίδ|ων ἀσπί|σι(ν) ἀσπίδ|ας', st: 'ἀσπιδ-', dr: 'de slotletter δ verdwijnt', dw: ['ἀσπίδσι(ν)', 'ἀσπίδαις', 'ἀσπίξι(ν)']},
+  {id: 'prag', g: 'o', grp: 3, t: 'x', nl: ['de zaak', 'de zaken'], f: 'πρᾶγμα πράγματ|ος πράγματ|ι πρᾶγμα πράγματ|α πραγμάτ|ων πράγμα|σι(ν) πράγματ|α', st: 'πραγματ-', dr: 'de slotletter τ verdwijnt', dw: ['πράγματσι(ν)', 'πραγμάτοις', 'πράγμαξι(ν)']},
+  {id: 'som', g: 'o', grp: 3, t: 't', nl: ['het lichaam', 'de lichamen'], f: 'σῶμα σώματ|ος σώματ|ι σῶμα σώματ|α σωμάτ|ων σώμα|σι(ν) σώματ|α', st: 'σωματ-', dr: 'de slotletter τ verdwijnt', dw: ['σώματσι(ν)', 'σωμάτοις', 'σώμαξι(ν)']},
+  {id: 'hell', g: 'm', grp: 3, t: 'p', nl: ['de Griek', 'de Grieken'], f: 'Ἕλλην Ἕλλην|ος Ἕλλην|ι Ἕλλην|α Ἕλλην|ες Ἑλλήν|ων Ἕλλη|σι(ν) Ἕλλην|ας', st: 'Ἑλλην-', dr: 'de slotletter ν verdwijnt', dw: ['Ἕλληνσι(ν)', 'Ἑλλήνοις', 'Ἕλληξι(ν)']},
+  {id: 'leon', g: 'm', grp: 3, t: 'a', nl: ['de leeuw', 'de leeuwen'], f: 'λέων λέοντ|ος λέοντ|ι λέοντ|α λέοντ|ες λεόντ|ων λέου|σι(ν) λέοντ|ας', v: 'λέον', st: 'λεοντ-', dr: '-οντ + σι wordt -ουσι', dw: ['λέοντσι(ν)', 'λέοσι(ν)', 'λεόντοις']},
+  {id: 'ger', g: 'm', grp: 3, t: 'p', nl: ['de oude man', 'de oude mannen'], f: 'γέρων γέροντ|ος γέροντ|ι γέροντ|α γέροντ|ες γερόντ|ων γέρου|σι(ν) γέροντ|ας', v: 'γέρον', st: 'γεροντ-', dr: '-οντ + σι wordt -ουσι', dw: ['γέροντσι(ν)', 'γέροσι(ν)', 'γερόντοις']},
+  {id: 'pat', g: 'm', grp: 3, t: 'p', nl: ['de vader', 'de vaders'], f: 'πατήρ πατρ|ός πατρ|ί πατέρ|α πατέρ|ες πατέρ|ων πατρά|σι(ν) πατέρ|ας', v: 'πάτερ', st: 'πατ(ε)ρ-', dr: 'de uitgang is -ασι(ν)', dw: ['πατέρσι(ν)', 'πατρσί(ν)', 'πατέροις']},
+  {id: 'met', g: 'v', grp: 3, t: 'p', nl: ['de moeder', 'de moeders'], f: 'μήτηρ μητρ|ός μητρ|ί μητέρ|α μητέρ|ες μητέρ|ων μητρά|σι(ν) μητέρ|ας', v: 'μῆτερ', st: 'μητ(ε)ρ-', dr: 'de uitgang is -ασι(ν)', dw: ['μητέρσι(ν)', 'μητρσί(ν)', 'μητέραις']},
+  {id: 'aner', g: 'm', grp: 3, t: 'p', nl: ['de man', 'de mannen'], f: 'ἀνήρ ἀνδρ|ός ἀνδρ|ί ἄνδρ|α ἄνδρ|ες ἀνδρ|ῶν ἀνδρά|σι(ν) ἄνδρ|ας', v: 'ἄνερ', st: 'ἀνδρ-', dr: 'de uitgang is -ασι(ν)', dw: ['ἀνδρσί(ν)', 'ἀνδροῖς', 'ἀνέρσι(ν)']},
+];
+NOUNS.forEach(n => {
+  n.F = n.f.split(' '); n.P = n.F.map(strip);
+  n.V = n.v || n.F[0]; n.Vp = strip(n.V);
+  n.lex = n.lx || `${grave(ART[n.g][0])} ${n.P[0]}, ${n.P[1]}`;
+  n.nm = n.nl.map(x => x.replace(/^(de|het) /, ''));
+  n.het = n.nl[0].startsWith('het ');
+  n.stem = n.st || noAcc(n.F[1].split('|')[0]) + '-';
+});
+const NB = Object.fromEntries(NOUNS.map(n => [n.id, n]));
+const has = (n, tags) => [...tags].some(t => n.t.includes(t));
+const nReads = (n, f) => n.P.map((x, i) => x === f ? i : -1).filter(i => i >= 0);
+
+const WE = ['ω', 'εις', 'ει', 'ομεν', 'ετε', 'ουσι(ν)'];
+const VERBS = [
+  {s: 'λύ', imp: 'λῦε', nl: {inf: 'losmaken', ik: 'maak', t: 'maakt', mv: 'maken', p: 'los'}},
+  {s: 'γράφ', imp: 'γράφε', nl: {inf: 'schrijven', ik: 'schrijf', t: 'schrijft', mv: 'schrijven'}},
+  {s: 'λέγ', imp: 'λέγε', nl: {inf: 'zeggen', ik: 'zeg', t: 'zegt', mv: 'zeggen'}},
+  {s: 'ἄγ', imp: 'ἄγε', nl: {inf: 'leiden', ik: 'leid', t: 'leidt', mv: 'leiden'}},
+  {s: 'ἔχ', imp: 'ἔχε', nl: {inf: 'hebben', ik: 'heb', jij: 'hebt', hij: 'heeft', mv: 'hebben'}},
+  {s: 'βλέπ', imp: 'βλέπε', nl: {inf: 'zien', ik: 'zie', t: 'ziet', mv: 'zien'}},
+  {s: 'τρέχ', imp: 'τρέχε', nl: {inf: 'rennen', ik: 'ren', t: 'rent', mv: 'rennen'}},
+  {s: 'ἐθέλ', imp: 'ἔθελε', nl: {inf: 'willen', ik: 'wil', jij: 'wilt', hij: 'wil', mv: 'willen'}},
+  {s: 'ἀκού', imp: 'ἄκουε', nl: {inf: 'luisteren', ik: 'luister', t: 'luistert', mv: 'luisteren'}},
+  {s: 'κελεύ', imp: 'κέλευε', nl: {inf: 'bevelen', ik: 'beveel', t: 'beveelt', mv: 'bevelen'}},
+  {s: 'πέμπ', imp: 'πέμπε', nl: {inf: 'sturen', ik: 'stuur', t: 'stuurt', mv: 'sturen'}},
+  {s: 'φέρ', imp: 'φέρε', nl: {inf: 'dragen', ik: 'draag', t: 'draagt', mv: 'dragen'}},
+  {s: 'μέν', imp: 'μένε', nl: {inf: 'blijven', ik: 'blijf', t: 'blijft', mv: 'blijven'}},
+  {s: 'παιδεύ', imp: 'παίδευε', nl: {inf: 'opvoeden', ik: 'voed', t: 'voedt', mv: 'voeden', p: 'op'}},
+  {s: 'διώκ', imp: 'δίωκε', nl: {inf: 'achtervolgen', ik: 'achtervolg', t: 'achtervolgt', mv: 'achtervolgen'}},
+  {s: 'θύ', imp: 'θῦε', nl: {inf: 'offeren', ik: 'offer', t: 'offert', mv: 'offeren'}},
+];
+function nlForms(n) {
+  const p = n.p ? ' ' + n.p : '';
+  return [`ik ${n.ik}${p}`, `jij ${n.jij || n.t}${p}`, `hij/zij/het ${n.hij || n.t}${p}`, `wij ${n.mv}${p}`, `jullie ${n.mv}${p}`, `zij ${n.mv}${p}`,
+    `${n.inf} (hele werkwoord)`, `${cap(n.ik)}${p}!`, `${cap(n.ik)}${p}! (tegen meer personen)`];
+}
+VERBS.forEach(v => {
+  v.F = [...WE.map(e => v.s + e), v.s + 'ειν', v.imp, v.s + 'ετε'];
+  v.S = [...WE.map(e => v.s + '|' + e), v.s + '|ειν', v.imp.slice(0, -1) + '|ε', v.s + '|ετε'];
+  v.N = nlForms(v.nl); v.lem = v.F[0]; v.stem = noAcc(v.s) + '-';
+});
+const VB = Object.fromEntries(VERBS.map(v => [v.s, v]));
+const EIMI = {lem: 'εἰμί', eimi: true, nl: {inf: 'zijn'},
+  F: ['εἰμί', 'εἶ', 'ἐστί(ν)', 'ἐσμέν', 'ἐστέ', 'εἰσί(ν)', 'εἶναι', 'ἴσθι', 'ἔστε'],
+  N: ['ik ben', 'jij bent', 'hij/zij/het is', 'wij zijn', 'jullie zijn', 'zij zijn', 'zijn (hele werkwoord)', 'Wees!', 'Wees! (tegen meer personen)']};
+EIMI.S = EIMI.F;
+const ALLV = [...VERBS, EIMI];
+const WL = ['1e persoon enkelvoud (ik)', '2e persoon enkelvoud (jij)', '3e persoon enkelvoud (hij/zij/het)', '1e persoon meervoud (wij)', '2e persoon meervoud (jullie)', '3e persoon meervoud (zij)', 'infinitivus', 'imperativus enkelvoud', 'imperativus meervoud'];
+const WROW = ['ik', 'jij', 'hij, zij, het', 'wij', 'jullie', 'zij', 'infinitivus', 'imperativus ev', 'imperativus mv'];
+
+const PRON = [
+  {k: '1ev', h: '1', f: ['ἐγώ', 'ἐμοῦ, μου', 'ἐμοί, μοι', 'ἐμέ, με'], m: ['ik', '(van) mij', '(voor/aan) mij', 'mij']},
+  {k: '2ev', h: '2', f: ['σύ', 'σοῦ', 'σοί', 'σέ'], m: ['jij', '(van) jou', '(voor/aan) jou', 'jou']},
+  {k: '3m', h: '3 m', f: ['—', 'αὐτοῦ', 'αὐτῷ', 'αὐτόν'], m: ['', '(van) hem', '(voor/aan) hem', 'hem']},
+  {k: '3v', h: '3 v', f: ['—', 'αὐτῆς', 'αὐτῇ', 'αὐτήν'], m: ['', '(van) haar', '(voor/aan) haar', 'haar']},
+  {k: '3o', h: '3 o', f: ['—', 'αὐτοῦ', 'αὐτῷ', 'αὐτό'], m: ['', 'ervan', 'ervoor', 'het']},
+  {k: '1mv', h: '1', f: ['ἡμεῖς', 'ἡμῶν', 'ἡμῖν', 'ἡμᾶς'], m: ['wij', '(van) ons', '(voor/aan) ons', 'ons']},
+  {k: '2mv', h: '2', f: ['ὑμεῖς', 'ὑμῶν', 'ὑμῖν', 'ὑμᾶς'], m: ['jullie', '(van) jullie', '(voor/aan) jullie', 'jullie']},
+  {k: '3mm', h: '3 m', f: ['—', 'αὐτῶν', 'αὐτοῖς', 'αὐτούς'], m: ['', '(van) hen', '(voor/aan) hen', 'hen']},
+  {k: '3mv', h: '3 v', f: ['—', 'αὐτῶν', 'αὐταῖς', 'αὐτάς'], m: ['', '(van) hen', '(voor/aan) hen', 'hen']},
+  {k: '3mo', h: '3 o', f: ['—', 'αὐτῶν', 'αὐτοῖς', 'αὐτά'], m: ['', 'ervan', 'ervoor', 'ze']},
+];
+const PL = {'1ev': '1e persoon enkelvoud', '2ev': '2e persoon enkelvoud', '3m': '3e persoon enkelvoud mannelijk', '3v': '3e persoon enkelvoud vrouwelijk', '3o': '3e persoon enkelvoud onzijdig',
+  '1mv': '1e persoon meervoud', '2mv': '2e persoon meervoud', '3mm': '3e persoon meervoud mannelijk', '3mv': '3e persoon meervoud vrouwelijk', '3mo': '3e persoon meervoud onzijdig'};
+const P3 = {'3m': ['m', 0], '3v': ['v', 0], '3o': ['o', 0], '3mm': ['m', 1], '3mv': ['v', 1], '3mo': ['o', 1]};
+const PQ = [];
+PRON.forEach(p => p.f.forEach((cell, c) => {
+  if (cell === '—') return;
+  const sem = (p.k === '3mm' || p.k === '3mv' ? '3p' : p.k) + c;
+  PQ.push({k: p.k, c, disp: cell, forms: cell.split(', '), m: p.m[c], sem});
+}));
+function aKey(k, c) { const x = P3[k]; return x ? ART[x[0]][x[1] * 4 + c] : null; }
+
+/* ================= uitspraak ================= */
+let mode = store.get('gr:mode', 0) ? 1 : 0;
+const DIPH = {'αι': ['ai', 'ai'], 'ει': ['ei', 'ee'], 'οι': ['oi', 'oi'], 'υι': ['uui', 'uui'], 'αυ': ['au', 'auw'], 'ευ': ['ui', 'ew'], 'ου': ['oe', 'oo'], 'ηυ': ['èu', 'èw']};
+const VS = {'α': ['a', 'a'], 'ε': ['e', 'e'], 'η': ['è', 'è'], 'ι': ['i', 'i'], 'ο': ['o', 'o'], 'υ': ['u', 'u'], 'ω': ['oo', 'òò']};
+const ISU = {'α': ['aai', 'aai'], 'η': ['èèi', 'èèi'], 'ω': ['ooi', 'òòi']};
+const CS = {'β': ['b', 'b'], 'γ': ['g', 'g'], 'δ': ['d', 'd'], 'ζ': ['dz', 'zd'], 'θ': ['th', 'th'], 'κ': ['k', 'k'], 'λ': ['l', 'l'], 'μ': ['m', 'm'], 'ν': ['n', 'n'], 'ξ': ['ks', 'ks'], 'π': ['p', 'p'], 'ρ': ['r', 'r'], 'σ': ['s', 's'], 'ς': ['s', 's'], 'τ': ['t', 't'], 'φ': ['f', 'ph'], 'χ': ['ch', 'kh'], 'ψ': ['ps', 'ps']};
+const GC = {'γ': ['ng', 'ng'], 'κ': ['nk', 'nk'], 'χ': ['nch', 'nkh'], 'ξ': ['nks', 'nks']};
+const hasAcc = m => /[\u0300\u0301\u0342]/.test(m);
+// err: foutmodi voor foute antwoorden. h: geen h, H: h bij lenis, g: γγ als gg, d: tweeklank los, l: lang als kort, c: θφχζ fout, i: iota vergeten, u: υ als oe
+function klank(w, m, err = '') {
+  const u = units(w), segs = [], E = k => err.includes(k);
+  let i = 0;
+  while (i < u.length) {
+    const a = u[i], c = a.b.toLowerCase();
+    if (!isL(a.b)) { segs.push({g: a.b + a.m, s: a.b, k: ''}); i++; continue; }
+    const b = u[i + 1], bc = b && b.b.toLowerCase();
+    if (isV(c)) {
+      if (b && DIPH[c + bc] && !b.m.includes(DIA)) {
+        const ms = a.m + b.m, h = ms.includes(ASP);
+        let s = E('d') ? VS[c][m] + VS[bc][m] : DIPH[c + bc][m];
+        if (h && !E('h')) s = 'h' + s; else if (!h && ms.includes(LEN) && E('H')) s = 'h' + s;
+        segs.push({g: fromU([a, b]), s, k: 'di', h, acc: hasAcc(ms), d: c + bc});
+        i += 2; continue;
+      }
+      const isub = a.m.includes(ISUB);
+      let s = isub && !E('i') ? ISU[c][m] : VS[c][m];
+      if (E('l')) { if (c === 'ω') s = s.replace(/oo|òò/, 'o'); if (c === 'η') s = s.replace(/è+/, 'e'); }
+      if (E('u') && c === 'υ') s = 'oe';
+      const h = a.m.includes(ASP);
+      if (h && !E('h')) s = 'h' + s; else if (!h && a.m.includes(LEN) && E('H')) s = 'h' + s;
+      segs.push({g: fromU([a]), s, k: isub ? 'is' : '', h, acc: hasAcc(a.m)});
+      i++; continue;
+    }
+    if (c === 'γ' && b && GC[bc]) {
+      segs.push({g: fromU([a, b]), s: E('g') ? 'g' + CS[bc][m] : GC[bc][m], k: 'mc', c: bc});
+      i += 2; continue;
+    }
+    let s = CS[c] ? CS[c][m] : c;
+    if (E('c') && 'θφχζ'.includes(c)) s = {'θ': 't', 'φ': 'p', 'χ': 'k', 'ζ': 'z'}[c];
+    const h = c === 'ρ' && a.m.includes(ASP);
+    if (h && !E('h')) s = 'rh';
+    segs.push({g: fromU([a]), s, k: 'ζξψ'.includes(c) ? 'dbl' : '', h, c});
+    i++;
+  }
+  if (segs.length && w[0] !== w[0].toLowerCase()) segs[0].s = cap(segs[0].s);
+  return {segs, txt: segs.map(x => x.s).join('')};
+}
+const trB = r => r.segs.map(x => x.acc ? `<b>${x.s}</b>` : x.s).join('');
+const EM = ['h', 'H', 'g', 'd', 'l', 'c', 'i', 'u'];
+function varianten(w, m) {
+  const ok = klank(w, m).txt, set = new Set();
+  for (let a = 0; a < EM.length; a++) { set.add(klank(w, m, EM[a]).txt); for (let b = a + 1; b < EM.length; b++) set.add(klank(w, m, EM[a] + EM[b]).txt); }
+  set.delete(ok); return [...set];
+}
+function segUitleg(x) {
+  const g = gr(x.g), s = `<b>${x.s.toLowerCase()}</b>`;
+  if (x.k === 'di') return `${g} is een tweeklank: ${s}`;
+  if (x.k === 'mc') return `${g}: een γ vóór ${gr(x.c)} klinkt als n: ${s}`;
+  if (x.k === 'dbl') return `${g} is een dubbele medeklinker: ${s}`;
+  if (x.k === 'is') return `${g} heeft een iota subscriptum: ${s}`;
+  if (x.h) return `${g} heeft een spiritus asper: ${s}`;
+  if (x.c && 'θφχ'.includes(x.c)) return `${g} klinkt als ${s}`;
+  return '';
+}
+function uitleg(w, m) {
+  const r = klank(w, m), L = r.segs.map(segUitleg).filter(Boolean);
+  return (L.length ? L.join('<br>') + '<br>' : '') + `Klemtoon op de lettergreep met het accent: <b>${trB(r)}</b>`;
+}
+const UW = ['Γλαῦκος', 'Ζεύς', 'Πλοῦτος', 'Ποσειδῶν', 'Φοῖβος', 'Γαῖα', 'Μοῦσα', 'Αἴγυπτος', 'Εὐρώπη', 'Οὐρανός', 'εἰρήνη', 'Οἰδίπους', 'αὐτόματος',
+  'ἄγγελος', 'Γάγγης', 'ἄγκυρα', 'Κεγχρεία', 'λύγξ', 'Σφίγξ', 'ψυχή', 'ξένος', 'φιλοσοφία', 'θέατρον',
+  'Ἀθηνᾶ', 'Ἑρμῆς', 'Ὅμηρος', 'Ἡρακλῆς', 'Ῥόδος', 'ῥυθμός', 'ὕδωρ', 'ἱστορία', 'ὡρολόγιον', 'ἀθλητής', 'Ὀδυσσεύς',
+  'Θρᾴκη', 'Πτῷον', 'ᾠδή', 'τραγῳδία', 'κωμῳδία'];
+const UWG = [['Tweeklanken', ['Γλαῦκος', 'Ζεύς', 'Πλοῦτος', 'Ποσειδῶν', 'Φοῖβος', 'Γαῖα', 'Μοῦσα', 'Αἴγυπτος', 'Εὐρώπη', 'Οὐρανός', 'εἰρήνη', 'Οἰδίπους', 'αὐτόματος']],
+  ['Medeklinkers', ['ἄγγελος', 'Γάγγης', 'ἄγκυρα', 'Κεγχρεία', 'λύγξ', 'Σφίγξ', 'ψυχή', 'ξένος', 'φιλοσοφία', 'θέατρον']],
+  ['Spiritus', ['Ἀθηνᾶ', 'Ἑρμῆς', 'Ὅμηρος', 'Ἡρακλῆς', 'Ῥόδος', 'ῥυθμός', 'ὕδωρ', 'ἱστορία', 'ὡρολόγιον', 'ἀθλητής', 'Ὀδυσσεύς']],
+  ['Iota subscriptum', ['Θρᾴκη', 'Πτῷον', 'ᾠδή', 'τραγῳδία', 'κωμῳδία']]];
+const UWQ = [0, 1].map(m => UW.filter(w => varianten(w, m).length >= 3));
+const ALFA = [
+  ['Α', 'α', 'alfa', ['a', 'a']], ['Β', 'β', 'bèta', ['b', 'b']], ['Γ', 'γ', 'gamma', ['g', 'g']], ['Δ', 'δ', 'delta', ['d', 'd']],
+  ['Ε', 'ε', 'epsilon', ['e (kort)', 'e (kort)']], ['Ζ', 'ζ', 'dzèta', ['dz', 'zd']], ['Η', 'η', 'èta', ['è (lang)', 'è (lang)']], ['Θ', 'θ', 'thèta', ['th', 'th']],
+  ['Ι', 'ι', 'iota', ['i', 'i']], ['Κ', 'κ', 'kappa', ['k', 'k']], ['Λ', 'λ', 'lambda', ['l', 'l']], ['Μ', 'μ', 'mu', ['m', 'm']],
+  ['Ν', 'ν', 'nu', ['n', 'n']], ['Ξ', 'ξ', 'ksi', ['ks', 'ks']], ['Ο', 'ο', 'omikron', ['o (kort)', 'o (kort)']], ['Π', 'π', 'pi', ['p', 'p']],
+  ['Ρ', 'ρ', 'rho', ['r', 'r']], ['Σ', 'σ ς', 'sigma', ['s', 's']], ['Τ', 'τ', 'tau', ['t', 't']], ['Υ', 'υ', 'upsilon', ['u (als in nu)', 'u (als in nu)']],
+  ['Φ', 'φ', 'phi', ['f', 'ph']], ['Χ', 'χ', 'chi', ['ch', 'kh']], ['Ψ', 'ψ', 'psi', ['ps', 'ps']], ['Ω', 'ω', 'omega', ['oo (lang)', 'òò (lang)']]];
+const ASPW = ['Ἑρμῆς', 'Ὅμηρος', 'Ἡρακλῆς', 'ὕδωρ', 'ἱστορία', 'ἥρως', 'Ἑλλάς', 'ὡρολόγιον', 'ἵππος', 'ἡμέρα'];
+const LENW = ['ἄγγελος', 'Ἀθηνᾶ', 'αὐτόματος', 'Οὐρανός', 'Αἴγυπτος', 'εἰρήνη', 'ἀθλητής', 'Ὀδυσσεύς', 'ἄνθρωπος', 'ἀσπίς', 'ἐγώ', 'Εὐρώπη', 'ᾠδή', 'Οἰδίπους'];
+
+/* ================= zinnen ================= */
+const SV = [
+  {g: ['βλέπει', 'βλέπουσι(ν)'], n: ['ziet', 'zien'], s: 'pa', o: 'pat', vb: 'βλέπ'},
+  {g: ['καλεῖ', 'καλοῦσι(ν)'], n: ['roept', 'roepen'], s: 'p', o: 'pa'},
+  {g: ['διώκει', 'διώκουσι(ν)'], n: ['achtervolgt', 'achtervolgen'], s: 'pa', o: 'pa', vb: 'διώκ'},
+  {g: ['ἄγει', 'ἄγουσι(ν)'], n: ['leidt', 'leiden'], s: 'p', o: 'pa', vb: 'ἄγ'},
+  {g: ['ἔχει', 'ἔχουσι(ν)'], n: ['heeft', 'hebben'], s: 'p', o: 'ha', vb: 'ἔχ'},
+  {g: ['φέρει', 'φέρουσι(ν)'], n: ['draagt', 'dragen'], s: 'p', o: 'c', vb: 'φέρ'},
+];
+const DATV = {g: ['παρέχει', 'παρέχουσι(ν)'], n: ['geeft', 'geven'], s: 'p', oid: ['dor', 'asp', 'hipp']};
+const INSV = [
+  {g: ['πείθει', 'πείθουσι(ν)'], n: ['overtuigt', 'overtuigen'], s: 'p', o: 'p', ins: 'λόγοις', insNl: 'met woorden'},
+  {g: ['φυλάττει', 'φυλάττουσι(ν)'], n: ['beschermt', 'beschermen'], s: 'p', o: 'pa', ins: 'ἀσπίδι', insNl: 'met een schild'}];
+const person = n => n.t.includes('p');
+const pickN = (pred, excl = []) => { const pool = NOUNS.filter(n => pred(n) && !excl.includes(n.id)); return pool.length ? pick(pool) : null; };
+function np(n, num, k, c, g) { const i = num * 4 + k; return [{w: ART[n.g][i], c, g}, {w: n.P[i], c, g}]; }
+const npT = (r, k) => zin(np(r.n, r.num, k), false);
+function mkZin(type, opt = {}) {
+  let z;
+  for (let t = 0; t < 200; t++) {
+    const V = type === 'svo' ? pick(opt.verbs || SV) : type === 'dat' ? DATV : pick(INSV);
+    const sN = pickN(n => has(n, V.s));
+    const oN = type === 'dat' ? pickN(n => V.oid.includes(n.id), [sN.id]) : pickN(n => has(n, V.o) && !n.t.includes('x'), [sN.id]);
+    if (!oN || (sN.g === 'o' && oN.g === 'o') || sN.nl[0] === oN.nl[0]) continue;
+    if (opt.noNeutO && oN.g === 'o') continue;
+    z = {type, V, S: {n: sN, num: rnd(0, 1)}, O: {n: oN, num: rnd(0, 1)}, D: null, I: null, G: null, omit: false};
+    if (type === 'dat') { const dN = pickN(n => person(n) && n.nl[0] !== sN.nl[0] && n.nl[0] !== oN.nl[0], [sN.id, oN.id]); z.D = {n: dN, num: rnd(0, 1)}; }
+    if (type === 'ins') z.I = {g: V.ins, nl: V.insNl};
+    break;
+  }
+  if (opt.gen) addGen(z);
+  z.order = shuffle(['S', 'V', 'O', ...(z.D ? ['D'] : []), ...(z.I ? ['I'] : [])]);
+  return z;
+}
+function addGen(z) { const ex = [z.S.n, z.O.n, ...(z.D ? [z.D.n] : [])]; z.G = {n: pickN(n => person(n) && !ex.some(x => x.nl[0] === n.nl[0])), num: rnd(0, 1)}; }
+const vnum = z => (z.S.n.g === 'o' && z.S.num === 1) ? 0 : z.S.num;
+function zToks(z, o = {}) {
+  const c = (r, k) => [o.color ? k : '', o.mark === r ? 'mk' : ''].filter(Boolean).join(' ');
+  const P = {
+    S: z.omit ? [] : np(z.S.n, z.S.num, 0, c('S', 'nom'), 'S'),
+    V: [{w: z.V.g[vnum(z)], c: c('V', 'pv'), g: 'V'}],
+    O: np(z.O.n, z.O.num, 3, c('O', 'acc'), 'O'),
+    D: z.D ? np(z.D.n, z.D.num, 2, c('D', 'dat'), 'D') : [],
+    I: z.I ? [{w: z.I.g, c: c('I', 'dat'), g: 'I'}] : []
+  };
+  if (z.G) P.O = P.O.concat(np(z.G.n, z.G.num, 1, c('G', 'gen'), 'G'));
+  return z.order.flatMap(r => P[r]).concat(o.noP ? [] : [{p: '.'}]);
+}
+function zNl(z, html = false) {
+  const vn = z.omit ? vnum(z) : z.S.num;
+  const P = [[z.omit ? (vn ? 'zij' : 'hij') : z.S.n.nl[z.S.num], 'nom'], [z.V.n[vn], 'pv']];
+  if (z.D) P.push([z.D.n.nl[z.D.num], 'dat']);
+  P.push([z.O.n.nl[z.O.num], 'acc']);
+  if (z.G) P.push(['van ' + z.G.n.nl[z.G.num], 'gen']);
+  if (z.I) P.push([z.I.nl, 'dat']);
+  P[0][0] = cap(P[0][0]);
+  return P.map(([t, k]) => html ? `<span class="${k}">${t}</span>` : t).join(' ') + '.';
+}
+function zVar(z, kinds) {
+  const y = {...z, S: {...z.S}, O: {...z.O}, D: z.D && {...z.D}, G: z.G && {...z.G}};
+  for (const k of kinds.split(' ')) {
+    if (k === 'swap') { if (y.D) [y.S, y.D] = [y.D, y.S]; else [y.S, y.O] = [y.O, y.S]; }
+    else if (k === 'fS') y.S.num ^= 1;
+    else if (k === 'fO') y.O.num ^= 1;
+    else if (k === 'fD') y.D.num ^= 1;
+    else if (k === 'fG') y.G.num ^= 1;
+    else if (k === 'Gs') { y.G = {...y.G}; [y.G.n, y.O.n] = [y.O.n, y.G.n]; }
+  }
+  return y;
+}
+function zLines(z, html) {
+  const L = [], vn = vnum(z), dn = z.omit ? vn : z.S.num;
+  const it = (c, t) => html ? `<li data-c="${c}">${t}</li>` : t;
+  L.push(it('pv', `${gr(z.V.g[vn])}: persoonsvorm, ${NUMS[vn]} → <b>${z.V.n[dn]}</b>`));
+  if (z.omit) L.push(it('nom', `geen nominativus: het onderwerp zit in de persoonsvorm → <b>${vn ? 'zij' : 'hij of zij'}</b>`));
+  else L.push(it('nom', `${gr(npT(z.S, 0))}: nominativus ${NUMS[z.S.num]} → onderwerp: <b>${z.S.n.nl[z.S.num]}</b>`));
+  if (!z.omit && z.S.n.g === 'o' && z.S.num === 1) L.push(it('x', 'onzijdig meervoud als onderwerp: de persoonsvorm staat in het enkelvoud'));
+  if (z.D) L.push(it('dat', `${gr(npT(z.D, 2))}: dativus ${NUMS[z.D.num]} → meewerkend voorwerp: <b>(aan) ${z.D.n.nl[z.D.num]}</b>`));
+  L.push(it('acc', `${gr(npT(z.O, 3))}: accusativus ${NUMS[z.O.num]} → lijdend voorwerp: <b>${z.O.n.nl[z.O.num]}</b>`));
+  if (z.G) L.push(it('gen', `${gr(npT(z.G, 1))}: genitivus ${NUMS[z.G.num]} → bijvoeglijke bepaling: <b>van ${z.G.n.nl[z.G.num]}</b>`));
+  if (z.I) L.push(it('dat', `${gr(z.I.g)}: dativus → bijwoordelijke bepaling: <b>${z.I.nl}</b>`));
+  return L;
+}
+
+/* ================= vragen ================= */
+function mk(html, ok, pool, hint, sol, n = 4) {
+  const opts = shuffle([...new Set(pool)].filter(x => x !== ok)).slice(0, n - 1);
+  const mc = shuffle([ok, ...opts]);
+  return {html, mc, ok: mc.indexOf(ok), hint, sol};
+}
+function con(bank) {
+  const f = () => { const [q, a, d, s] = pick(bank); return mk(W(q), W(a), d.map(W), 'Lees de uitleg bij dit onderwerp nog eens.', W(s || a)); };
+  return f;
+}
+const mkd = (html, j) => html.replace(/^(.*)$/, m => m); // placeholder
+function markSeg(segs, j) { return segs.map((x, i) => i === j ? `<mark>${x.g}</mark>` : x.g).join(''); }
+const mName = () => mode ? 'oorspronkelijke' : 'traditionele';
+
+/* ---- lezen ---- */
+function gUitspraak() {
+  const w = pick(UWQ[mode]), r = klank(w, mode);
+  return mk(`Hoe spreek je dit woord uit (${mName()} uitspraak)? <span class="gr big" lang="grc">${w}</span>`, r.txt, varianten(w, mode),
+    'Zoek eerst de tweeklanken, een γ vóór een medeklinker en de spiritus.', uitleg(w, mode));
+}
+function gTweeklank() {
+  const items = [];
+  UW.forEach(w => klank(w, mode).segs.forEach((x, j) => { if (x.k === 'di') items.push([w, j]); }));
+  const [w, j] = pick(items), x = klank(w, mode).segs[j], d = x.d, ok = x.s.replace(/^h/i, '').toLowerCase();
+  const other = DIPH[d][1 - mode];
+  const pool = ['ai', 'ei', 'oi', 'au', 'ui', 'oe', 'eu', 'ou', 'ee', 'oo', VS[d[0]][mode] + VS[d[1]][mode]].filter(p => p !== other || other === ok);
+  return mk(`Hoe spreek je de gemarkeerde tweeklank uit (${mName()} uitspraak)? <span class="gr big" lang="grc">${markSeg(klank(w, mode).segs, j)}</span>`, ok, pool,
+    'Twee klinkers met als tweede letter ι of υ vormen samen één klank.', `${gr(x.g)} is een tweeklank: <b>${ok}</b>. Het hele woord: <b>${trB(klank(w, mode))}</b>.`);
+}
+const MPOOL = {mc: ['ng', 'nk', 'nks', 'gg', 'gk', 'gks', 'gch', 'nch', 'nkh'], 'ζ': ['dz', 'zd', 'z', 'ts'], 'ξ': ['ks', 'ps', 'gz', 'x'], 'ψ': ['ps', 'ks', 'sp', 'f'], 'θ': ['th', 't', 'd', 'f'], 'φ': ['f', 'ph', 'p', 'b'], 'χ': ['ch', 'kh', 'k', 'g']};
+function gMedeklinker() {
+  const items = [];
+  UW.forEach(w => klank(w, mode).segs.forEach((x, j) => { if (x.k === 'mc' || 'ζξψθφχ'.includes(x.c || '_')) items.push([w, j]); }));
+  const [w, j] = pick(items), segs = klank(w, mode).segs, x = segs[j], ok = x.s.toLowerCase();
+  const other = klank(w, 1 - mode).segs[j].s.toLowerCase();
+  const pool = (x.k === 'mc' ? MPOOL.mc : MPOOL[x.c]).filter(p => p !== other || other === ok);
+  return mk(`Hoe spreek je het gemarkeerde deel uit (${mName()} uitspraak)? <span class="gr big" lang="grc">${markSeg(segs, j)}</span>`, ok, pool,
+    'Een γ vóór γ, κ, χ of ξ klinkt als n. ζ, ξ en ψ zijn twee klanken in één letter.', `${segUitleg(x) || gr(x.g) + ' klinkt als <b>' + ok + '</b>'}. Het hele woord: <b>${trB(klank(w, mode))}</b>.`);
+}
+function gSpiritus() {
+  const asp = coin(), ok = pick(asp ? ASPW : LENW), pool = (asp ? LENW : ASPW).map(gr);
+  return mk(asp ? 'Welk woord begint met een h-klank?' : 'Welk woord begint <b>niet</b> met een h-klank?', gr(ok), pool,
+    'Kijk naar het haakje boven de eerste klinker: ῾ is een h, ᾿ hoor je niet. Bij een tweeklank staat het op de tweede letter.',
+    `${gr(ok)} heeft een spiritus ${asp ? 'asper: je zegt een h' : 'lenis: die hoor je niet'}. Uitspraak: <b>${trB(klank(ok, mode))}</b>.`);
+}
+const LZ = [
+  ['ὁ παῖς γράφει· ὁ πατὴρ ἀκούει.', 'De jongen schrijft; de vader luistert.'],
+  ['ὦ φίλε, τί γράφεις;', 'Vriend, wat schrijf je?'],
+  ['τὰ τέκνα τρέχει.', 'De kinderen rennen.'],
+  ['ἄκουε, ὦ παῖ.', 'Luister, jongen.'],
+  ['ὁ λέων μένει· οἱ ἵπποι τρέχουσιν.', 'De leeuw blijft; de paarden rennen.'],
+  ['τίνα βλέπεις;', 'Wie zie je?'],
+  ['ποῦ μένει ὁ γέρων;', 'Waar blijft de oude man?'],
+  ['ἡ κόρη λέγει· «τίς ἐστι Ζεύς;»', 'Het meisje zegt: ‘Wie is Zeus?’'],
+  ['ὁ πατὴρ λέγει· «ἄκουε, ὦ παῖ.»', 'De vader zegt: ‘Luister, kind.’']];
+const PN = {'.': 'een punt', ',': 'een komma', ';': 'een vraagteken', '·': 'een dubbele punt of puntkomma', '«': 'aanhalingstekens', '»': 'aanhalingstekens'};
+function gLeesteken() {
+  const [s, nl] = pick(LZ), pos = [...s].map((ch, i) => PN[ch] ? i : -1).filter(i => i >= 0), j = pick(pos), ch = s[j];
+  const h = s.slice(0, j) + `<mark>${ch}</mark>` + s.slice(j + 1);
+  return mk(`Wat betekent het gemarkeerde leesteken? <span class="gr zq" lang="grc">${h}</span>`, PN[ch], [...new Set(Object.values(PN))],
+    'Het Griekse vraagteken lijkt op onze puntkomma. « en » zijn aanhalingstekens.', `${gr(ch)} is ${PN[ch]}. Vertaling: ${nl}`);
+}
+function gLetter() {
+  const L = pick(ALFA);
+  if (coin()) return mk(`Hoe spreek je deze letter uit (${mName()} uitspraak)? <span class="gr big" lang="grc">${L[0]} ${L[1]}</span>`, L[3][mode], ALFA.map(x => x[3][mode]),
+    'Kijk in het alfabet onder de uitleg.', `${gr(L[0] + ' ' + L[1])} heet ${L[2]} en klinkt als <b>${L[3][mode]}</b>.`);
+  return mk(`Welke letter is de <b>${L[2]}</b>?`, gr(L[1]), ALFA.map(x => gr(x[1])), 'Kijk in het alfabet onder de uitleg.', `De ${L[2]} is ${gr(L[0] + ' ' + L[1])} en klinkt als <b>${L[3][mode]}</b>.`);
+}
+const C_LEZEN = [
+  ['Wat doet een spiritus asper (῾) boven een klinker?', 'Je zegt een h vóór de klinker.', ['Je zegt de klinker lang.', 'Je spreekt de klinker niet uit.', 'Je legt de klemtoon op die klinker.']],
+  ['Wat doet een spiritus lenis (᾿) boven een klinker?', 'Niets: je hoort hem niet.', ['Je zegt een h vóór de klinker.', 'Je zegt de klinker kort.', 'Je spreekt de klinker niet uit.']],
+  ['Waar staat de spiritus bij een tweeklank aan het begin van een woord?', 'Op de tweede letter, zoals in αὐτός.', ['Op de eerste letter.', 'Boven de medeklinker erna.', 'Bij een tweeklank staat geen spiritus.']],
+  ['Waar staat de spiritus bij een hoofdletter?', 'Vóór de hoofdletter, zoals in Ἀθηνᾶ.', ['Boven de tweede letter.', 'Onder de hoofdletter.', 'Een hoofdletter krijgt geen spiritus.']],
+  ['Wat betekent een punt halverwege de regel (·)?', 'Een dubbele punt of puntkomma.', ['Een vraagteken.', 'Een uitroepteken.', 'Het eind van een alinea.']],
+  ['Welke spiritus krijgt een ρ aan het begin van een woord?', 'Altijd een asper: ῥ.', ['Altijd een lenis.', 'Geen spiritus.', 'Dat verschilt per woord.']],
+  ['Wat is een iota subscriptum?', 'Een kleine ι onder een lange klinker: ᾳ, ῃ, ῳ.', ['Een accent op de ι.', 'Een ι achter een korte klinker.', 'Een spiritus op de ι.']],
+  ['Hoe schrijf je de iota van een tweeklank met een korte klinker, zoals ε of ο?', 'Erachter: ει, οι.', ['Eronder: ῃ, ῳ.', 'Ervoor.', 'Je schrijft hem niet.']],
+  ['Welke sigma schrijf je aan het eind van een woord?', 'ς', ['σ', 'Σ', 'ζ']],
+  ['Wat gebeurt er met een acutus op de laatste lettergreep als er nog een woord volgt?', 'Hij wordt een gravis.', ['Hij wordt een circumflexus.', 'Hij verdwijnt.', 'Hij schuift een lettergreep op.']],
+  ['Op welke lettergreep leg je de klemtoon?', 'Op de lettergreep met het accent.', ['Altijd op de eerste.', 'Altijd op de laatste.', 'Op de lettergreep met de spiritus.']],
+  ['Hoeveel letters heeft het Griekse alfabet?', '24', ['26', '22', '28']],
+  ['Welke letter is een dubbele medeklinker?', 'ψ', ['φ', 'θ', 'χ']],
+  ['Wat is het verschil tussen ο en ω?', 'ο is een korte o, ω een lange.', ['ο is een lange o, ω een korte.', 'Er is geen verschil.', 'ω spreek je uit als w.']],
+  ['Wat is het verschil tussen ε en η?', 'ε is een korte e, η een lange è.', ['ε is een lange e, η een korte.', 'Er is geen verschil.', 'η spreek je uit als n.']],
+  ['Hoe spreek je een γ uit vóór κ, γ, χ of ξ?', 'als n', ['als g', 'als ch', 'je spreekt hem niet uit']],
+  ['Wat is een tweeklank?', 'Twee klinkers die samen één klank maken.', ['Een klinker die je twee keer zegt.', 'Twee medeklinkers naast elkaar.', 'Een klinker met twee accenten.']]];
+C_LEZEN.push(['Welk teken is in het Grieks een vraagteken?', '<span class="gr">;</span>', ['<span class="gr">·</span>', '?', '!']], ['Wat betekenen « en » in een Griekse tekst?', 'aanhalingstekens', ['haakjes', 'een vraag', 'een citaat uit een ander boek']]);
+
+/* ---- lidwoord ---- */
+const artReads = f => { const r = []; AG.forEach(g => ART[g].forEach((x, i) => { if (x === f) r.push([g, i]); })); return r; };
+const artLab = (g, i) => `${CASES[i % 4]} ${NUMS[i >> 2]}, ${GEN[g]}`;
+const ALLART = [...new Set(AG.flatMap(g => ART[g]))];
+function gGeslacht() {
+  for (;;) {
+    const n = pick(NOUNS), i = rnd(0, 7), a = ART[n.g][i];
+    if (n.lx) continue;
+    if (new Set(artReads(a).map(r => r[0])).size !== 1) continue;
+    return mk(`Welk geslacht heeft dit woord? <span class="gr big" lang="grc">${zin([{w: a}, {w: n.P[i]}], false)}</span>`, GEN[n.g], Object.values(GEN),
+      'Kijk naar het lidwoord, niet naar de uitgang of de Nederlandse vertaling.',
+      `Het lidwoord ${gr(a)} is ${artReads(a).map(r => artLab(...r)).join(' of ')}. Het woord is dus ${GEN[n.g]}: ${gr(n.lex)} (${n.nl[0]}).`, 3);
+  }
+}
+function gArtVorm() {
+  const g = pick(AG), i = rnd(0, 7), f = ART[g][i];
+  return mk(`Welk lidwoord is <b>${artLab(g, i)}</b>?`, gr(f), ALLART.map(gr),
+    'Genitivus meervoud is altijd τῶν. In de dativus zit een iota. Onzijdig: nominativus = accusativus.',
+    `${artLab(g, i)}: ${gr(f)}. Hele rij ${GEN[g]} ${NUMS[i >> 2]}: ${gr(ART[g].slice((i >> 2) * 4, (i >> 2) * 4 + 4).join(', '))}.`);
+}
+function gArtBepaal() {
+  const f = pick(ALLART), R = artReads(f), [g, i] = pick(R), labs = R.map(r => artLab(...r));
+  const pool = AG.flatMap(G => ART[G].map((x, j) => artLab(G, j))).filter(l => !labs.includes(l));
+  return mk(`Wat kan het lidwoord ${gr(f)} zijn?`, artLab(g, i), pool, 'Zoek de vorm op in de tabel. Sommige vormen komen vaker voor.',
+    `${gr(f)} kan zijn: ${labs.join('; ')}.`);
+}
+function gCongr() {
+  const n = pick(NOUNS), i = rnd(0, 7), f = n.P[i], ok = ART[n.g][i];
+  const R = nReads(n, f), also = R.map(j => ART[n.g][j]);
+  return mk(`Welk lidwoord past bij ${gr(f)}? <span class="mut">(van ${gr(n.lex)})</span>`, gr(ok), ALLART.filter(a => !also.includes(a)).map(gr),
+    'Bepaal eerst naamval en getal van het woord. Het geslacht zie je aan het lidwoord in de woordenlijstvorm.',
+    `${gr(f)} is ${R.map(cl).join(' of ')} van een ${GEN[n.g]} woord: ${gr(zin([{w: ok}, {w: f}], false))}.`);
+}
+function gVertaalArt() {
+  const n = pick(NOUNS), i = rnd(0, 7);
+  const lab = j => { const t = n.nl[j >> 2]; return [`${t} (onderwerp)`, `van ${t}`, `aan ${t}`, `${t} (lijdend voorwerp)`][j % 4]; };
+  const R = [...Array(8).keys()].filter(j => n.P[j] === n.P[i] && ART[n.g][j] === ART[n.g][i]);
+  const pool = [...Array(8).keys()].filter(j => !R.includes(j)).map(lab);
+  return mk(`Wat betekent ${gr(zin([{w: ART[n.g][i]}, {w: n.P[i]}], false))}?`, lab(i), pool,
+    'Nominativus: onderwerp. Genitivus: van. Dativus: aan. Accusativus: lijdend voorwerp.',
+    `${gr(zin([{w: ART[n.g][i]}, {w: n.P[i]}], false))} is ${R.map(cl).join(' of ')}: ${R.map(lab).join(' of ')}.`);
+}
+const C_LW = [
+  ['Welke naamval heeft geen lidwoord?', 'vocativus', ['nominativus', 'genitivus', 'dativus']],
+  ['Aan welke naamval herken je τῷ, τῇ, τοῖς en ταῖς?', 'dativus', ['genitivus', 'nominativus', 'accusativus']],
+  ['Welke vorm van het lidwoord is in alle drie de geslachten gelijk?', 'τῶν', ['τοῦ', 'τοῖς', 'τά']],
+  ['Hoe vertaal je ἵππος zonder lidwoord?', 'een paard', ['het paard', 'de paarden', 'paarden']],
+  ['Welke twee naamvallen zijn bij onzijdige woorden altijd gelijk?', 'nominativus en accusativus', ['genitivus en dativus', 'nominativus en genitivus', 'dativus en accusativus']],
+  ['In welke naamvallen zijn mannelijk en onzijdig gelijk?', 'genitivus en dativus', ['nominativus en accusativus', 'alleen in de nominativus', 'nergens']],
+  ['ἡ χώρα betekent het land. Welk geslacht heeft χώρα?', 'vrouwelijk', ['onzijdig', 'mannelijk', 'dat kun je niet zien']],
+  ['Welke lidwoorden beginnen niet met τ?', 'ὁ, ἡ, οἱ, αἱ', ['τό, τά', 'τοῦ, τῆς', 'τῷ, τῇ']]];
+
+/* ---- naamvallen ---- */
+function gVertaalZin() {
+  const type = pick(['svo', 'svo', 'svo', 'dat', 'ins']), z = mkZin(type, {gen: Math.random() < .3}), ok = zNl(z);
+  const kinds = type === 'dat' ? ['swap', 'fS', 'fD', 'fO', 'swap fD'] : ['swap', 'fS', 'fO', 'swap fO', 'fS fO'];
+  if (z.G) kinds.push('Gs', 'fG');
+  return mk(`Vertaal: <span class="gr zq" lang="grc">${zin(zToks(z))}</span>`, ok, kinds.map(k => zNl(zVar(z, k))),
+    'Zoek eerst de persoonsvorm en het onderwerp (nominativus). De Griekse volgorde zegt niets.', zLines(z).join('<br>') + `<br><b>Vertaling:</b> ${ok}`);
+}
+const ONDW_X = 'Er staat geen apart onderwerp: het zit in de persoonsvorm.';
+function gOnderwerp() {
+  const omit = Math.random() < .3, z = mkZin('svo', {gen: true, noNeutO: omit}); z.omit = omit;
+  const ok = omit ? ONDW_X : gr(npT(z.S, 0));
+  const pool = [gr(npT(z.O, 3)), gr(npT(z.G, 1)), ONDW_X];
+  return mk(`Wat is het onderwerp van deze zin? <span class="gr zq" lang="grc">${zin(zToks(z))}</span>`, ok, pool,
+    'Het onderwerp staat in de nominativus en past bij de persoonsvorm.', zLines(z).join('<br>') + `<br><b>Vertaling:</b> ${zNl(z)}`);
+}
+const FL = {S: 'onderwerp', O: 'lijdend voorwerp', G: 'bijvoeglijke bepaling: van …', D: 'meewerkend voorwerp: aan …', I: 'bijwoordelijke bepaling: met …'};
+function gFunctie() {
+  const z = mkZin(pick(['svo', 'dat', 'ins']), {gen: true}), roles = ['S', 'O', 'G'];
+  if (z.D) roles.push('D'); if (z.I) roles.push('I');
+  const r = pick(roles);
+  return mk(`Wat is de functie van het gemarkeerde deel? <span class="gr zq" lang="grc">${zin(zToks(z, {mark: r}))}</span>`, FL[r], Object.values(FL),
+    'Kijk naar het lidwoord en de uitgang: welke naamval is het?', zLines(z).join('<br>') + `<br><b>Vertaling:</b> ${zNl(z)}`);
+}
+function gGenitivus() {
+  const h = pickN(n => !n.t.includes('x')), g = pickN(n => person(n) && n.nl[0] !== h.nl[0]), hn = rnd(0, 1), gn = rnd(0, 1);
+  const H = np(h, hn, 0), Gt = np(g, gn, 1);
+  const toks = coin() ? [...H, ...Gt] : [H[0], ...Gt, H[1]];
+  const L = (a, an, b, bn) => cap(`${a.nl[an]} van ${b.nl[bn]}`);
+  return mk(`Wat betekent: <span class="gr zq" lang="grc">${zin(toks, false)}</span>`, L(h, hn, g, gn), [L(g, gn, h, hn), L(h, 1 - hn, g, gn), L(h, hn, g, 1 - gn), L(g, 1 - gn, h, hn)],
+    'De genitivus vertaal je met van. Het andere woord is de nominativus.',
+    `${gr(zin(H, false))} is nominativus ${NUMS[hn]}: ${h.nl[hn]}. ${gr(zin(Gt, false))} is genitivus ${NUMS[gn]}: van ${g.nl[gn]}.`);
+}
+function gDativus() {
+  const z = mkZin(pick(['dat', 'dat', 'ins']), {}), r = z.D ? 'D' : 'I';
+  let ok, pool;
+  if (z.D) { const d = z.D.n.nl[z.D.num]; ok = `aan ${d}`; pool = [`van ${d}`, `${d} (onderwerp)`, `aan ${z.D.n.nl[1 - z.D.num]}`, `${d} (lijdend voorwerp)`]; }
+  else { const b = z.I.nl.replace(/^met /, ''); ok = z.I.nl; pool = [`aan ${b}`, `van ${b}`, `${b} (onderwerp)`]; }
+  return mk(`Hoe vertaal je het gemarkeerde deel in deze zin? <span class="gr zq" lang="grc">${zin(zToks(z, {mark: r}))}</span>`, ok, pool,
+    'Een dativus geeft aan wie iets krijgt (aan, voor) of waarmee iets gebeurt (met).', zLines(z).join('<br>') + `<br><b>Vertaling:</b> ${zNl(z)}`);
+}
+const VOCN = NOUNS.filter(n => n.v && n.grp > 1 && has(n, 'pa'));
+function gVocativus() {
+  const n = pick(VOCN);
+  if (coin()) return mk(`Je spreekt iemand aan: <b>o ${n.nm[0]}!</b> Welke vorm gebruik je?`, gr('ὦ ' + n.Vp), [0, 1, 3].map(i => gr('ὦ ' + n.P[i])),
+    'Bij aanspreken gebruik je de vocativus. Groep 2: -ος wordt -ε. Groep 3: vaak de stam.', `De vocativus van ${gr(n.lex)} is ${gr(n.Vp)}: ${gr('ὦ ' + n.Vp)} = o ${n.nm[0]}!`);
+  const v = pick([VB['μέν'], VB['τρέχ'], VB['γράφ'], VB['ἀκού']]), t = [{w: 'ὦ'}, {w: n.Vp}, {p: ','}, {w: v.imp}, {p: '.'}];
+  const im = cap(v.nl.ik) + (v.nl.p ? ' ' + v.nl.p : '');
+  return mk(`Wat betekent: <span class="gr zq" lang="grc">${zin(t, false)}</span>`, `${im}, ${n.nm[0]}!`,
+    [`${cap(n.nl[0])} ${v.nl.t}${v.nl.p ? ' ' + v.nl.p : ''}.`, `${im}, ${n.nm[1]}!`, `${im} bij ${n.nl[0]}!`, `${cap(n.nl[1])} ${v.nl.mv}${v.nl.p ? ' ' + v.nl.p : ''}.`],
+    'ὦ met een vocativus is iemand aanspreken. Een vorm op -ε kan ook een imperativus zijn.',
+    `${gr('ὦ ' + n.Vp)} is vocativus enkelvoud: o ${n.nm[0]}! ${gr(v.imp)} is imperativus enkelvoud: ${im}!`);
+}
+function gPV() {
+  const z = mkZin('svo', {verbs: SV.filter(v => v.vb)}), v = VB[z.V.vb], vn = vnum(z), ok = v.F[vn ? 5 : 2];
+  const t = [...np(z.S.n, z.S.num, 0), {w: '…', ng: true}, ...np(z.O.n, z.O.num, 3), {p: '.'}];
+  const neut = z.S.n.g === 'o' && z.S.num === 1;
+  return mk(`Welke persoonsvorm past op de puntjes? <span class="gr zq" lang="grc">${zin(t, false)}</span><span class="mut">(${gr(v.lem)} = ${v.nl.inf})</span>`, gr(ok), [v.F[2], v.F[5], v.F[3], v.F[1]].map(gr),
+    'Het onderwerp is de nominativus. Enkelvoud of meervoud? Let op onzijdig meervoud.',
+    `Het onderwerp is ${gr(npT(z.S, 0))}: ${GEN[z.S.n.g]} ${NUMS[z.S.num]}.${neut ? ' Onzijdig meervoud krijgt een persoonsvorm in het enkelvoud.' : ''} Dus ${gr(ok)}.<br><b>Vertaling:</b> ${zNl(z)}`);
+}
+const C_NV = [
+  ['Welke naamval heeft het onderwerp?', 'nominativus', ['accusativus', 'genitivus', 'dativus']],
+  ['Welke naamval heeft het lijdend voorwerp?', 'accusativus', ['nominativus', 'genitivus', 'dativus']],
+  ['Met welk woord vertaal je meestal een genitivus?', 'van', ['aan', 'met', 'door']],
+  ['Wat kan een dativus aangeven?', 'Aan of voor wie iets is, of waarmee iets gebeurt.', ['Van wie iets is.', 'Wie de handeling uitvoert.', 'Wie of wat de handeling ondergaat.']],
+  ['Welke naamval gebruik je als je iemand aanspreekt?', 'vocativus', ['nominativus', 'dativus', 'accusativus']],
+  ['Het onderwerp is onzijdig meervoud, zoals τὰ τέκνα. In welk getal staat de persoonsvorm?', 'enkelvoud', ['meervoud', 'dat maakt niet uit', 'er is dan geen persoonsvorm']],
+  ['Waarom mag de woordvolgorde in het Grieks vrij zijn?', 'De naamvallen laten zien wie wat doet.', ['Het onderwerp staat altijd vooraan.', 'De persoonsvorm staat altijd achteraan.', 'Het lidwoord staat altijd vooraan.']],
+  ['In ἡ Γαῖα θεά ἐστιν staat θεά in de …', 'nominativus', ['accusativus', 'genitivus', 'dativus']],
+  ['Er staat alleen βλέπει τὸν ἵππον. Wat is het onderwerp?', 'Hij of zij: het zit in de persoonsvorm.', ['τὸν ἵππον', 'Er is geen onderwerp, dus de zin is fout.', 'βλέπει is het onderwerp.']]];
+
+/* ---- verbuigen ---- */
+function gNVorm() {
+  const n = pick(NOUNS), i = rnd(0, 7), f = n.P[i];
+  const pool = n.P.filter(x => x !== f).concat(n.grp === 3 && i === 6 ? n.dw : []);
+  return mk(`Wat is de <b>${cl(i)}</b> van ${gr(n.lex)}?`, gr(f), pool.map(gr),
+    `Dit woord hoort bij groep ${n.grp}. Stam: ${n.stem}`, `${gr(n.lex)} hoort bij groep ${n.grp}, stam ${gr(n.stem)}. De ${cl(i)} is ${gr(f)}.${n.grp === 3 && i === 6 ? ` Bij de dativus meervoud: ${n.dr}.` : ''}`);
+}
+function gNBepaal() {
+  const n = pick(NOUNS), i = rnd(0, 7), f = n.P[i], R = nReads(n, f);
+  const pool = [...Array(8).keys()].filter(j => !R.includes(j)).map(cl);
+  return mk(`Bepaal de vorm: ${gr(f)} <span class="mut">(van ${gr(n.lex)})</span>`, cl(i), pool,
+    `Groep ${n.grp}. Vergelijk met de uitgangen in de tabel.`, `${gr(f)} kan zijn: ${R.map(cl).join(' of ')}. Met lidwoord: ${[...new Set(R.map(j => zin([{w: ART[n.g][j]}, {w: f}], false)))].map(gr).join(', ')}.`);
+}
+function groepUitleg(n) {
+  if (n.grp === 1 && n.g === 'm') return `${gr(n.P[0])} is een mannelijk woord van groep 1 op -ης. De genitivus is ${gr(n.P[1])}, verder gaat het als groep 1.`;
+  if (n.grp === 1) return `De genitivus ${gr(n.P[1])} eindigt op ${gr(n.P[1].endsWith('ς') ? noAcc(n.F[1].split('|')[1]) : '')}: groep 1.`;
+  if (n.grp === 2) return `De genitivus ${gr(n.P[1])} eindigt op ${gr('-ου')} en de nominativus op ${gr(n.g === 'o' ? '-ον' : '-ος')}: groep 2.`;
+  return `De genitivus ${gr(n.P[1])} eindigt op ${gr('-ος')}: groep 3. De stam is ${gr(n.stem)}.`;
+}
+function gGroep() {
+  const n = pick(NOUNS);
+  return mk(`Bij welke verbuigingsgroep hoort ${gr(n.lex)}?`, `groep ${n.grp}`, ['groep 1', 'groep 2', 'groep 3'],
+    'Kijk naar de genitivus enkelvoud: -ης/-ας is groep 1, -ου is groep 2, -ος is groep 3.', groepUitleg(n), 3);
+}
+function gStam() {
+  const n = pick(NOUNS.filter(x => x.grp === 3)), a = noAcc(n.P[0]), b = noAcc(n.P[1]);
+  return mk(`Wat is de stam van ${gr(n.lex)}?`, gr(n.stem), [a + '-', b + '-', b.slice(0, -3) + '-', a.slice(0, -1) + '-'].filter(x => x !== n.stem).map(gr),
+    'Neem de genitivus enkelvoud en haal -ος weg.', `Genitivus ${gr(n.P[1])} min ${gr('-ος')}: stam ${gr(n.stem)}.`);
+}
+function gDatMv3() {
+  const n = pick(NOUNS.filter(x => x.grp === 3));
+  return mk(`Wat is de dativus meervoud van ${gr(n.lex)}?`, gr(n.P[6]), n.dw.map(gr),
+    'Stam + σι(ν). Kijk wat er gebeurt als de σ tegen het eind van de stam botst.', `Stam ${gr(n.stem)} + ${gr('σι(ν)')}: ${n.dr}. Dus ${gr(n.P[6])}.`);
+}
+const UG = {'1': ['groep 1 (zoals ἡ μάχη)', ['-η', '-ης', '-ῃ', '-ην', '-αι', '-ων', '-αις', '-ας']], '2m': ['groep 2 (zoals ὁ ἵππος)', ['-ος', '-ου', '-ῳ', '-ον', '-οι', '-ων', '-οις', '-ους']],
+  '2o': ['groep 2 onzijdig (zoals τὸ δῶρον)', ['-ον', '-ου', '-ῳ', '-ον', '-α', '-ων', '-οις', '-α']], '3': ['groep 3 (zoals ὁ φύλαξ)', [null, '-ος', '-ι', '-α', '-ες', '-ων', '-σι(ν)', '-ας']]};
+const ALLU = [...new Set(Object.values(UG).flatMap(x => x[1]).filter(Boolean))];
+function gUitgang() {
+  const k = pick(Object.keys(UG)), [lab, E] = UG[k];
+  let i; do i = rnd(0, 7); while (!E[i]);
+  return mk(`Welke uitgang heeft ${W(lab)} in de <b>${cl(i)}</b>?`, gr(E[i]), ALLU.map(gr), 'Genitivus meervoud is altijd -ων. Dativus meervoud: -αις, -οις of -σι(ν).',
+    `${W(lab)}: ${cl(i)} ${gr(E[i])}. Alle uitgangen: ${gr(E.map(x => x || '—').join(', '))}.`);
+}
+const C_VB = [
+  ['Waar vind je de stam van een woord uit groep 3?', 'In de genitivus enkelvoud: haal -ος weg.', ['In de nominativus enkelvoud.', 'In de dativus meervoud.', 'In het lidwoord.']],
+  ['Op welke uitgang eindigt de genitivus meervoud altijd?', '-ων', ['-ου', '-οις', '-ας']],
+  ['Welke groep heeft in de dativus meervoud -οις?', 'groep 2', ['groep 1', 'groep 3', 'alle groepen']],
+  ['Welke groep heeft in de dativus meervoud -σι(ν)?', 'groep 3', ['groep 1', 'groep 2', 'alle groepen']],
+  ['Welk geslacht hebben de meeste woorden van groep 1?', 'vrouwelijk', ['mannelijk', 'onzijdig', 'dat verschilt evenveel']],
+  ['Op welke uitgang eindigen onzijdige woorden in de nominativus en accusativus meervoud?', '-α', ['-οι', '-ες', '-ους']],
+  ['Wat wordt κ + σ in de dativus meervoud van groep 3?', 'ξ', ['ψ', 'σ', 'κσ']],
+  ['Wat wordt π + σ in de dativus meervoud van groep 3?', 'ψ', ['ξ', 'σ', 'πσ']],
+  ['Wat gebeurt er met τ, δ of θ vóór de σ van -σι(ν)?', 'Die valt weg.', ['Die wordt ξ.', 'Die wordt ψ.', 'Die blijft staan.']],
+  ['Wat leer je bij een zelfstandig naamwoord uit de woordenlijst?', 'Lidwoord, nominativus en genitivus.', ['Alleen de nominativus.', 'Nominativus en accusativus.', 'Alleen de stam.']]];
+
+/* ---- voornaamwoorden ---- */
+function vnwUitleg(t, f) {
+  const a = aKey(t.k, t.c);
+  return `${gr(f)} is ${CASES[t.c]} van de ${PL[t.k]}: <b>${t.m}</b>.${a ? ` Ezelsbrug: ${gr('αὐ')} + ${gr(a)}.` : ''}${t.forms.length > 1 ? ` ${gr(t.forms[0])} heeft nadruk, ${gr(t.forms[1])} niet.` : ''}`;
+}
+function gVnwVertaal() {
+  const t = pick(PQ), f = pick(t.forms);
+  return mk(`Wat betekent ${gr(f)}?`, t.m, PQ.filter(x => x.sem !== t.sem && !x.forms.includes(f)).map(x => x.m),
+    'Bij de derde persoon zie je het lidwoord terug: αὐ + τοῦ, τῷ, τόν …', vnwUitleg(t, f));
+}
+function gVnwGrieks() {
+  const t = pick(PQ);
+  return mk(`Hoe zeg je in het Grieks: <b>${t.m}</b>?`, gr(t.disp), PQ.filter(x => x.sem !== t.sem && x.m !== t.m).map(x => gr(x.disp)),
+    'Eerst de persoon (1, 2 of 3), dan de naamval.', vnwUitleg(t, t.disp));
+}
+const BZ = [['μου', 'mijn', 1], ['αὐτοῦ', 'zijn'], ['αὐτῆς', 'haar'], ['ἡμῶν', 'ons'], ['ὑμῶν', 'jullie'], ['αὐτῶν', 'hun']];
+const BN = [['phil', 2], ['hipp', 2], ['tekn', 2], ['dend', 2], ['kor', 2], ['oik', 2], ['pat', 1], ['met', 1]];
+const nlBez = (p, n, num) => `${p === 'ons' ? (num === 0 && n.het ? 'ons' : 'onze') : p} ${n.nm[num]}`;
+function gBezit() {
+  const [id, nn] = pick(BN), n = NB[id], num = nn === 2 ? rnd(0, 1) : 0, p = pick(BZ);
+  const t = [{w: ART[n.g][num * 4]}, {w: n.P[num * 4]}, {w: p[0], enc: !!p[2]}];
+  const pool = BZ.filter(x => x !== p).map(x => nlBez(x[1], n, num));
+  if (nn === 2) pool.push(nlBez(p[1], n, 1 - num));
+  const pt = PQ.find(x => x.forms.includes(p[0]) && x.c === 1);
+  return mk(`Wat betekent: <span class="gr zq" lang="grc">${zin(t, false)}</span>`, nlBez(p[1], n, num), pool,
+    'Een genitivus van een voornaamwoord achter een zelfstandig naamwoord betekent mijn, jouw, zijn, haar enzovoort.',
+    `${gr(p[0])} is genitivus van de ${PL[pt.k].replace(/ (mannelijk|vrouwelijk|onzijdig)$/, p[0] === 'αὐτῶν' ? '' : ' $1')}: ${pt.m}. ${cap(n.nl[num])} ${pt.m.replace('(van)', 'van')} = <b>${nlBez(p[1], n, num)}</b>.`);
+}
+const C_VNW = [
+  ['Wanneer staat ἐγώ of σύ in een zin?', 'Als er nadruk op ligt.', ['Altijd bij een persoonsvorm.', 'Alleen in vragen.', 'Alleen bij een imperativus.']],
+  ['Wat is het verschil tussen ἐμοῦ en μου?', 'ἐμοῦ heeft nadruk, μου niet.', ['ἐμοῦ is meervoud, μου enkelvoud.', 'ἐμοῦ is dativus, μου genitivus.', 'Er is geen verschil in gebruik.']],
+  ['Hoe zeg je mijn vriend?', 'ὁ φίλος μου', ['ὁ φίλος ἐγώ', 'ὁ φίλος με', 'ὁ φίλος μοι']],
+  ['Wat betekent ὦ in ὦ φίλε?', 'Niets: ὦ hoort bij het aanspreken en vertaal je niet (of met o).', ['jij', 'mijn', 'niet']],
+  ['Welk lidwoord zie je terug in αὐτοῖς?', 'τοῖς', ['τῷ', 'τούς', 'ταῖς']],
+  ['Hoe zeg je hij schrijft?', 'γράφει', ['αὐτὸς γράφω', 'αὐτοῦ γράφει', 'αὐτὸν γράφει']],
+  ['Wat betekent ὁ ἵππος αὐτῆς?', 'haar paard', ['zijn paard', 'het paard van hen', 'het paard ziet haar']]];
+
+/* ---- werkwoorden ---- */
+function wwUitleg(v, i) {
+  const f = v.F[i], R = v.F.map((x, j) => x === f ? j : -1).filter(j => j >= 0);
+  const st = v.eimi ? `${gr(f)} is een vorm van ${gr('εἰμί')}` : `${gr(f)} = stam ${gr(v.stem)} + uitgang ${gr('-' + v.S[i].split('|')[1])}`;
+  const b = R.map(j => v.N[j]).join('</b> of <b>');
+  return `${st}: ${R.map(j => WL[j]).join(' of ')}. Betekenis: <b>${b}</b>${/[!)]$/.test(b) ? '' : '.'}`;
+}
+function gWwBepaal(vs = ALLV) {
+  const v = pick(vs), i = rnd(0, 8), f = v.F[i], R = v.F.map((x, j) => x === f ? j : -1).filter(j => j >= 0);
+  return mk(`Welke vorm is ${gr(f)}? <span class="mut">(van ${gr(v.lem)}, ${v.nl.inf})</span>`, WL[i], WL.filter((l, j) => !R.includes(j)),
+    'Kijk naar de uitgang: -ω, -εις, -ει, -ομεν, -ετε, -ουσι(ν), -ειν of -ε.', wwUitleg(v, i));
+}
+function gWwVertaal(vs = ALLV) {
+  const v = pick(vs), i = rnd(0, 8), f = v.F[i], R = v.F.map((x, j) => x === f ? j : -1).filter(j => j >= 0);
+  const same = shuffle(v.N.filter((x, j) => !R.includes(j))).slice(0, 2);
+  const oth = shuffle(ALLV.filter(w => w !== v).map(w => w.N[i])).slice(0, 2);
+  return mk(`Wat betekent ${gr(f)}?`, v.N[i], [...same, ...oth], `Dit is een vorm van ${gr(v.lem)} (${v.nl.inf}). Kijk naar de uitgang.`, wwUitleg(v, i));
+}
+function gWwGrieks(vs = ALLV) {
+  const v = pick(vs), i = rnd(0, 8), f = v.F[i];
+  const same = shuffle(v.F.filter(x => x !== f)).slice(0, 2);
+  const oth = shuffle(ALLV.filter(w => w !== v).map(w => w.F[i])).slice(0, 2);
+  return mk(`Hoe zeg je in het Grieks: <b>${v.N[i]}</b>?`, gr(f), [...same, ...oth].map(gr), `Het werkwoord is ${gr(v.lem)}. Welke uitgang hoort bij de persoon?`, wwUitleg(v, i));
+}
+const gEimi = () => (coin() ? gWwVertaal : gWwGrieks)([EIMI]);
+function gInfImp() {
+  const v = pick(VERBS), k = rnd(0, 2), p = v.nl.p ? ' ' + v.nl.p : '';
+  if (k === 0) return mk(`Wat is de infinitivus van ${gr(v.lem)} (${v.nl.inf})?`, gr(v.F[6]), [v.F[2], v.F[7], v.F[1], v.F[3]].map(gr), 'De infinitivus eindigt op -ειν.', wwUitleg(v, 6));
+  if (k === 1) return mk(`Hoe zeg je tegen één persoon: <b>${cap(v.nl.ik)}${p}!</b>`, gr(v.F[7]), [v.F[2], v.F[6], v.F[1], v.F[4]].map(gr), 'Een bevel aan één persoon eindigt op -ε.', wwUitleg(v, 7));
+  return mk(`Hoe zeg je tegen meer personen: <b>${cap(v.nl.ik)}${p}!</b>`, gr(v.F[8]), [v.F[7], v.F[6], v.F[2], v.F[5]].map(gr), 'Een bevel aan meer personen eindigt op -ετε.', wwUitleg(v, 8));
+}
+const neg = w => startsV(w) ? (units(w)[0].m.includes(ASP) ? 'οὐχ' : 'οὐκ') : 'οὐ';
+function gOntkenning() {
+  const v = pick(VERBS), k = rnd(0, 2), p = v.nl.p ? ' ' + v.nl.p : '';
+  const Z = (a, b) => gr(zin([{w: a}, {w: b}], false));
+  const f3 = v.F[2], fi = v.F[7];
+  if (k === 0) return mk(`Hoe zeg je: <b>${cap(v.nl.ik)} niet${p}!</b>`, Z('μή', fi), [Z(neg(fi), fi), Z('μή', f3), Z(neg(f3), f3)],
+    'Bij een imperativus gebruik je μή.', `Een bevel ontken je met ${gr('μή')}: ${Z('μή', fi)} = ${cap(v.nl.ik)} niet${p}!`);
+  if (k === 1) return mk(`Hoe zeg je: <b>hij ${v.nl.hij || v.nl.t} niet${p}</b>?`, Z(neg(f3), f3), [Z('μή', f3), Z(neg(fi), fi), Z('μή', fi)],
+    'Bij een gewone persoonsvorm gebruik je οὐ (οὐκ, οὐχ).', `Een gewone persoonsvorm ontken je met ${gr('οὐ')}${neg(f3) !== 'οὐ' ? `, vóór een klinker ${gr(neg(f3))}` : ''}: ${Z(neg(f3), f3)}.`);
+  return mk(`Welke ontkenning past: <span class="gr zq" lang="grc">… ${f3}</span><span class="mut">(hij ${v.nl.hij || v.nl.t} niet${p})</span>`, gr(neg(f3)), ['οὐ', 'οὐκ', 'οὐχ', 'μή'].map(gr),
+    'οὐ vóór een medeklinker, οὐκ vóór een klinker met spiritus lenis, οὐχ vóór een spiritus asper.', `${gr(f3)} begint met ${startsV(f3) ? 'een klinker met spiritus lenis' : 'een medeklinker'}: ${Z(neg(f3), f3)}.`);
+}
+const WP = ['ik', 'jij', 'hij/zij/het', 'wij', 'jullie', 'zij (meervoud)'];
+function gWwUitgang() {
+  const i = rnd(0, 5);
+  return mk(`Welke uitgang van het praesens hoort bij <b>${WP[i]}</b>?`, gr('-' + WE[i]), [...WE.map(e => '-' + e), '-ειν', '-ε'].map(gr),
+    'Denk aan λύω, λύεις, λύει, λύομεν, λύετε, λύουσι(ν).', `${WP[i]}: ${gr('-' + WE[i])}, zoals in ${gr(VERBS[0].F[i])} (${VERBS[0].N[i]}).`);
+}
+const C_WW = [
+  ['Waarom staat er bij γράφω geen woord voor ik?', 'De uitgang -ω zegt al dat het ik is.', ['In het Grieks bestaat geen woord voor ik.', 'Het onderwerp staat altijd aan het eind.', 'γράφω is een infinitivus.']],
+  ['Welke ontkenning hoort bij een imperativus?', 'μή', ['οὐ', 'οὐκ', 'οὐχ']],
+  ['Wanneer schrijf je οὐκ in plaats van οὐ?', 'Vóór een klinker met een spiritus lenis.', ['Vóór een medeklinker.', 'Aan het eind van een zin.', 'Vóór een klinker met een spiritus asper.']],
+  ['Wanneer schrijf je de ν van λύουσι(ν)?', 'Vóór een klinker of aan het eind van de zin.', ['Altijd.', 'Nooit.', 'Alleen vóór een medeklinker.']],
+  ['Welke twee betekenissen kan λύετε hebben?', 'jullie maken los, en: maak los! (tegen meer personen)', ['wij maken los, en: losmaken', 'hij maakt los, en: maak los!', 'zij maken los, en: losmaken']],
+  ['Op welke uitgang eindigt de infinitivus van het praesens?', '-ειν', ['-ει', '-ε', '-ετε']],
+  ['Wat is het verschil tussen ἐστέ en ἔστε?', 'ἐστέ = jullie zijn, ἔστε = wees! (tegen meer personen)', ['ἐστέ = hij is, ἔστε = zij zijn', 'Er is geen verschil.', 'ἐστέ = zijn, ἔστε = wij zijn']],
+  ['In welke naamval staat het naamwoordelijk deel bij εἰμί?', 'nominativus', ['accusativus', 'genitivus', 'dativus']]];
+
+/* ---- verzamelen ---- */
+const G = {
+  lezen: [gUitspraak, gUitspraak, gTweeklank, gMedeklinker, gSpiritus, gLeesteken, gLetter, con(C_LEZEN)],
+  lidwoord: [gGeslacht, gArtVorm, gArtBepaal, gCongr, gCongr, gVertaalArt, con(C_LW)],
+  naamvallen: [gVertaalZin, gVertaalZin, gOnderwerp, gFunctie, gFunctie, gGenitivus, gDativus, gVocativus, gPV, con(C_NV)],
+  verbuigen: [gNVorm, gNVorm, gNBepaal, gNBepaal, gGroep, gStam, gDatMv3, gUitgang, con(C_VB)],
+  vnw: [gVnwVertaal, gVnwVertaal, gVnwGrieks, gBezit, gBezit, con(C_VNW)],
+  ww: [() => gWwBepaal(), () => gWwVertaal(), () => gWwGrieks(), gEimi, gInfImp, gOntkenning, gWwUitgang, con(C_WW)]
+};
+
+/* ================= quiz ================= */
+function Quiz(box, cfg) {
+  const st = {q: null, done: false, i: 0, ok: 0, wrong: [], streak: 0, last: null, stats: cfg.key ? store.get(cfg.key, {g: 0, t: 0}) : null};
+  function gen() {
+    const gs = cfg.gens(); let g, n = 0;
+    do { g = pick(gs); n++; } while (g === st.last && gs.length > 1 && n < 10);
+    st.last = g; return g();
+  }
+  function head() {
+    if (cfg.test) return `<div class="prog"><i style="width:${st.i / cfg.n * 100}%"></i></div><div class="qh"><span>Vraag <b>${st.i + 1}</b> van ${cfg.n}</span><span><b>${st.ok}</b> goed</span></div>`;
+    return `<div class="qh"><span>${st.stats.t ? `<b>${st.stats.g}</b> van ${st.stats.t} goed` : 'Nog geen vragen gemaakt'}</span><span>${st.streak >= 2 ? `<b>${st.streak}</b> op rij goed` : ''}</span></div>`;
+  }
+  function render() {
+    const q = st.q;
+    box.innerHTML = head() + `<div class="qq">${q.html}</div><div class="opts">${q.mc.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o}</button>`).join('')}</div>`
+      + '<div class="acts"><button type="button" class="btn2" data-a="hint">Hint</button></div><div class="hintbox" hidden></div><div class="fb" hidden></div>';
+  }
+  function next() { if (cfg.test && st.i >= cfg.n) return end(); st.q = gen(); st.done = false; render(); }
+  function finish(ok) {
+    st.done = true;
+    if (cfg.test) { if (ok) st.ok++; else st.wrong.push(st.q); st.i++; }
+    else { st.stats.t++; if (ok) st.stats.g++; store.set(cfg.key, st.stats); st.streak = ok ? st.streak + 1 : 0; }
+    const fb = box.querySelector('.fb');
+    fb.hidden = false; fb.className = 'fb ' + (ok ? 'good' : 'wrong');
+    fb.innerHTML = `<b>${ok ? 'Goed!' : 'Niet goed.'}</b>${ok ? '' : ` Het goede antwoord: ${st.q.mc[st.q.ok]}.`}<div class="sol"><b>Uitleg</b><br>${st.q.sol}</div><button type="button" class="btn" data-a="next">${cfg.test && st.i >= cfg.n ? 'Bekijk je score' : 'Volgende vraag'}</button>`;
+    box.querySelectorAll('[data-a=hint]').forEach(el => { el.disabled = true; });
+    const qh = box.querySelector('.qh'); if (qh) qh.outerHTML = head();
+    fb.querySelector('[data-a=next]').focus({preventScroll: true});
+    fb.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  }
+  function end() {
+    const n = cfg.n, msg = st.ok >= n * .9 ? 'Top! Dit beheers je.' : st.ok >= n * .7 ? 'Goed bezig. Kijk nog even naar de vragen hieronder.' : 'Lees de uitleg bij de onderwerpen nog eens en oefen daar wat vragen. Daarna gaat het vast beter.';
+    box.innerHTML = `<div class="end"><p class="score">${st.ok} van de ${n}</p><p>${msg}</p>${st.wrong.length ? '<p><b>Deze gingen fout:</b></p>' + st.wrong.map(q => { const t = plain(q.html); return `<details><summary>${W(t.slice(0, 100))}${t.length > 100 ? '…' : ''}</summary><div class="qq" style="font-size:17px;margin-top:8px">${q.html}</div><p>Goed antwoord: ${q.mc[q.ok]}</p><div class="sol">${q.sol}</div></details>`; }).join('') : ''}<div class="acts" style="margin-top:14px"><button type="button" class="btn" data-a="restart">Nieuwe toetstraining</button></div></div>`;
+  }
+  function start() { Object.assign(st, {i: 0, ok: 0, wrong: []}); next(); }
+  function intro() { box.innerHTML = '<p style="margin:0 0 14px">Tien vragen uit de gekozen onderwerpen, door elkaar. Aan het eind zie je je score en de uitleg bij wat fout ging.</p><button type="button" class="btn" data-a="restart">Start de toetstraining</button>'; }
+  box.addEventListener('click', e => {
+    const t = e.target.closest('[data-a],[data-i]'); if (!t || t.disabled) return;
+    if (t.dataset.i !== undefined) {
+      if (st.done) return;
+      const ok = +t.dataset.i === st.q.ok;
+      box.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; if (j === st.q.ok) b.classList.add('yes'); });
+      if (!ok) t.classList.add('no');
+      finish(ok); return;
+    }
+    const a = t.dataset.a;
+    if (a === 'next') next();
+    else if (a === 'restart') start();
+    else if (a === 'hint') { const hb = box.querySelector('.hintbox'); hb.hidden = false; hb.innerHTML = '<b>Hint:</b> ' + st.q.hint; t.disabled = true; }
+  });
+  return {q: () => st.q, init() { if (cfg.test) intro(); else next(); }, refresh() { if (!cfg.test && st.q && !st.done) next(); }};
+}
+
+/* ================= lezen: uitspraakmachine en alfabet ================= */
+let uw = 'Ζεύς';
+function uRender() {
+  const r = klank(uw, mode);
+  $('#uw').textContent = uw;
+  $('#ut').innerHTML = r.segs.map(x => `<div class="tok ${x.k || (x.h ? 'hh' : '')}${x.acc ? ' kt' : ''}"><span class="g gr" lang="grc">${x.g}</span><span class="s">${x.s}</span></div>`).join('');
+  $('#utr').innerHTML = trB(r);
+  const L = r.segs.map(segUitleg).filter(Boolean);
+  $('#ui').innerHTML = L.length ? L.join('<br>') : 'Geen bijzonderheden: elke letter is één klank.';
+  $$('#uc .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === uw));
+  $$('#mode button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === mode));
+  $('#dt').innerHTML = '<table class="tb"><tr><th></th><th>klank</th><th>voorbeeld</th></tr>' + [['αι', 'Γαῖα'], ['ει', 'εἰρήνη'], ['οι', 'Φοῖβος'], ['αυ', 'Γλαῦκος'], ['ευ', 'Ζεύς'], ['ου', 'Πλοῦτος']]
+    .map(([d, w]) => `<tr><td class="gr">${d}</td><td>${DIPH[d][mode]}</td><td><span class="gr">${w}</span> = ${trB(klank(w, mode))}</td></tr>`).join('') + '</table>';
+  $('#alfa').innerHTML = ALFA.map(a => `<div><span class="gr" lang="grc">${a[0]} ${a[1]}</span><b>${a[3][mode]}</b><span>${a[2]}</span></div>`).join('');
+  $('#alfn').textContent = mode ? 'Bij de oorspronkelijke uitspraak zijn ph en kh een p en k met een hoorbare h erachter.' : '';
+}
+$('#uc').innerHTML = UWG.map(([h, ws]) => `<p class="chiph">${h}</p><div class="chips">${ws.map(w => `<button type="button" class="chip gr" lang="grc" data-w="${w}">${w}</button>`).join('')}</div>`).join('');
+$('#uc').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { uw = b.dataset.w; uRender(); } });
+$('#urnd').addEventListener('click', () => { let w; do w = pick(UW); while (w === uw); uw = w; uRender(); });
+$('#mode').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  mode = +b.dataset.m; store.set('gr:mode', mode); uRender(); QZ.lezen.refresh();
+});
+
+/* ================= lidwoord: tabel ================= */
+let lwSel = null;
+const EXN = {m: NB.log, v: NB.kor, o: NB.dor};
+function lwRender() {
+  const ex = $('#lwx').checked;
+  let h = `<table class="tb ptb"><tr><th></th>${AG.map(g => `<th>${LS(GEN[g])}</th>`).join('')}</tr>`;
+  for (let i = 0; i < 8; i++) {
+    if (i % 4 === 0) h += `<tr class="sep"><th colspan="4">${NUMS[i >> 2]}</th></tr>`;
+    h += `<tr><th class="rh">${LS(CASES[i % 4])}</th>` + AG.map(g => { const f = ART[g][i]; const t = ex ? zin([{w: f}, {w: EXN[g].P[i]}], false) : f;
+      return `<td><button type="button" class="cell gr${lwSel === f ? ' on' : ''}" lang="grc" data-f="${f}" data-g="${g}" data-i="${i}">${t}</button></td>`; }).join('') + '</tr>';
+  }
+  $('#lwt').innerHTML = h + '</table>';
+}
+$('#lwt').addEventListener('click', e => {
+  const b = e.target.closest('.cell'); if (!b) return;
+  lwSel = b.dataset.f; lwRender();
+  const sel = $(`#lwt .cell[data-g="${b.dataset.g}"][data-i="${b.dataset.i}"]`); if (sel) { sel.classList.add('sel'); sel.focus({preventScroll: true}); }
+  const R = artReads(lwSel);
+  $('#lwi').innerHTML = `${gr(lwSel)} kan zijn: ${R.map(r => artLab(...r)).join('; ')}.${R.length > 1 ? ' Het zelfstandig naamwoord erachter laat zien welke het is.' : ''}`;
+});
+$('#lwx').addEventListener('change', lwRender);
+
+/* ================= naamvallen: zinnenbouwer ================= */
+let ZB = null;
+function zbNew() { ZB = mkZin($('#zDat').checked ? 'dat' : 'svo', {gen: $('#zGen').checked}); zbRender(); }
+const canSwap = z => !z.D && has(z.O.n, z.V.s) && has(z.S.n, z.V.o) && !z.S.n.t.includes('x');
+function zbRender() {
+  const z = ZB;
+  $('#zg').innerHTML = zin(zToks(z, {color: true}));
+  $('#zn').innerHTML = zNl(z, true);
+  $('#zp').innerHTML = zLines(z, true).join('');
+  $$('#zS button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === z.S.num));
+  $$('#zO button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === z.O.num));
+  $('#zSwap').disabled = !canSwap(z);
+}
+$('#zNew').addEventListener('click', zbNew);
+$('#zOrd').addEventListener('click', () => { const o = ZB.order.join(); let t = 0; do { shuffle(ZB.order); t++; } while (ZB.order.join() === o && t < 20); zbRender(); });
+$('#zSwap').addEventListener('click', () => { if (canSwap(ZB)) { [ZB.S, ZB.O] = [ZB.O, ZB.S]; zbRender(); } });
+$('#zS').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ZB.S.num = +b.dataset.n; zbRender(); } });
+$('#zO').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ZB.O.num = +b.dataset.n; zbRender(); } });
+$('#zGen').addEventListener('change', e => { if (e.target.checked) addGen(ZB); else ZB.G = null; zbRender(); });
+$('#zDat').addEventListener('change', zbNew);
+
+/* ================= verbuigen: tabel ================= */
+let vbId = 'mach';
+$('#vbp').innerHTML = [1, 2, 3].map(g => `<p class="chiph">Groep ${g}</p><div class="chips">${NOUNS.filter(n => n.grp === g).map(n => `<button type="button" class="chip gr" lang="grc" data-id="${n.id}">${n.P[0]}</button>`).join('')}</div>`).join('');
+const cellF = (s, art) => { const [a, b] = s.includes('|') ? s.split('|') : [s, '']; return (art ? art + ' ' : '') + a + (b ? `<span class="ue">${b}</span>` : ''); };
+function vbRender() {
+  const n = NB[vbId], ex = $('#vbx').checked;
+  const artW = i => ex ? grave(ART[n.g][i]) : '';
+  let h = `<table class="tb ptb vtb"><tr><th></th><th>enkelvoud</th><th>meervoud</th></tr>`;
+  for (let k = 0; k < 4; k++) h += `<tr><th class="rh">${LS(CASES[k])}</th><td class="gr" lang="grc">${cellF(n.F[k], artW(k))}</td><td class="gr" lang="grc">${cellF(n.F[k + 4], artW(k + 4))}</td></tr>`;
+  h += `<tr><th class="rh">${LS('vocativus')}</th><td class="gr" lang="grc">${cellF(n.V, ex ? 'ὦ' : '')}</td><td class="gr" lang="grc">${cellF(n.F[4], ex ? 'ὦ' : '')}</td></tr></table>`;
+  $('#vbt').innerHTML = h;
+  let info = `${gr(n.lex)} · ${n.nl[0]}<br>Groep ${n.grp} · ${GEN[n.g]} · stam ${gr(n.stem)}`;
+  if (n.grp === 3) info += `<br>Dativus meervoud: ${gr(n.stem)} + ${gr('σι(ν)')} → ${gr(n.P[6])} (${n.dr})`;
+  if (n.g === 'o') info += '<br>Onzijdig: nominativus en accusativus zijn gelijk.';
+  if (n.id === 'naut') info += `<br>Vocativus ${gr('ναῦτα')}: een uitzondering, want in groep 1 is de vocativus meestal gelijk aan de nominativus.`;
+  if (n.id === 'pais') info += `<br>${gr('παῖς')} kan mannelijk en vrouwelijk zijn: ${gr('ὁ παῖς')} of ${gr('ἡ παῖς')}.`;
+  $('#vbi').innerHTML = info;
+  $$('#vbp .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === vbId));
+}
+$('#vbp').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { vbId = b.dataset.id; vbRender(); } });
+$('#vbx').addEventListener('change', vbRender);
+
+/* ================= voornaamwoorden: tabel ================= */
+function vnRender(sel) {
+  const tbl = (ks, t) => `<tr class="sep"><th colspan="${ks.length + 1}">${t}</th></tr><tr><th></th>${ks.map(k => `<th>${PRON.find(p => p.k === k).h}</th>`).join('')}</tr>`
+    + CASES.map((c, ci) => `<tr><th class="rh">${LS(c)}</th>${ks.map(k => { const p = PRON.find(x => x.k === k), f = p.f[ci], id = k + ':' + ci;
+      return f === '—' ? `<td><button type="button" class="cell dim" data-id="${id}">—</button></td>` : `<td><button type="button" class="cell gr${sel === id ? ' sel on' : ''}" lang="grc" data-id="${id}">${f.replace(', ', ',<br>')}</button></td>`; }).join('')}</tr>`).join('');
+  const H = {'1ev': 'eerste persoon', '2ev': 'tweede persoon', '3m': LS('mannelijk'), '3v': LS('vrouwelijk'), '3o': LS('onzijdig')};
+  const tb2 = (cols, title) => `<table class="tb ptb"><tr><th></th>${cols.map(c => `<th>${H[c[0]]}</th>`).join('')}</tr>` + [0, 1].map(nm => `<tr class="sep"><th colspan="${cols.length + 1}">${NUMS[nm]}</th></tr>`
+    + CASES.map((cs, ci) => `<tr><th class="rh">${LS(cs)}</th>${cols.map(c => { const k = c[nm], p = PRON.find(x => x.k === k), f = p.f[ci], id = k + ':' + ci;
+      return f === '—' ? `<td><button type="button" class="cell dim" data-id="${id}">—</button></td>` : `<td><button type="button" class="cell gr${sel === id ? ' sel on' : ''}" lang="grc" data-id="${id}">${f.replace(', ', ', <br class="mb">')}</button></td>`; }).join('')}</tr>`).join('')).join('') + '</table>';
+  $('#vnt').innerHTML = tb2([['1ev', '1mv'], ['2ev', '2mv']]) + '<p class="lab" style="margin:12px 0 0">derde persoon</p>' + tb2([['3m', '3mm'], ['3v', '3mv'], ['3o', '3mo']]);
+}
+$('#vnt').addEventListener('click', e => {
+  const b = e.target.closest('.cell'); if (!b) return;
+  const [k, c] = b.dataset.id.split(':'), p = PRON.find(x => x.k === k), ci = +c, f = p.f[ci];
+  vnRender(b.dataset.id);
+  const nb = $(`#vnt .cell[data-id="${b.dataset.id}"]`); if (nb) nb.focus({preventScroll: true});
+  if (f === '—') { $('#vni').innerHTML = `Geen vorm in de nominativus: de persoonsvorm zegt het al (${gr('γράφει')} = hij of zij schrijft).`; return; }
+  const a = aKey(k, ci), fs = f.split(', ');
+  $('#vni').innerHTML = `${gr(f)}: ${CASES[ci]}, ${PL[k]} → <b>${p.m[ci]}</b>${a ? `<br>Ezelsbrug: ${gr('αὐ')} + ${gr(a)}` : ''}${fs.length > 1 ? `<br>${gr(fs[0])} met nadruk, ${gr(fs[1])} zonder nadruk.` : ''}${ci === 0 ? '<br>Alleen gebruikt als er nadruk op ligt.' : ''}`;
+});
+
+/* ================= werkwoorden: tabel ================= */
+let wwSel = 'λύ';
+$('#wwp').innerHTML = [...VERBS.map(v => [v.s, v.lem]), ['eimi', 'εἰμί']].map(([k, l]) => `<button type="button" class="chip gr" lang="grc" data-k="${k}">${l}</button>`).join('');
+function wwRender() {
+  const v = wwSel === 'eimi' ? EIMI : VB[wwSel];
+  $('#wwt').innerHTML = `<table class="tb vtb"><tr><th class="wl"></th><th>Grieks</th><th>Nederlands</th></tr>` + v.F.map((f, i) => `${i === 6 ? '<tr class="sep"><th colspan="3"></th></tr>' : ''}<tr><th class="rh wl" style="text-align:left">${WROW[i]}</th><td class="gr" lang="grc">${v.eimi ? f : cellF(v.S[i], '')}</td><td>${v.N[i]}</td></tr>`).join('') + '</table>';
+  $('#wwi').innerHTML = v.eimi
+    ? `Onregelmatig: leer deze vormen uit je hoofd. ${gr('ἐστέ')} (jullie zijn) en ${gr('ἔστε')} (wees!) verschillen alleen in het accent.`
+    : `Stam ${gr(v.stem)}, betekenis: ${v.nl.inf}. ${gr(v.F[4])} staat er twee keer: jullie ${v.nl.mv}${v.nl.p ? ' ' + v.nl.p : ''}, en het bevel aan meer personen.`;
+  $$('#wwp .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === wwSel));
+}
+$('#wwp').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { wwSel = b.dataset.k; wwRender(); } });
+
+/* ================= quizzen ================= */
+const QZ = {
+  lezen: Quiz($('#ex1'), {gens: () => G.lezen, key: 'gr:lezen'}),
+  lidwoord: Quiz($('#ex2'), {gens: () => G.lidwoord, key: 'gr:lw'}),
+  naamvallen: Quiz($('#ex3'), {gens: () => G.naamvallen, key: 'gr:nv'}),
+  verbuigen: Quiz($('#ex4'), {gens: () => G.verbuigen, key: 'gr:vb'}),
+  voornaamwoorden: Quiz($('#ex5'), {gens: () => G.vnw, key: 'gr:vnw'}),
+  werkwoorden: Quiz($('#ex6'), {gens: () => G.ww, key: 'gr:ww'}),
+};
+const TALL = ['lezen', 'lidwoord', 'naamvallen', 'verbuigen', 'vnw', 'ww'];
+const TSEL = new Set(store.get('gr:tsel', TALL).filter(t => TALL.includes(t)));
+if (!TSEL.size) TALL.forEach(t => TSEL.add(t));
+const tpSync = () => $$('#tp .pill').forEach(b => b.setAttribute('aria-pressed', TSEL.has(b.dataset.t)));
+tpSync();
+$('#tp').addEventListener('click', e => {
+  const b = e.target.closest('.pill'); if (!b) return;
+  const t = b.dataset.t;
+  if (TSEL.has(t)) { if (TSEL.size > 1) TSEL.delete(t); } else TSEL.add(t);
+  tpSync(); store.set('gr:tsel', [...TSEL]);
+});
+QZ.toets = Quiz($('#ex7'), {gens: () => [...TSEL].flatMap(t => G[t]), test: true, n: 10});
+
+uRender(); lwRender(); zbNew(); vbRender(); vnRender(null); wwRender();
+Object.values(QZ).forEach(q => q.init());
+
+/* ================= navigatie ================= */
+const views = ['lezen', 'lidwoord', 'naamvallen', 'verbuigen', 'voornaamwoorden', 'werkwoorden', 'toets'];
+const cur = () => views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'lezen';
+function route(scroll) {
+  const v = cur();
+  $$('.les').forEach(s => { s.hidden = s.dataset.v !== v; });
+  $$('#tabs a').forEach(a => { const on = a.getAttribute('href') === '#' + v; a.setAttribute('aria-current', on ? 'page' : 'false'); if (on) a.scrollIntoView({block: 'nearest', inline: 'nearest'}); });
+  if (scroll && scrollY > $('#main').offsetTop) $('#main').scrollIntoView({block: 'start'});
+}
+addEventListener('hashchange', () => route(true));
+route(false);
+
+}
+
+</script>
+</body>
+</html>
