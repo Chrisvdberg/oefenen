@@ -31,7 +31,6 @@ button,input,output{font:inherit;color:inherit}
 .hd p{margin:8px 0 20px;max-width:64ch;color:#dce8f6}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .tabs a{flex:none;display:flex;align-items:baseline;gap:7px;color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:500;min-height:46px}
-.tabs a small{font-size:12px;opacity:.7;font-weight:400}
 .tabs a:hover{background:rgba(255,255,255,.13)}
 .tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
 
@@ -159,24 +158,23 @@ footer p{color:var(--mut);font-size:14px;margin:0;border-top:1px solid var(--lin
 <header class="hd"><div class="wrap">
 <a class="home" href="../">← Alle oefeningen</a>
 <h1>Verbanden</h1>
-<p>Lineair, kwadratisch, hyperbolisch en wortel. Bij elke paragraaf een grafiek die je zelf bedient en oefensommen die steeds nieuw zijn, met uitwerking.</p>
-<nav class="tabs" id="tabs" aria-label="Paragrafen">
-<a href="#lineair"><small>3.1</small>Lineair</a>
-<a href="#kwadratisch"><small>3.2</small>Kwadratisch</a>
-<a href="#vormen"><small>3.3</small>Topvorm en snijpuntenvorm</a>
-<a href="#hyperbool"><small>3.4</small>Hyperbolisch</a>
-<a href="#wortel"><small>3.5</small>Wortel</a>
+<p>Lineair, kwadratisch, hyperbolisch en wortel. Bij elk onderwerp een grafiek die je zelf bedient en oefensommen die steeds nieuw zijn, met uitwerking.</p>
+<nav class="tabs" id="tabs" aria-label="Onderwerpen">
+<a href="#lineair">Lineair</a>
+<a href="#kwadratisch">Kwadratisch</a>
+<a href="#vormen">Topvorm en snijpuntenvorm</a>
+<a href="#hyperbool">Hyperbolisch</a>
+<a href="#wortel">Wortel</a>
 <a href="#toets">Toetstraining</a>
 </nav>
 </div></header>
 
 <main id="main">
 
-<!-- ================= 3.1 ================= -->
 <section class="les band" data-v="lineair">
 <div class="wrap">
 <h2>Lineaire verbanden</h2>
-<p class="par">Paragraaf 3.1 · lineair, recht evenredig en verhoudingstabellen</p>
+<p class="par">Lineair, recht evenredig en verhoudingstabellen</p>
 <div class="lg">
 <div class="pic">
 <div class="fig"><svg id="g1" role="img" aria-label="Grafiek van y = ax + b"></svg></div>
@@ -205,11 +203,10 @@ footer p{color:var(--mut);font-size:14px;margin:0;border-top:1px solid var(--lin
 </div>
 </section>
 
-<!-- ================= 3.2 ================= -->
 <section class="les band" data-v="kwadratisch" hidden>
 <div class="wrap">
 <h2>Kwadratische verbanden</h2>
-<p class="par">Paragraaf 3.2 · parabool, top, symmetrieas en snijpunten</p>
+<p class="par">Parabool, top, symmetrieas en snijpunten</p>
 <div class="lg">
 <div class="pic">
 <div class="fig"><svg id="g2" role="img" aria-label="Grafiek van y = ax² + bx + c"></svg></div>
@@ -235,11 +232,10 @@ footer p{color:var(--mut);font-size:14px;margin:0;border-top:1px solid var(--lin
 </div>
 </section>
 
-<!-- ================= 3.3 ================= -->
 <section class="les band" data-v="vormen" hidden>
 <div class="wrap">
 <h2>Topvorm en snijpuntenvorm</h2>
-<p class="par">Paragraaf 3.3 · kwadratische formules in andere vormen</p>
+<p class="par">Kwadratische formules in andere vormen</p>
 <div class="lg">
 <div class="pic">
 <div class="fig"><svg id="g3" role="img" aria-label="Grafiek van een kwadratische formule in topvorm of snijpuntenvorm"></svg></div>
@@ -268,11 +264,10 @@ footer p{color:var(--mut);font-size:14px;margin:0;border-top:1px solid var(--lin
 </div>
 </section>
 
-<!-- ================= 3.4 ================= -->
 <section class="les band" data-v="hyperbool" hidden>
 <div class="wrap">
 <h2>Hyperbolische verbanden</h2>
-<p class="par">Paragraaf 3.4 · hyperbool, asymptoten en omgekeerd evenredig</p>
+<p class="par">Hyperbool, asymptoten en omgekeerd evenredig</p>
 <div class="lg">
 <div class="pic">
 <div class="fig"><svg id="g4" role="img" aria-label="Grafiek van een hyperbool met asymptoten"></svg></div>
@@ -298,11 +293,10 @@ footer p{color:var(--mut);font-size:14px;margin:0;border-top:1px solid var(--lin
 </div>
 </section>
 
-<!-- ================= 3.5 ================= -->
 <section class="les band" data-v="wortel" hidden>
 <div class="wrap">
 <h2>Wortelverbanden</h2>
-<p class="par">Paragraaf 3.5 · wortelformules, domein en randpunt</p>
+<p class="par">Wortelformules, domein en randpunt</p>
 <div class="lg">
 <div class="pic">
 <div class="fig"><svg id="g5" role="img" aria-label="Grafiek van een wortelformule met randpunt"></svg></div>
@@ -333,7 +327,7 @@ footer p{color:var(--mut);font-size:14px;margin:0;border-top:1px solid var(--lin
 <section class="les band" data-v="toets" hidden>
 <div class="wrap">
 <h2>Toetstraining</h2>
-<p class="par">Tien gemengde sommen uit de paragrafen die je kiest, met score en uitwerkingen</p>
+<p class="par">Tien gemengde sommen uit de onderwerpen die je kiest, met score en uitwerkingen</p>
 <details class="card" style="max-width:880px"><summary>Alles op een rij</summary>
 <table class="sum">
 <thead><tr><th>Verband</th><th>Formule</th><th>Wat je eruit haalt</th></tr></thead>
@@ -348,12 +342,12 @@ footer p{color:var(--mut);font-size:14px;margin:0;border-top:1px solid var(--lin
 <tr><td>Wortel</td><td class="f">y = a√<span class="rad">x − p</span> + q</td><td>Randpunt (p, q). Je mag alleen x ≥ p invullen.</td></tr>
 </tbody></table>
 </details>
-<div class="pills" id="tp" aria-label="Kies paragrafen">
-<button type="button" class="pill" data-t="lin" aria-pressed="true">3.1 Lineair</button>
-<button type="button" class="pill" data-t="kw" aria-pressed="true">3.2 Kwadratisch</button>
-<button type="button" class="pill" data-t="vo" aria-pressed="true">3.3 Vormen</button>
-<button type="button" class="pill" data-t="hy" aria-pressed="true">3.4 Hyperbolisch</button>
-<button type="button" class="pill" data-t="wo" aria-pressed="true">3.5 Wortel</button>
+<div class="pills" id="tp" aria-label="Kies onderwerpen">
+<button type="button" class="pill" data-t="lin" aria-pressed="true">Lineair</button>
+<button type="button" class="pill" data-t="kw" aria-pressed="true">Kwadratisch</button>
+<button type="button" class="pill" data-t="vo" aria-pressed="true">Topvorm en snijpuntenvorm</button>
+<button type="button" class="pill" data-t="hy" aria-pressed="true">Hyperbolisch</button>
+<button type="button" class="pill" data-t="wo" aria-pressed="true">Wortel</button>
 </div>
 <div class="quiz" id="ex6"></div>
 </div>
@@ -361,7 +355,7 @@ footer p{color:var(--mut);font-size:14px;margin:0;border-top:1px solid var(--lin
 
 </main>
 
-<footer><p>Gemaakt voor mijn dochter Lena, om haar te helpen met school. De indeling volgt hoofdstuk 3 Verbanden (3.1 tot en met 3.5).<br>Gemaakt door Claude, prompts door Chris.</p></footer>
+<footer><p>Gemaakt voor mijn dochter Lena, om haar te helpen met school.<br>Gemaakt door Claude, prompts door Chris.</p></footer>
 
 <script>
 {
@@ -609,7 +603,7 @@ $('#m5').addEventListener('change', e => { S5.mir = e.target.checked; d5(); });
 const G = {};
 const T1 = 'T1', T2 = 'T2';
 
-/* ---- 3.1 ---- */
+
 G.lin = [
   function tabel() {
     const a = pick([-4, -3, -2, -1, 1, 2, 3, 4, 0.5, -0.5, 1.5, -1.5]), b = rnd(-6, 6), v = rnd(0, 2);
@@ -686,7 +680,7 @@ G.lin = [
   }
 ];
 
-/* ---- 3.2 ---- */
+
 function orderTerms(a, b, c) {
   const t = {a: [a, 'x²'], b: [b, 'x'], c: [c, '']}, o = pick(['abc', 'abc', 'cba', 'bac', 'cab', 'acb']);
   return poly(o.split('').map(k => t[k]));
@@ -764,7 +758,7 @@ G.kw = [
   }
 ];
 
-/* ---- 3.3 ---- */
+
 G.vo = [
   function topvormTop() {
     const a = pick([1, -1, 2, -2, 3, 0.5, -0.5, 5, -3]), v = rnd(0, 5);
@@ -825,7 +819,7 @@ G.vo = [
   }
 ];
 
-/* ---- 3.4 ---- */
+
 G.hy = [
   function asymp() {
     const c = pick([1, 2, 3, 4, 5, 6, 8, 10, 12, 15, -2, -3, -6, -10]), k = rnd(0, 4);
@@ -896,7 +890,7 @@ G.hy = [
   }
 ];
 
-/* ---- 3.5 ---- */
+
 G.wo = [
   function randpunt() {
     const a = pick([1, 2, 3, -2, -1, 0.5, 4, -3, 10]), k = rnd(0, 4);
@@ -1017,13 +1011,13 @@ function Quiz(box, cfg) {
     finish(ok);
   }
   function end() {
-    const n = cfg.n, msg = st.ok >= n * .9 ? 'Top! Dit beheers je.' : st.ok >= n * .7 ? 'Goed bezig. Kijk nog even naar de sommen hieronder.' : 'Lees de uitleg bij de paragrafen nog eens en oefen daar wat sommen. Daarna gaat het vast beter.';
+    const n = cfg.n, msg = st.ok >= n * .9 ? 'Top! Dit beheers je.' : st.ok >= n * .7 ? 'Goed bezig. Kijk nog even naar de sommen hieronder.' : 'Lees de uitleg bij de onderwerpen nog eens en oefen daar wat sommen. Daarna gaat het vast beter.';
     box.innerHTML = `<div class="end"><p class="score">${st.ok} van de ${n}</p><p>${msg}</p>${st.wrong.length ? '<p><b>Deze gingen fout:</b></p>' + st.wrong.map((q, wi) => `<details data-w="${wi}"><summary>${plain(q.html).slice(0, 110)}${plain(q.html).length > 110 ? '…' : ''}</summary><div class="qq" style="font-size:17px;margin-top:8px">${q.html}</div>${q.graph ? '<div class="fig mini"><svg></svg></div>' : ''}<p>Goed antwoord: ${ansText(q)}</p><div class="sol">${q.sol}</div></details>`).join('') : ''}<div class="acts" style="margin-top:14px"><button type="button" class="btn" data-a="restart">Nieuwe toetstraining</button></div></div>`;
   }
   box.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details[data-w]') && d.open) { const q = st.wrong[+d.dataset.w]; if (q && q.graph) draw(d.querySelector('.mini svg'), q.graph); } }, true);
   function start() { Object.assign(st, {i: 0, ok: 0, wrong: [], running: true}); next(); }
   function intro() {
-    box.innerHTML = `<p style="margin:0 0 14px">Tien sommen uit de gekozen paragrafen, door elkaar. Aan het eind zie je je score en de uitwerking van wat fout ging.</p><button type="button" class="btn" data-a="restart">Start de toetstraining</button>`;
+    box.innerHTML = `<p style="margin:0 0 14px">Tien sommen uit de gekozen onderwerpen, door elkaar. Aan het eind zie je je score en de uitwerking van wat fout ging.</p><button type="button" class="btn" data-a="restart">Start de toetstraining</button>`;
   }
   box.addEventListener('click', e => {
     const t = e.target.closest('[data-a],[data-i]'); if (!t || t.disabled) return;
