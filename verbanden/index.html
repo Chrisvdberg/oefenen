@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verbanden</title>
+<meta name="description" content="Verbanden: lineair, kwadratisch, hyperbolisch en wortel. Uitleg met grafieken die je zelf bedient en oefensommen die steeds nieuw zijn.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b5fae%27/%3E%3Cpath d=%27M12 14C20 52 44 52 52 14%27 stroke=%27%23ff5d4f%27 stroke-width=%275%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/lexend-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/lexend-latin-700-normal.woff2) format("woff2")}
+
+:root{--bg:#fff;--ink:#14202b;--mut:#4a5866;--line:#d3dde7;--paper:#fbfdff;--grid:#e8eff6;--hd:#1b5fae;--acc:#1b5fae;--r1:#d9271c;--r2:#c25f00;--r3:#0a8592;--img:#6b3fd4;--glass:#7eaed6;--hl:#fff2ad;--ok:#137a46;--bad:#c42a20;--okbg:#e3f2ea;--badbg:#fae6e4}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1318);--ink:light-dark(#14202b,#e9eef3);--mut:light-dark(#4a5866,#a3b1be);--line:light-dark(#d3dde7,#2a3642);--paper:light-dark(#fbfdff,#111a22);--grid:light-dark(#e8eff6,#18232d);--hd:light-dark(#1b5fae,#143c69);--acc:light-dark(#1b5fae,#86bbf5);--r1:light-dark(#d9271c,#ff5d4f);--r2:light-dark(#c25f00,#ffb24a);--r3:light-dark(#0a8592,#40cfdb);--img:light-dark(#6b3fd4,#b49cfc);--glass:light-dark(#7eaed6,#5d93c4);--hl:light-dark(#fff2ad,#3a3313);--ok:light-dark(#137a46,#5fd394);--bad:light-dark(#c42a20,#ff7b70)}}
+@supports (color:color-mix(in srgb,red 50%,blue)){:root{--okbg:color-mix(in srgb,var(--ok) 14%,var(--bg));--badbg:color-mix(in srgb,var(--bad) 12%,var(--bg))}}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,output{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--r2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hd{background:var(--hd);color:#fff;padding:clamp(22px,3vw,40px) max(5vw,16px) 0}
+.home{display:inline-block;color:#dce8f6;text-decoration:none;font-size:14px;font-weight:500;margin-bottom:10px}
+.home:hover{color:#fff;text-decoration:underline}
+.hd h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+.hd p{margin:8px 0 20px;max-width:64ch;color:#dce8f6}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;display:flex;align-items:baseline;gap:7px;color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:500;min-height:46px}
+.tabs a small{font-size:12px;opacity:.7;font-weight:400}
+.tabs a:hover{background:rgba(255,255,255,.13)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+
+.les[hidden]{display:none}
+.les h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:4px}
+.par{color:var(--mut);font-size:14px;font-weight:500;margin:0 0 20px}
+.lg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(min-width:901px){.lg>.pic{position:sticky;top:16px}}
+@media(max-width:900px){.lg{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;height:clamp(290px,34vw,420px);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.mini{height:clamp(220px,28vw,290px);max-width:560px;margin:4px 0 14px}
+.ctl{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;background:var(--bg);flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:9px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:500}
+.seg button:hover{background:var(--grid)}
+.seg button[aria-pressed=true]{background:var(--hd);color:#fff}
+.rng{display:flex;align-items:center;gap:10px;flex:1 1 220px}
+.rng span{white-space:nowrap;font-size:15px;font-weight:700;color:var(--acc);min-width:1.1em}
+.rng output{min-width:3.6em;font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.rng[hidden]{display:none}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:44px;background:none;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);margin-top:-9px;box-shadow:0 0 0 1px var(--acc)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.formula{font-size:clamp(22px,2.6vw,28px);font-weight:500;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.read{margin-top:10px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.nums div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}
+.nums span{display:block;font-size:13px;color:var(--mut);line-height:1.3}
+.nums b{font-size:clamp(17px,1.9vw,21px);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc{margin:12px 0 0;font-variant-numeric:tabular-nums}
+.calc p{margin:0 0 6px}
+.badge{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--hl);font-weight:500;margin:10px 6px 0 0}
+.txt p{margin:0 0 14px;max-width:62ch}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h3{font-size:18px;margin:0 0 4px}
+.card p{margin:0}
+.card p+p{margin-top:8px}
+.card.warn{border-left:4px solid var(--bad)}
+.try{background:var(--hl);border-radius:14px;padding:14px 16px;margin:6px 0 16px}
+.next{display:inline-flex;align-items:center;margin-top:8px;background:var(--hd);color:#fff;text-decoration:none;border-radius:12px;padding:12px 18px;font-weight:500;min-height:44px}
+.btn{background:var(--hd);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:500;min-height:44px;cursor:pointer}
+.btn2{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:500;min-height:44px;cursor:pointer}
+.btn:disabled,.btn2:disabled{opacity:.4;cursor:default}
+.k{color:var(--acc);font-weight:700}
+.f{white-space:nowrap;font-variant-numeric:tabular-nums}
+.qf{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.9em;margin:0 .08em}
+.qf i{font-style:normal;padding:0 .18em;white-space:nowrap}
+.qf i:first-child{border-bottom:.08em solid currentColor}
+.rad{border-top:.07em solid currentColor;padding:0 .1em 0 .05em;white-space:nowrap}
+.tbw{overflow-x:auto}
+.tb{border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums;font-size:15px}
+.tb th,.tb td{border:1px solid var(--line);padding:6px 12px;text-align:center;white-space:nowrap}
+.tb th{font-weight:500;color:var(--mut);background:var(--paper)}
+.tb tr.df td,.tb tr.df th{border:0;background:none;color:var(--r2);font-size:13px;padding:2px 12px 0}
+
+/* oefenen */
+.ex{margin-top:clamp(30px,4vw,52px)}
+.ex h3{font-size:clamp(22px,2.6vw,28px);margin:0 0 6px}
+.ex .intro{color:var(--mut);margin:0 0 14px;max-width:72ch}
+.quiz{max-width:880px;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,30px);background:var(--bg)}
+.qh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin:0 0 10px}
+.qh b{color:var(--ink);font-weight:500}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;background:var(--acc)}
+.qq{font-size:clamp(18px,2.1vw,21px);line-height:1.55;margin:0 0 14px}
+.qq .tb{font-size:16px}
+.fields{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 14px}
+.fld{display:flex;align-items:center;gap:8px;font-weight:500;flex:0 0 auto}
+.fld input{flex:0 0 auto;width:7.5em;font-size:19px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.fld input:focus{outline:none;border-color:var(--acc)}
+.fld input.ok{border-color:var(--ok)}
+.fld input.no{border-color:var(--bad)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.opts{display:grid;gap:10px;margin:0 0 14px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 16px;min-height:50px;cursor:pointer;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt .tb{margin:4px 0}
+.opt.yes{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.wm{color:var(--bad);font-size:14px;margin:8px 0 0}
+.hintbox{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--hl)}
+.fb{margin-top:14px;padding:14px 16px;border-radius:12px}
+.fb.good{background:var(--okbg)}
+.fb.wrong{background:var(--badbg)}
+.sol{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);line-height:1.9}
+.sol .tb{line-height:1.4}
+.fb .btn{margin-top:12px}
+.end .score{font-size:clamp(46px,8vw,72px);font-weight:700;line-height:1;margin:0 0 8px}
+.end details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.end summary{cursor:pointer;font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pill{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font-weight:500}
+.pill[aria-pressed=true]{background:var(--hd);border-color:var(--hd);color:#fff}
+.sum{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+.sum th{text-align:left;font-weight:500;color:var(--mut);border-bottom:2px solid var(--line);padding:8px 8px}
+.sum td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+.sum td:first-child{font-weight:500;white-space:nowrap}
+@media(max-width:640px){.sum thead{display:none}.sum tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.sum td{border:0;padding:2px 4px}}
+details.card>summary{cursor:pointer;font-weight:700;font-size:18px}
+
+svg text{font:500 13px Lexend,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.lb{font-size:11px;fill:var(--mut);font-weight:400;stroke-width:3px}
+.gl{stroke:var(--grid);stroke-width:1}
+.gl2{stroke:var(--line);stroke-width:1}
+.ax{stroke:var(--mut);stroke-width:1.4}
+.cv{fill:none;stroke:var(--r1);stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}
+.as{stroke:var(--mut);stroke-width:1.6;stroke-dasharray:6 5}
+.sy{stroke:var(--r3);stroke-width:1.8;stroke-dasharray:6 5}
+.st{stroke:var(--r2);stroke-width:2.2;stroke-dasharray:4 4}
+.dt{fill:var(--ink);stroke:var(--paper);stroke-width:2}
+.dt.tp{fill:var(--img)}
+.dt.ax2{fill:var(--r3)}
+footer{padding:0 max(5vw,16px) 40px}
+footer p{color:var(--mut);font-size:14px;margin:0;border-top:1px solid var(--line);padding-top:16px;max-width:1240px;margin-inline:auto}
+</style>
+</head>
+<body>
+
+<header class="hd"><div class="wrap">
+<a class="home" href="../">← Alle oefeningen</a>
+<h1>Verbanden</h1>
+<p>Lineair, kwadratisch, hyperbolisch en wortel. Bij elke paragraaf een grafiek die je zelf bedient en oefensommen die steeds nieuw zijn, met uitwerking.</p>
+<nav class="tabs" id="tabs" aria-label="Paragrafen">
+<a href="#lineair"><small>3.1</small>Lineair</a>
+<a href="#kwadratisch"><small>3.2</small>Kwadratisch</a>
+<a href="#vormen"><small>3.3</small>Topvorm en snijpuntenvorm</a>
+<a href="#hyperbool"><small>3.4</small>Hyperbolisch</a>
+<a href="#wortel"><small>3.5</small>Wortel</a>
+<a href="#toets">Toetstraining</a>
+</nav>
+</div></header>
+
+<main id="main">
+
+<!-- ================= 3.1 ================= -->
+<section class="les band" data-v="lineair">
+<div class="wrap">
+<h2>Lineaire verbanden</h2>
+<p class="par">Paragraaf 3.1 · lineair, recht evenredig en verhoudingstabellen</p>
+<div class="lg">
+<div class="pic">
+<div class="fig"><svg id="g1" role="img" aria-label="Grafiek van y = ax + b"></svg></div>
+<div class="ctl">
+<label class="rng"><span>a</span><input type="range" id="a1" min="-3" max="3" step="0.25" value="0.5" aria-label="richtingscoëfficiënt a"><output id="a1o"></output></label>
+<label class="rng"><span>b</span><input type="range" id="b1" min="-6" max="6" step="0.5" value="1" aria-label="startgetal b"><output id="b1o"></output></label>
+</div>
+<div class="ctl"><button type="button" class="btn2" id="re1">Maak recht evenredig (b = 0)</button></div>
+<p class="formula" id="f1"></p>
+<div class="read" id="o1"></div>
+<div class="tbw" id="t1"></div>
+</div>
+<div class="txt">
+<p>Bij een <b>lineair verband</b> is de grafiek een rechte lijn. In een tabel zie je het aan de toename: wordt x steeds even veel groter, dan verandert y ook steeds even veel.</p>
+<div class="card"><h3>De formule y = ax + b</h3><p><span class="k">a</span> is de <b>richtingscoëfficiënt</b>: zoveel gaat y omhoog of omlaag als x 1 groter wordt. Positieve a: de lijn loopt omhoog. Negatieve a: de lijn loopt omlaag.</p><p><span class="k">b</span> is het <b>startgetal</b>: de waarde van y bij x = 0. Daar snijdt de lijn de y-as.</p></div>
+<div class="card"><h3>Snijpunten met de assen</h3><p>Met de y-as: x = 0, dus het punt (0, b).</p><p>Met de x-as: y = 0. Los dan ax + b = 0 op. Bij y = 2x − 6: 2x = 6, dus x = 3 en het punt is (3, 0).</p></div>
+<div class="card"><h3>Formule bij een tabel</h3><p>Kijk hoeveel y verandert als x 1 groter wordt: dat is a. Gaat x in stappen van 2, deel de toename dan door 2. Staat x = 0 niet in de tabel, reken dan terug met a om b te vinden.</p></div>
+<div class="card"><h3>Recht evenredig</h3><p>Wordt x k keer zo groot en y ook k keer zo groot, dan is het verband <b>recht evenredig</b>. De formule is <span class="f">y = c · x</span>: geen startgetal. De lijn gaat door de oorsprong (0, 0).</p><p>Het getal c heet de <b>evenredigheidsconstante</b>. y : x is altijd c, en c is ook de richtingscoëfficiënt.</p></div>
+<div class="card"><h3>Verhoudingstabel</h3><p>In een verhoudingstabel is de verhouding in elke kolom gelijk. Je mag een kolom met hetzelfde getal vermenigvuldigen of erdoor delen, en twee kolommen optellen of aftrekken. Reken bijvoorbeeld via 1 of via 10 naar wat je zoekt.</p>
+<div class="tbw"><table class="tb"><tr><th>uur</th><td>2</td><td>1</td><td>5</td></tr><tr><th>km</th><td>36</td><td>18</td><td>90</td></tr><tr class="df"><th></th><td></td><td>: 2</td><td>× 5</td></tr></table></div></div>
+<div class="try"><b>Probeer:</b> zet b op 0. Waar gaat de lijn nu doorheen? Maak a negatief: welke kant loopt de lijn dan op? Kijk in de tabel hoe de toename met a meeverandert.</div>
+<a class="next" href="#kwadratisch">Volgende: kwadratische verbanden</a>
+</div>
+</div>
+<div class="ex"><h3>Oefenen: lineair</h3><p class="intro">Elke som is nieuw. Vul je antwoord in en klik op Controleer. Breuken mogen (zoals 4/3), decimalen met een komma of een punt.</p><div class="quiz" id="ex1"></div></div>
+</div>
+</section>
+
+<!-- ================= 3.2 ================= -->
+<section class="les band" data-v="kwadratisch" hidden>
+<div class="wrap">
+<h2>Kwadratische verbanden</h2>
+<p class="par">Paragraaf 3.2 · parabool, top, symmetrieas en snijpunten</p>
+<div class="lg">
+<div class="pic">
+<div class="fig"><svg id="g2" role="img" aria-label="Grafiek van y = ax² + bx + c"></svg></div>
+<div class="ctl">
+<label class="rng"><span>a</span><input type="range" id="a2" min="-3" max="3" step="0.25" value="1" aria-label="a"><output id="a2o"></output></label>
+<label class="rng"><span>b</span><input type="range" id="b2" min="-8" max="8" step="1" value="-2" aria-label="b"><output id="b2o"></output></label>
+<label class="rng"><span>c</span><input type="range" id="c2" min="-8" max="8" step="1" value="-3" aria-label="c"><output id="c2o"></output></label>
+</div>
+<p class="formula" id="f2"></p>
+<div class="read" id="o2"></div>
+</div>
+<div class="txt">
+<p>Bij een <b>kwadratisch verband</b> komt x in het kwadraat voor. De algemene vorm is <span class="f">y = ax² + bx + c</span>, waarbij a niet 0 is. De grafiek is een <b>parabool</b>.</p>
+<div class="card"><h3>Dal of berg</h3><p>a &gt; 0: een <b>dalparabool</b>, open naar boven. De top is het laagste punt.</p><p>a &lt; 0: een <b>bergparabool</b>, open naar beneden. De top is het hoogste punt.</p><p>Kijk altijd naar het getal voor x², ook als die term niet vooraan staat. In y = 5 − 3x − x² is a = −1.</p></div>
+<div class="card"><h3>Top en symmetrieas</h3><p><span class="f">x<sub>top</sub> = −b / (2a)</span>. Vul x<sub>top</sub> in de formule in en je hebt y<sub>top</sub>.</p><p>De parabool is symmetrisch in de verticale lijn door de top. Die lijn heet de <b>symmetrieas</b> en heeft de vergelijking x = x<sub>top</sub>.</p></div>
+<div class="card"><h3>Snijpunten met de assen</h3><p>Met de y-as: vul x = 0 in. Dat geeft het punt (0, c).</p><p>Met de x-as: 0, 1 of 2 snijpunten. Dalparabool met de top onder de x-as: 2. Top precies op de x-as: 1. Top erboven: 0. Bij een bergparabool is het andersom: top boven de x-as geeft 2 snijpunten.</p></div>
+<div class="card warn"><h3>Let op bij invullen</h3><p>Vul een negatief getal altijd in met haakjes. Bij x = −2 is x² = (−2)² = 4, maar −x² = −(−2)² = −4. Eerst kwadrateren, dan pas de min.</p></div>
+<div class="try"><b>Probeer:</b> schuif a door 0 heen. Wanneer wordt het een bergparabool? Verander c: wat gebeurt er met het snijpunt met de y-as? Verander b en kijk hoe de top opzij schuift.</div>
+<a class="next" href="#vormen">Volgende: topvorm en snijpuntenvorm</a>
+</div>
+</div>
+<div class="ex"><h3>Oefenen: kwadratisch</h3><p class="intro">Top berekenen, invullen, dal of berg, aantal snijpunten en sommen met een verhaal. Elke som is nieuw.</p><div class="quiz" id="ex2"></div></div>
+</div>
+</section>
+
+<!-- ================= 3.3 ================= -->
+<section class="les band" data-v="vormen" hidden>
+<div class="wrap">
+<h2>Topvorm en snijpuntenvorm</h2>
+<p class="par">Paragraaf 3.3 · kwadratische formules in andere vormen</p>
+<div class="lg">
+<div class="pic">
+<div class="fig"><svg id="g3" role="img" aria-label="Grafiek van een kwadratische formule in topvorm of snijpuntenvorm"></svg></div>
+<div class="ctl"><div class="seg" id="s3"><button type="button" data-m="top" aria-pressed="true">y = a(x − p)² + q</button><button type="button" data-m="nul" aria-pressed="false">y = a(x − m)(x − n)</button></div></div>
+<div class="ctl">
+<label class="rng"><span>a</span><input type="range" id="a3" min="-3" max="3" step="0.25" value="1" aria-label="a"><output id="a3o"></output></label>
+<label class="rng" data-f="top"><span>p</span><input type="range" id="p3" min="-6" max="6" step="0.5" value="2" aria-label="p"><output id="p3o"></output></label>
+<label class="rng" data-f="top"><span>q</span><input type="range" id="qq3" min="-8" max="8" step="0.5" value="-3" aria-label="q"><output id="qq3o"></output></label>
+<label class="rng" data-f="nul" hidden><span>m</span><input type="range" id="m3" min="-7" max="7" step="1" value="-2" aria-label="m"><output id="m3o"></output></label>
+<label class="rng" data-f="nul" hidden><span>n</span><input type="range" id="n3" min="-7" max="7" step="1" value="4" aria-label="n"><output id="n3o"></output></label>
+</div>
+<p class="formula" id="f3"></p>
+<div class="read" id="o3"></div>
+</div>
+<div class="txt">
+<p>Een kwadratische formule staat niet altijd in de vorm y = ax² + bx + c. Twee andere vormen zijn extra handig, omdat je er meteen iets uit afleest.</p>
+<div class="card"><h3>Topvorm: y = a(x − p)² + q</h3><p>De top is <b>(p, q)</b>. Een kwadraat is nooit negatief, en (x − p)² is 0 bij x = p. Bij x = p is y dus precies q: het laagste punt bij a &gt; 0 en het hoogste punt bij a &lt; 0.</p><p>Let op het teken: y = (x + 3)² − 1 is y = (x − −3)² − 1, dus de top is (−3, −1).</p></div>
+<div class="card"><h3>Snijpuntenvorm: y = a(x − m)(x − n)</h3><p>De snijpunten met de x-as zijn <b>(m, 0) en (n, 0)</b>. Een product is 0 als één van de factoren 0 is.</p><p>De top ligt precies in het midden: <span class="f">x<sub>top</sub> = (m + n) / 2</span>. Vul die in de formule in voor y<sub>top</sub>.</p></div>
+<div class="card"><h3>Haakjes wegwerken en ontbinden</h3><p>Haakjes wegwerken: elke term keer elke term. (x + 5)(x − 1) = x² − x + 5x − 5 = x² + 4x − 5.</p><p>Andersom heet dat <b>ontbinden in factoren</b>. Zoek bij x² + bx + c twee getallen met product c en som b. Bij x² − 5x + 6: product 6 en som −5 geeft −2 en −3, dus (x − 2)(x − 3). De snijpunten met de x-as zijn dan x = 2 en x = 3.</p></div>
+<p>In beide vormen bepaalt a weer of het een dalparabool (a &gt; 0) of een bergparabool (a &lt; 0) is. Op de plek van de top heeft a geen invloed.</p>
+<div class="try"><b>Probeer:</b> verander alleen a. Blijft de top op zijn plek? Wissel daarna tussen de twee vormen en kijk hoe de uitgewerkte formule meeverandert.</div>
+<a class="next" href="#hyperbool">Volgende: hyperbolische verbanden</a>
+</div>
+</div>
+<div class="ex"><h3>Oefenen: topvorm en snijpuntenvorm</h3><p class="intro">Top aflezen, snijpunten vinden, haakjes wegwerken en ontbinden in factoren. Elke som is nieuw.</p><div class="quiz" id="ex3"></div></div>
+</div>
+</section>
+
+<!-- ================= 3.4 ================= -->
+<section class="les band" data-v="hyperbool" hidden>
+<div class="wrap">
+<h2>Hyperbolische verbanden</h2>
+<p class="par">Paragraaf 3.4 · hyperbool, asymptoten en omgekeerd evenredig</p>
+<div class="lg">
+<div class="pic">
+<div class="fig"><svg id="g4" role="img" aria-label="Grafiek van een hyperbool met asymptoten"></svg></div>
+<div class="ctl">
+<label class="rng"><span>c</span><input type="range" id="c4" min="-12" max="12" step="1" value="3" aria-label="teller c"><output id="c4o"></output></label>
+<label class="rng"><span>p</span><input type="range" id="p4" min="-6" max="6" step="1" value="4" aria-label="p"><output id="p4o"></output></label>
+<label class="rng"><span>q</span><input type="range" id="q4" min="-6" max="6" step="1" value="1" aria-label="q"><output id="q4o"></output></label>
+</div>
+<div class="ctl"><button type="button" class="btn2" id="oe4">Maak omgekeerd evenredig (p = 0, q = 0)</button></div>
+<p class="formula" id="f4"></p>
+<div class="read" id="o4"></div>
+</div>
+<div class="txt">
+<p>Staat de variabele in de noemer van een breuk, dan heet de formule een <b>gebroken formule</b>. Het verband is <b>hyperbolisch</b> en de grafiek is een <b>hyperbool</b>.</p>
+<div class="card"><h3>Asymptoten</h3><p>Een <b>asymptoot</b> is een lijn waar de grafiek steeds dichter bij komt, zonder hem ooit te raken.</p><p>Bij y = c / (x − p) + q is de <b>verticale asymptoot</b> x = p: dan wordt de noemer 0 en delen door 0 kan niet. Die x mag je dus niet invullen.</p><p>De <b>horizontale asymptoot</b> is y = q: voor heel grote positieve of negatieve x wordt de breuk bijna 0, dus komt y steeds dichter bij q.</p></div>
+<div class="card"><h3>Omgekeerd evenredig</h3><p>Wordt x k keer zo groot en y k keer zo klein, dan is het verband <b>omgekeerd evenredig</b>. De formule is <span class="f">y = c / x</span>.</p><p>Het product x · y is dan altijd c. In een tabel controleer je dat door in elke kolom te vermenigvuldigen. De asymptoten zijn de assen zelf: x = 0 en y = 0.</p></div>
+<div class="card warn"><h3>Let op met de rekenmachine</h3><p>Zet haakjes om de noemer. Bij y = 15 / (x + 2) − 6 en x = 3 typ je 15 / (3 + 2) − 6 = −3. Zonder haakjes rekent de rekenmachine 15 / 3 + 2 − 6 = 1, en dat is fout.</p></div>
+<div class="try"><b>Probeer:</b> schuif p en q en kijk hoe de stippellijnen meeschuiven. Bekijk in de tabel wat er met y gebeurt vlak bij x = p. Maak c negatief: in welke hoeken ligt de grafiek dan?</div>
+<a class="next" href="#wortel">Volgende: wortelverbanden</a>
+</div>
+</div>
+<div class="ex"><h3>Oefenen: hyperbolisch</h3><p class="intro">Asymptoten, invullen, omgekeerd evenredig en tabellen herkennen. Elke som is nieuw.</p><div class="quiz" id="ex4"></div></div>
+</div>
+</section>
+
+<!-- ================= 3.5 ================= -->
+<section class="les band" data-v="wortel" hidden>
+<div class="wrap">
+<h2>Wortelverbanden</h2>
+<p class="par">Paragraaf 3.5 · wortelformules, domein en randpunt</p>
+<div class="lg">
+<div class="pic">
+<div class="fig"><svg id="g5" role="img" aria-label="Grafiek van een wortelformule met randpunt"></svg></div>
+<div class="ctl">
+<label class="rng"><span>a</span><input type="range" id="a5" min="-3" max="3" step="0.5" value="1" aria-label="a"><output id="a5o"></output></label>
+<label class="rng"><span>p</span><input type="range" id="p5" min="-6" max="6" step="1" value="1" aria-label="p"><output id="p5o"></output></label>
+<label class="rng"><span>q</span><input type="range" id="q5" min="-6" max="6" step="1" value="-2" aria-label="q"><output id="q5o"></output></label>
+</div>
+<div class="ctl"><label class="chk"><input type="checkbox" id="m5"> Gespiegeld: √(p − x)</label></div>
+<p class="formula" id="f5"></p>
+<div class="read" id="o5"></div>
+</div>
+<div class="txt">
+<p>Staat de variabele onder het wortelteken, dan is het een <b>wortelformule</b> en heet het verband een <b>wortelverband</b>. y = 2√x is een wortelformule. y = x√2 niet: daar staat alleen een getal onder de wortel.</p>
+<div class="card"><h3>Welke x mag je invullen?</h3><p>Uit een negatief getal kun je geen wortel trekken. Bij y = √(x − 1) − 2 moet x − 1 ≥ 0 zijn, dus x ≥ 1.</p><p>Staat er √(2 − x), dan moet 2 − x ≥ 0, dus x ≤ 2. De grafiek loopt dan vanaf het randpunt naar links.</p></div>
+<div class="card"><h3>Randpunt</h3><p>De grafiek begint in het <b>randpunt</b>. Daar is de term onder het wortelteken precies 0.</p><p>Bij y = a√(x − p) + q is het randpunt <b>(p, q)</b>. Het getal a maakt voor het randpunt niet uit, want a · √0 = a · 0 = 0.</p></div>
+<div class="card"><h3>Een handige tabel</h3><p>Kies x zo dat er onder het wortelteken 0, 1, 4, 9 of 16 komt. Dan komt de wortel mooi uit (0, 1, 2, 3, 4) en kun je de grafiek nauwkeurig tekenen. Begin altijd bij het randpunt.</p></div>
+<div class="card warn"><h3>Let op</h3><p>Bij y = √x − 7 staat alleen x onder het wortelteken. Met x = 16: √16 − 7 = 4 − 7 = −3. Iets anders is y = √(x − 7): daar staat x − 7 onder de wortel.</p></div>
+<div class="try"><b>Probeer:</b> verander a. Blijft het randpunt staan? Maak a negatief: loopt de grafiek dan omhoog of omlaag? Zet het spiegelen aan en kijk naar welke kant de grafiek loopt.</div>
+<a class="next" href="#toets">Volgende: toetstraining</a>
+</div>
+</div>
+<div class="ex"><h3>Oefenen: wortel</h3><p class="intro">Randpunt, invullen, domein en sommen met een verhaal. Elke som is nieuw.</p><div class="quiz" id="ex5"></div></div>
+</div>
+</section>
+
+<!-- ================= toets ================= -->
+<section class="les band" data-v="toets" hidden>
+<div class="wrap">
+<h2>Toetstraining</h2>
+<p class="par">Tien gemengde sommen uit de paragrafen die je kiest, met score en uitwerkingen</p>
+<details class="card" style="max-width:880px"><summary>Alles op een rij</summary>
+<table class="sum">
+<thead><tr><th>Verband</th><th>Formule</th><th>Wat je eruit haalt</th></tr></thead>
+<tbody>
+<tr><td>Lineair</td><td class="f">y = ax + b</td><td>Rechte lijn. a: toename als x 1 groter wordt. b: snijpunt met de y-as (0, b).</td></tr>
+<tr><td>Recht evenredig</td><td class="f">y = c · x</td><td>Lijn door (0, 0). y : x is steeds c. Werkt met een verhoudingstabel.</td></tr>
+<tr><td>Kwadratisch</td><td class="f">y = ax² + bx + c</td><td>Parabool. a &gt; 0 dal, a &lt; 0 berg. x<sub>top</sub> = −b / (2a). Snijpunt y-as (0, c).</td></tr>
+<tr><td>Topvorm</td><td class="f">y = a(x − p)² + q</td><td>Top (p, q), symmetrieas x = p.</td></tr>
+<tr><td>Snijpuntenvorm</td><td class="f">y = a(x − m)(x − n)</td><td>Snijpunten (m, 0) en (n, 0). x<sub>top</sub> = (m + n) / 2.</td></tr>
+<tr><td>Hyperbolisch</td><td class="f">y = <span class="qf"><i>c</i><i>x − p</i></span> + q</td><td>Hyperbool. Asymptoten x = p en y = q. x = p mag je niet invullen.</td></tr>
+<tr><td>Omgekeerd evenredig</td><td class="f">y = <span class="qf"><i>c</i><i>x</i></span></td><td>x · y is steeds c. Asymptoten x = 0 en y = 0.</td></tr>
+<tr><td>Wortel</td><td class="f">y = a√<span class="rad">x − p</span> + q</td><td>Randpunt (p, q). Je mag alleen x ≥ p invullen.</td></tr>
+</tbody></table>
+</details>
+<div class="pills" id="tp" aria-label="Kies paragrafen">
+<button type="button" class="pill" data-t="lin" aria-pressed="true">3.1 Lineair</button>
+<button type="button" class="pill" data-t="kw" aria-pressed="true">3.2 Kwadratisch</button>
+<button type="button" class="pill" data-t="vo" aria-pressed="true">3.3 Vormen</button>
+<button type="button" class="pill" data-t="hy" aria-pressed="true">3.4 Hyperbolisch</button>
+<button type="button" class="pill" data-t="wo" aria-pressed="true">3.5 Wortel</button>
+</div>
+<div class="quiz" id="ex6"></div>
+</div>
+</section>
+
+</main>
+
+<footer><p>Gemaakt voor mijn dochter Lena, om haar te helpen met school. De indeling volgt hoofdstuk 3 Verbanden (3.1 tot en met 3.5).<br>Gemaakt door Claude, prompts door Chris.</p></footer>
+
+<script>
+{
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const MIN = '−';
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const r1 = x => (Math.round(x * 10) / 10).toFixed(1);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const isInt = x => Math.abs(x - Math.round(x)) < 1e-9;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ================= getallen en formules ================= */
+function nf(x, d = 3) {
+  if (!Number.isFinite(x)) return '∞';
+  let s = Math.round(x * 10 ** d) / 10 ** d;
+  if (Math.abs(s) < 1e-12) s = 0;
+  return s.toLocaleString('nl-NL', {maximumFractionDigits: d, useGrouping: false}).replace('-', MIN);
+}
+const isThird = x => isInt(x * 3) && !isInt(x);
+const Fr = (n, d) => `<span class="qf"><i>${n}</i><i>${d}</i></span>`;
+function num(x) { // getal als html, derden als breuk
+  if (isThird(x)) { const k = Math.round(x * 3); return (k < 0 ? MIN : '') + Fr(Math.abs(k), 3); }
+  return nf(x);
+}
+const par = x => x < 0 ? `(${num(x)})` : num(x);
+const sg = x => (x < 0 ? MIN : '+') + num(Math.abs(x));          // +3 of −3
+const tm = x => (x < 0 ? MIN + ' ' : '+ ') + num(Math.abs(x));     // + 3 of − 3
+function term(c, v, first) {
+  if (Math.abs(c) < 1e-12) return '';
+  const a = Math.abs(c), body = (v && Math.abs(a - 1) < 1e-12) ? v : num(a) + v;
+  return first ? (c < 0 ? MIN : '') + body : (c < 0 ? ' ' + MIN + ' ' : ' + ') + body;
+}
+function poly(ts) { let s = '', f = true; for (const [c, v] of ts) { const t = term(c, v, f); if (t) { s += t; f = false; } } return s || '0'; }
+const xm = p => Math.abs(p) < 1e-12 ? 'x' : `x ${p < 0 ? '+' : MIN} ${num(Math.abs(p))}`;
+const aPre = a => a === 1 ? '' : a === -1 ? MIN : num(a);
+function topvorm(a, p, q) { const sq = Math.abs(p) < 1e-12 ? 'x²' : `(${xm(p)})²`; return aPre(a) + sq + (q ? ' ' + tm(q) : ''); }
+const fac = m => Math.abs(m) < 1e-12 ? 'x' : `(${xm(m)})`;
+function nulvorm(a, m, n) { if (n === 0 && m !== 0) [m, n] = [n, m]; return aPre(a) + fac(m) + fac(n); }
+const sq = inner => `√<span class="rad">${inner}</span>`;
+function pt(x, y) { const dec = [x, y].some(v => !isInt(v)); return `(${num(x)}${dec ? '; ' : ', '}${num(y)})`; }
+function tbl(rows, df) {
+  let h = '<div class="tbw"><table class="tb">' + rows.map(r => '<tr>' + r.map((c, i) => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('');
+  if (df) h += '<tr class="df">' + df.map((c, i) => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('') + '</tr>';
+  return h + '</table></div>';
+}
+function hypF(c, den, q, qFirst) {
+  const fr = Fr(num(Math.abs(c)), den);
+  if (qFirst) return `${num(q)} ${c < 0 ? MIN : '+'} ${fr}`;
+  return (c < 0 ? MIN : '') + fr + (q ? ' ' + tm(q) : '');
+}
+function parseNum(s) {
+  s = String(s).trim().replace(/[−–]/g, '-').replace(/^[a-z]\s*=\s*/i, '').replace(/\s+/g, ' ').replace(',', '.');
+  if (!s) return NaN;
+  let m = s.match(/^(-?)(\d+) (\d+)\/(\d+)$/);
+  if (m) return (m[1] ? -1 : 1) * (+m[2] + +m[3] / +m[4]);
+  m = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)$/);
+  if (m) { const d = +m[2]; return d ? +m[1] / d : NaN; }
+  if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return +s;
+  return NaN;
+}
+
+/* ================= grafieken ================= */
+function mkT(svg, xmin, xmax, yc) {
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 400, sc = W / (xmax - xmin);
+  const ymin = yc - H / 2 / sc, ymax = yc + H / 2 / sc;
+  return {W, H, sc, xmin, xmax, ymin, ymax, X: x => (x - xmin) * sc, Y: y => (ymax - y) * sc};
+}
+function gridSvg(T) {
+  const lab = T.sc >= 30 ? 1 : T.sc >= 15 ? 2 : T.sc >= 6 ? 5 : 10, mi = T.sc >= 9 ? 1 : lab;
+  let g = '';
+  for (let i = Math.ceil(T.xmin / mi); i <= Math.floor(T.xmax / mi); i++) { const x = i * mi, X = r1(T.X(x)); g += `<line class="${x % lab === 0 ? 'gl2' : 'gl'}" x1="${X}" y1="0" x2="${X}" y2="${T.H}"/>`; }
+  for (let i = Math.ceil(T.ymin / mi); i <= Math.floor(T.ymax / mi); i++) { const y = i * mi, Y = r1(T.Y(y)); g += `<line class="${y % lab === 0 ? 'gl2' : 'gl'}" x1="0" y1="${Y}" x2="${T.W}" y2="${Y}"/>`; }
+  const ay = clamp(T.Y(0), 1, T.H - 1), ax = clamp(T.X(0), 1, T.W - 1);
+  g += `<line class="ax" x1="0" y1="${r1(ay)}" x2="${T.W}" y2="${r1(ay)}"/><line class="ax" x1="${r1(ax)}" y1="0" x2="${r1(ax)}" y2="${T.H}"/>`;
+  const ly = ay > T.H - 18 ? ay - 6 : ay + 15, lxA = ax < 26 ? 'start' : 'end', lx = ax < 26 ? ax + 5 : ax - 5;
+  for (let i = Math.ceil(T.xmin / lab); i <= Math.floor(T.xmax / lab); i++) { const x = i * lab; if (!x) continue; const X = T.X(x); if (X < 10 || X > T.W - 10) continue; g += `<text class="lb" x="${r1(X)}" y="${r1(ly)}" text-anchor="middle">${nf(x)}</text>`; }
+  for (let i = Math.ceil(T.ymin / lab); i <= Math.floor(T.ymax / lab); i++) { const y = i * lab; if (!y) continue; const Y = T.Y(y); if (Y < 10 || Y > T.H - 8) continue; g += `<text class="lb" x="${r1(lx)}" y="${r1(Y + 4)}" text-anchor="${lxA}">${nf(y)}</text>`; }
+  if (T.X(0) > 0 && T.X(0) < T.W && T.Y(0) > 0 && T.Y(0) < T.H) g += `<text class="lb" x="${r1(ax - 5)}" y="${r1(ay + 15)}" text-anchor="end">O</text>`;
+  g += `<text class="lb" x="${T.W - 8}" y="${r1(ay - 6)}" text-anchor="end">x</text><text class="lb" x="${r1(ax + 7)}" y="14">y</text>`;
+  return g;
+}
+function curvePath(T, f, extra = [], breaks = []) {
+  const n = Math.max(200, Math.ceil(T.W / 1.5)), xs = [];
+  for (let i = 0; i <= n; i++) xs.push(T.xmin + (T.xmax - T.xmin) * i / n);
+  extra.forEach(x => { if (x >= T.xmin && x <= T.xmax) xs.push(x); });
+  xs.sort((a, b) => a - b);
+  const span = T.ymax - T.ymin; let d = '', pen = false, prev = -Infinity;
+  for (const x of xs) {
+    if (breaks.some(b => prev < b && x >= b)) pen = false;
+    prev = x;
+    const y = f(x);
+    if (!Number.isFinite(y) || y < T.ymin - span || y > T.ymax + span) { pen = false; continue; }
+    d += (pen ? 'L' : 'M') + r1(T.X(x)) + ',' + r1(T.Y(y)); pen = true;
+  }
+  return d;
+}
+function draw(svg, sp) {
+  if (!svg || !svg.clientWidth) return null;
+  const T = mkT(svg, sp.x[0], sp.x[1], sp.yc || 0);
+  let g = gridSvg(T);
+  (sp.lines || []).forEach(l => {
+    if (l.x !== undefined) { const X = r1(T.X(l.x)); g += `<line class="${l.cls}" x1="${X}" y1="0" x2="${X}" y2="${T.H}"/>`; if (l.label) g += `<text x="${r1(clamp(T.X(l.x) + 6, 4, T.W - 60))}" y="30">${l.label}</text>`; }
+    else { const Y = r1(T.Y(l.y)); g += `<line class="${l.cls}" x1="0" y1="${Y}" x2="${T.W}" y2="${Y}"/>`; if (l.label) g += `<text x="${T.W - 8}" y="${r1(clamp(T.Y(l.y) - 7, 14, T.H - 6))}" text-anchor="end">${l.label}</text>`; }
+  });
+  (sp.segs || []).forEach(s => { g += `<line class="${s.cls}" x1="${r1(T.X(s.a[0]))}" y1="${r1(T.Y(s.a[1]))}" x2="${r1(T.X(s.b[0]))}" y2="${r1(T.Y(s.b[1]))}"/>`; if (s.label) g += `<text x="${r1(T.X(s.lx))}" y="${r1(T.Y(s.ly))}" text-anchor="${s.an || 'middle'}" style="fill:var(--r2)">${s.label}</text>`; });
+  (sp.curves || []).forEach(c => { g += `<path class="${c.cls || 'cv'}" d="${curvePath(T, c.f, c.extra, c.breaks)}"/>`; });
+  (sp.dots || []).forEach(d => {
+    const X = T.X(d.x), Y = T.Y(d.y);
+    if (X < -5 || X > T.W + 5 || Y < -5 || Y > T.H + 5) return;
+    g += `<circle class="dt ${d.cls || ''}" cx="${r1(X)}" cy="${r1(Y)}" r="5"/>`;
+    if (d.label) { const right = X < T.W - 90; g += `<text x="${r1(right ? X + 9 : X - 9)}" y="${r1(clamp(Y + (d.dy || -9), 14, T.H - 6))}" text-anchor="${right ? 'start' : 'end'}">${d.label}</text>`; }
+  });
+  svg.innerHTML = g;
+  return T;
+}
+const plain = h => h.replace(/<span class="qf"><i>(.*?)<\/i><i>(.*?)<\/i><\/span>/g, '$1/$2').replace(/<[^>]+>/g, '');
+
+/* ================= les 1: lineair ================= */
+const S1 = {a: 0.5, b: 1};
+function d1() {
+  const {a, b} = S1;
+  $('#a1o').textContent = nf(a); $('#b1o').textContent = nf(b);
+  $('#a1').value = a; $('#b1').value = b;
+  $('#f1').innerHTML = 'y = ' + poly([[a, 'x'], [b, '']]);
+  const dots = [{x: 0, y: b, label: pt(0, b).replace(/<[^>]+>/g, '')}];
+  if (a !== 0 && b !== 0) dots.push({x: -b / a, y: 0, label: plain(pt(-b / a, 0)), cls: 'ax2', dy: 18});
+  const y1 = a + b, segs = a !== 0 ? [{a: [1, y1], b: [2, y1], cls: 'st', label: '1', lx: 1.5, ly: y1 - (a > 0 ? .6 : -.9)}, {a: [2, y1], b: [2, y1 + a], cls: 'st', label: (a > 0 ? '+' : MIN) + nf(Math.abs(a)), lx: 2.25, ly: y1 + a / 2, an: 'start'}] : [];
+  draw($('#g1'), {x: [-8, 8], yc: 0, curves: [{f: x => a * x + b}], segs, dots});
+  const dir = a > 0 ? 'omhoog' : a < 0 ? 'omlaag' : 'horizontaal';
+  const xs = a !== 0 ? `${pt(-b / a, 0)}` : (b === 0 ? 'de hele x-as' : 'geen');
+  let h = `<div class="nums"><div><span>richtingscoëfficiënt</span><b>a = ${num(a)}</b></div><div><span>de lijn loopt</span><b>${dir}</b></div><div><span>snijpunt y-as</span><b>${pt(0, b)}</b></div><div><span>snijpunt x-as</span><b>${xs}</b></div></div>`;
+  if (b === 0 && a !== 0) h += `<span class="badge">b = 0: de lijn gaat door (0, 0), dus recht evenredig met c = ${num(a)}</span>`;
+  if (a !== 0 && b !== 0) h += `<div class="calc"><p>Snijpunt met de x-as: ${poly([[a, 'x'], [b, '']])} = 0, dus ${poly([[a, 'x']])} = ${num(-b)}, dus x = ${num(-b)} : ${par(a)} = ${num(-b / a)}.</p></div>`;
+  $('#o1').innerHTML = h;
+  const X = [-2, -1, 0, 1, 2, 3];
+  $('#t1').innerHTML = tbl([['x', ...X.map(nf)], ['y', ...X.map(x => num(a * x + b))]], ['', '', ...X.slice(1).map(() => sg(a))]);
+}
+['a1', 'b1'].forEach(id => $('#' + id).addEventListener('input', e => { S1[id[0]] = +e.target.value; d1(); }));
+$('#re1').addEventListener('click', () => { S1.b = 0; if (!S1.a) S1.a = 2; d1(); });
+
+/* ================= les 2: kwadratisch ================= */
+const S2 = {a: 1, b: -2, c: -3};
+function d2() {
+  const {a, b, c} = S2;
+  ['a', 'b', 'c'].forEach(k => { $('#' + k + '2o').textContent = nf(S2[k]); });
+  if (a === 0) {
+    $('#f2').innerHTML = 'y = ' + poly([[b, 'x'], [c, '']]);
+    draw($('#g2'), {x: [-8, 8], yc: 0, curves: [{f: x => b * x + c}]});
+    $('#o2').innerHTML = '<span class="badge">a = 0: er staat geen x² meer. Dan is het geen parabool, maar een rechte lijn.</span>';
+    return;
+  }
+  const xt = -b / (2 * a), yt = a * xt * xt + b * xt + c, D = b * b - 4 * a * c;
+  $('#f2').innerHTML = 'y = ' + poly([[a, 'x²'], [b, 'x'], [c, '']]);
+  const dots = [{x: xt, y: yt, label: 'top ' + plain(pt(xt, yt)), cls: 'tp', dy: a > 0 ? 20 : -10}, {x: 0, y: c, label: plain(pt(0, c))}];
+  if (D >= 0) { const s = Math.sqrt(D); [(-b - s) / (2 * a), (-b + s) / (2 * a)].forEach(x => dots.push({x, y: 0, cls: 'ax2'})); }
+  draw($('#g2'), {x: [-8, 8], yc: clamp(yt + (a > 0 ? 3 : -3), -14, 14), curves: [{f: x => a * x * x + b * x + c}], lines: [{x: xt, cls: 'sy'}], dots});
+  const nS = Math.abs(D) < 1e-9 ? 1 : D > 0 ? 2 : 0;
+  const pos = Math.abs(yt) < 1e-9 ? 'op de x-as' : yt > 0 ? 'boven de x-as' : 'onder de x-as';
+  $('#o2').innerHTML = `<div class="nums"><div><span>soort</span><b>${a > 0 ? 'dalparabool' : 'bergparabool'}</b></div><div><span>top</span><b>${pt(xt, yt)}</b></div><div><span>symmetrieas</span><b>x = ${num(xt)}</b></div><div><span>snijpunten x-as</span><b>${nS}</b></div></div>
+  <div class="calc"><p>x<sub>top</sub> = −b / (2a) = ${MIN}${par(b)} / (2 · ${par(a)}) = ${num(-b)} / ${par(2 * a)} = ${num(xt)}</p>
+  <p>y<sub>top</sub> = ${subst(a, b, c, xt)} = ${num(yt)}</p>
+  <p>Snijpunt met de y-as: x = 0 geeft ${pt(0, c)}.</p>
+  <p>${a > 0 ? 'Dalparabool' : 'Bergparabool'} met de top ${pos}: ${nS} ${nS === 1 ? 'snijpunt' : 'snijpunten'} met de x-as.</p></div>`;
+}
+function subst(a, b, c, x) {
+  let s = `${num(a)} · ${par(x)}²`;
+  if (b) s += ` ${b < 0 ? MIN : '+'} ${num(Math.abs(b))} · ${par(x)}`;
+  if (c) s += ` ${tm(c)}`;
+  return s;
+}
+['a', 'b', 'c'].forEach(k => $('#' + k + '2').addEventListener('input', e => { S2[k] = +e.target.value; d2(); }));
+
+/* ================= les 3: vormen ================= */
+const S3 = {m: 'top', a: 1, p: 2, q: -3, mm: -2, n: 4};
+function d3() {
+  const {a} = S3;
+  $('#a3o').textContent = nf(a); $('#p3o').textContent = nf(S3.p); $('#qq3o').textContent = nf(S3.q); $('#m3o').textContent = nf(S3.mm); $('#n3o').textContent = nf(S3.n);
+  $$('[data-f]').forEach(el => { el.hidden = el.dataset.f !== S3.m; });
+  if (a === 0) { $('#f3').innerHTML = 'a = 0'; draw($('#g3'), {x: [-8, 8], curves: []}); $('#o3').innerHTML = '<span class="badge">Met a = 0 is er geen parabool. Kies een andere a.</span>'; return; }
+  let f, xt, yt, B, C, roots = [], h = '';
+  if (S3.m === 'top') {
+    const {p, q} = S3; f = x => a * (x - p) ** 2 + q; xt = p; yt = q; B = -2 * a * p; C = a * p * p + q;
+    $('#f3').innerHTML = 'y = ' + topvorm(a, p, q);
+    const r = -q / a;
+    if (Math.abs(r) < 1e-12) roots = [p]; else if (r > 0) roots = [p - Math.sqrt(r), p + Math.sqrt(r)];
+    h = `<div class="calc"><p>Top: (p, q) = ${pt(p, q)}. Je leest hem zo af uit de formule.</p><p>Uitgewerkt: (${xm(p)})² = x² ${p ? tm(-2 * p) + 'x ' + tm(p * p) : ''}${a !== 1 ? `, keer ${num(a)}` : ''}${q ? `, dan ${tm(q)}` : ''}: y = ${poly([[a, 'x²'], [B, 'x'], [C, '']])}</p>
+    <p>Snijpunten met de x-as: ${roots.length === 0 ? `geen, want ${a > 0 ? 'een dalparabool met de top boven de x-as' : 'een bergparabool met de top onder de x-as'}` : roots.length === 1 ? 'één, de top ligt op de x-as' : `twee, bij x ≈ ${nf(roots[0], 2)} en x ≈ ${nf(roots[1], 2)}`}.</p></div>`;
+  } else {
+    const m = S3.mm, n = S3.n; f = x => a * (x - m) * (x - n); xt = (m + n) / 2; yt = f(xt); B = -a * (m + n); C = a * m * n; roots = m === n ? [m] : [m, n];
+    $('#f3').innerHTML = 'y = ' + nulvorm(a, m, n);
+    h = `<div class="calc"><p>Snijpunten met de x-as: ${m === n ? `${pt(m, 0)}, beide factoren zijn gelijk, dus de top ligt op de x-as` : `${pt(m, 0)} en ${pt(n, 0)}`}.</p>
+    <p>x<sub>top</sub> = (${num(m)} + ${par(n)}) / 2 = ${num(xt)}, y<sub>top</sub> = ${num(a)} · ${par(xt - m)} · ${par(xt - n)} = ${num(yt)}</p>
+    <p>Uitgewerkt: y = ${poly([[a, 'x²'], [B, 'x'], [C, '']])}</p></div>`;
+  }
+  const dots = [{x: xt, y: yt, label: 'top ' + plain(pt(xt, yt)), cls: 'tp', dy: a > 0 ? 20 : -10}, ...roots.map(x => ({x, y: 0, cls: 'ax2'}))];
+  draw($('#g3'), {x: [-8, 8], yc: clamp(yt + (a > 0 ? 3 : -3), -14, 14), curves: [{f}], lines: [{x: xt, cls: 'sy'}], dots});
+  $('#o3').innerHTML = `<div class="nums"><div><span>soort</span><b>${a > 0 ? 'dalparabool' : 'bergparabool'}</b></div><div><span>top</span><b>${pt(xt, yt)}</b></div><div><span>symmetrieas</span><b>x = ${num(xt)}</b></div></div>` + h;
+}
+$('#s3').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S3.m = b.dataset.m; $$('#s3 button').forEach(x => x.setAttribute('aria-pressed', x === b)); d3(); });
+[['a3', 'a'], ['p3', 'p'], ['qq3', 'q'], ['m3', 'mm'], ['n3', 'n']].forEach(([id, k]) => $('#' + id).addEventListener('input', e => { S3[k] = +e.target.value; d3(); }));
+
+/* ================= les 4: hyperbool ================= */
+const S4 = {c: 3, p: 4, q: 1};
+function d4() {
+  const {c, p, q} = S4;
+  ['c', 'p', 'q'].forEach(k => { $('#' + k + '4o').textContent = nf(S4[k]); $('#' + k + '4').value = S4[k]; });
+  if (c === 0) { $('#f4').innerHTML = 'y = ' + num(q); draw($('#g4'), {x: [-10, 10], yc: q, curves: [{f: () => q}]}); $('#o4').innerHTML = '<span class="badge">Met c = 0 is de breuk altijd 0: dan krijg je een horizontale lijn, geen hyperbool.</span>'; return; }
+  const f = x => c / (x - p) + q;
+  $('#f4').innerHTML = 'y = ' + hypF(c, xm(p), q);
+  draw($('#g4'), {x: [-10, 10], yc: q, curves: [{f, breaks: [p]}], lines: [{x: p, cls: 'as', label: 'x = ' + nf(p)}, {y: q, cls: 'as', label: 'y = ' + nf(q)}]});
+  const X = [p - 1, p - 0.1, p - 0.01, p + 0.01, p + 0.1, p + 1];
+  let h = `<div class="nums"><div><span>verticale asymptoot</span><b>x = ${num(p)}</b></div><div><span>horizontale asymptoot</span><b>y = ${num(q)}</b></div><div><span>niet invullen</span><b>x = ${num(p)}</b></div></div>`;
+  if (p === 0 && q === 0) h += `<span class="badge">Omgekeerd evenredig: x · y is steeds ${num(c)}</span>`;
+  h += `<div class="calc"><p>Vlak bij x = ${num(p)} wordt de noemer bijna 0 en de breuk heel groot:</p></div>` + tbl([['x', ...X.map(x => nf(x, 2))], ['y', ...X.map(x => nf(f(x), 1))]]);
+  $('#o4').innerHTML = h;
+}
+['c', 'p', 'q'].forEach(k => $('#' + k + '4').addEventListener('input', e => { S4[k] = +e.target.value; d4(); }));
+$('#oe4').addEventListener('click', () => { S4.p = 0; S4.q = 0; if (!S4.c) S4.c = 6; d4(); });
+
+/* ================= les 5: wortel ================= */
+const S5 = {a: 1, p: 1, q: -2, mir: false};
+function d5() {
+  const {a, p, q, mir} = S5;
+  ['a', 'p', 'q'].forEach(k => { $('#' + k + '5o').textContent = nf(S5[k]); });
+  if (a === 0) { $('#f5').innerHTML = 'y = ' + num(q); draw($('#g5'), {x: [-9, 11], yc: q, curves: [{f: () => q}]}); $('#o5').innerHTML = '<span class="badge">Met a = 0 valt de wortel weg: dan krijg je een horizontale lijn.</span>'; return; }
+  const inner = mir ? (p ? `${num(p)} ${MIN} x` : `${MIN}x`) : xm(p);
+  const f = x => { const u = mir ? p - x : x - p; return u < 0 ? NaN : a * Math.sqrt(u) + q; };
+  $('#f5').innerHTML = 'y = ' + aPre(a) + sq(inner) + (q ? ' ' + tm(q) : '');
+  draw($('#g5'), {x: [-9, 11], yc: q + (a > 0 ? 2 : -2), curves: [{f, extra: [p]}], dots: [{x: p, y: q, label: 'randpunt ' + plain(pt(p, q)), cls: 'tp', dy: a > 0 ? 20 : -10}]});
+  const X = [0, 1, 4, 9].map(u => mir ? p - u : p + u);
+  $('#o5').innerHTML = `<div class="nums"><div><span>randpunt</span><b>${pt(p, q)}</b></div><div><span>je mag invullen</span><b>x ${mir ? '≤' : '≥'} ${num(p)}</b></div><div><span>de grafiek loopt</span><b>${mir ? 'naar links' : 'naar rechts'}, ${a > 0 ? 'omhoog' : 'omlaag'}</b></div></div>
+  <div class="calc"><p>Randpunt: ${inner} = 0 bij x = ${num(p)}. Dan is y = ${num(a)} · √0 ${q ? tm(q) : ''} = ${num(q)}.</p><p>Handige tabel: onder de wortel komt 0, 1, 4 en 9.</p></div>` + tbl([['x', ...X.map(nf)], ['y', ...X.map(x => num(f(x)))]]);
+}
+['a', 'p', 'q'].forEach(k => $('#' + k + '5').addEventListener('input', e => { S5[k] = +e.target.value; d5(); }));
+$('#m5').addEventListener('change', e => { S5.mir = e.target.checked; d5(); });
+
+/* ================= sommengenerators ================= */
+const G = {};
+const T1 = 'T1', T2 = 'T2';
+
+/* ---- 3.1 ---- */
+G.lin = [
+  function tabel() {
+    const a = pick([-4, -3, -2, -1, 1, 2, 3, 4, 0.5, -0.5, 1.5, -1.5]), b = rnd(-6, 6), v = rnd(0, 2);
+    const xs = v === 0 ? [-1, 0, 1, 2] : v === 1 ? [0, 2, 4, 6] : [1, 2, 3, 4], ys = xs.map(x => a * x + b);
+    const dx = xs[1] - xs[0], dy = ys[1] - ys[0];
+    let sol = dx === 1 ? `Als x 1 groter wordt, verandert y steeds met ${sg(dy)}, dus a = ${num(a)}. ` : `Als x ${dx} groter wordt, verandert y steeds met ${sg(dy)}. Per stap van 1 is dat ${sg(dy)} : ${dx} = ${sg(a)}, dus a = ${num(a)}. `;
+    sol += v === 2 ? `x = 0 staat niet in de tabel. Reken terug: bij x = 1 hoort y = ${num(ys[0])}, dus bij x = 0 hoort y = ${num(ys[0])} ${a > 0 ? MIN : '+'} ${num(Math.abs(a))} = ${num(b)}. Dus b = ${num(b)}. ` : `Bij x = 0 hoort y = ${num(b)}, dus b = ${num(b)}. `;
+    sol += `De formule is y = ${poly([[a, 'x'], [b, '']])}.`;
+    return {html: `Bij deze tabel hoort een lineair verband y = ax + b.${tbl([['x', ...xs.map(nf)], ['y', ...ys.map(num)]])}Bereken a en b.`, fields: [{lab: 'a =', ans: a}, {lab: 'b =', ans: b}], sol, hint: 'a is hoeveel y verandert als x 1 groter wordt. b is de waarde van y bij x = 0.'};
+  },
+  function assen() {
+    const a = pick([-4, -3, -2, -1, -0.5, 0.5, 1, 2, 3, 4]), r = pick([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]), b = -a * r;
+    const F = poly([[a, 'x'], [b, '']]);
+    return {html: `Gegeven is de formule y = ${F}. Bereken de snijpunten van de grafiek met de assen.`, fields: [{lab: 'snijpunt y-as: y =', ans: b}, {lab: 'snijpunt x-as: x =', ans: r}],
+      sol: `Snijpunt met de y-as: vul x = 0 in. Dan is y = ${num(b)}, dus ${pt(0, b)}.<br>Snijpunt met de x-as: y = 0, dus ${F} = 0. Dan ${poly([[a, 'x']])} = ${num(-b)}, dus x = ${num(-b)} : ${par(a)} = ${num(r)}. Dat is ${pt(r, 0)}.`,
+      hint: 'Op de y-as is x = 0. Op de x-as is y = 0.'};
+  },
+  function evenredigMC() {
+    const c = pick([2, 3, 4, 5, 0.5, 1.5, -2, -3, 0.2, 12, 0.002]), d = pick([1, 2, 3, 4, 5, 6, -2, -4]), c2 = pick([2, 3, 0.3, 5, -4]), c3 = pick([2, 4, 5, 8]);
+    const ok = `y = ${poly([[c, 'x']])}`;
+    const opts = shuffle([ok, `y = ${poly([[c2, 'x'], [d, '']])}`, `y = ${poly([[Math.abs(d) + 1, ''], [c3, 'x']])}`, `y = ${Fr(c3 * 2, 'x')}`]);
+    return {html: 'Bij welke formule is er sprake van een recht evenredig verband?', mc: opts, ok: opts.indexOf(ok),
+      sol: `Recht evenredig betekent: de formule heeft de vorm y = c · x, zonder startgetal. Dat geldt alleen voor ${ok}. De evenredigheidsconstante is ${num(c)}. Bij y = ${Fr(c3 * 2, 'x')} staat x in de noemer: dat is geen lijn.`,
+      hint: 'Zoek de formule zonder getal erbij of eraf, waarin x niet in de noemer staat.'};
+  },
+  function evenredigWaarde() {
+    const c = pick([2, 3, 4, 5, 6, 2.5, 1.5, 0.5, 8, 12]), x0 = pick([2, 3, 4, 5, 6, 8, 10]), y0 = c * x0;
+    if (Math.random() < .5) {
+      const x1 = pick([7, 9, 12, 15, 20, 3 * x0, 2 * x0].filter(v => v !== x0)), y1 = c * x1;
+      return {html: `y is recht evenredig met x. Bij x = ${x0} hoort y = ${num(y0)}. Welke y hoort bij x = ${x1}?`, fields: [{lab: 'y =', ans: y1}],
+        sol: `Recht evenredig, dus y : x is steeds hetzelfde: c = ${num(y0)} : ${x0} = ${num(c)}. De formule is y = ${num(c)}x. Bij x = ${x1}: y = ${num(c)} · ${x1} = ${num(y1)}.`,
+        hint: 'Bereken eerst c = y : x. Dan y = c · x.'};
+    }
+    const x1 = pick([7, 9, 12, 15, 20, 30].filter(v => v !== x0)), y1 = c * x1;
+    return {html: `y is recht evenredig met x. Bij x = ${x0} hoort y = ${num(y0)}. Welke x hoort bij y = ${num(y1)}?`, fields: [{lab: 'x =', ans: x1}],
+      sol: `c = ${num(y0)} : ${x0} = ${num(c)}, dus y = ${num(c)}x. Bij y = ${num(y1)}: x = ${num(y1)} : ${num(c)} = ${x1}.`, hint: 'Bereken c = y : x. Dan x = y : c.'};
+  },
+  function verhouding() {
+    const k = rnd(0, 3);
+    if (k === 0) {
+      const v = pick([12, 18, 24, 30, 36]), t = pick([2, 3]), d = v * t, m = pick([20, 30, 40, 50, 70, 80]), ans = v / 6 * m / 10;
+      return {html: `Een fietser rijdt met een constante snelheid. In ${t} uur legt hij ${d} km af. Hoeveel km legt hij af in ${m} minuten?`, fields: [{lab: 'afstand:', ans, unit: 'km'}],
+        sol: `Afstand en tijd zijn recht evenredig. Zet de minuten in een verhoudingstabel:${tbl([['tijd (min)', t * 60, 60, 10, m], ['afstand (km)', d, v, num(v / 6), num(ans)]], ['', '', ': ' + t, ': 6', '× ' + m / 10])}Hij legt ${num(ans)} km af.`,
+        hint: `Reken eerst uit hoeveel km hij in 1 uur (60 minuten) aflegt, en daarna in 10 minuten.`};
+    }
+    if (k === 1) {
+      const pp = pick([1.2, 1.5, 0.9, 2.4, 1.8, 0.8]), g1 = pick([200, 300, 400, 500]), p1 = pp * g1 / 100, g2 = pick([150, 250, 350, 600, 700, 800].filter(g => g !== g1)), ans = Math.round(pp * g2) / 100;
+      const e = x => '€ ' + x.toFixed(2).replace('.', ',');
+      return {html: `Op de markt kost ${g1} gram kaas ${e(p1)}. Wat kost ${g2} gram van dezelfde kaas?`, fields: [{lab: 'prijs: €', ans}],
+        sol: `Prijs en gewicht zijn recht evenredig:${tbl([['gram', g1, 100, g2], ['prijs (€)', p1.toFixed(2).replace('.', ','), pp.toFixed(2).replace('.', ','), ans.toFixed(2).replace('.', ',')]], ['', '', ': ' + g1 / 100, '× ' + nf(g2 / 100)])}${g2} gram kost ${e(ans)}.`,
+        hint: 'Reken eerst uit wat 100 gram kost.'};
+    }
+    if (k === 2) {
+      const p = pick([15, 12, 35, 40, 8, 25, 60, 5]), n = pick([40, 60, 80, 120, 250, 300, 360]), ans = p * n / 100;
+      return {html: `Bereken ${p}% van ${n} met een verhoudingstabel.`, fields: [{lab: 'antwoord:', ans}],
+        sol: tbl([['percentage', 100, 1, p], ['deel', n, num(n / 100), num(ans)]], ['', '', ': 100', '× ' + p]) + `${p}% van ${n} is ${num(ans)}.`, hint: '100% hoort bij het geheel. Reken via 1% (of via 10%).'};
+    }
+    const b = pick([450, 200, 250, 80, 40, 500, 120, 60]), p = pick([10, 20, 25, 40, 60, 75, 15, 35, 12, 5].filter(q => isInt(b * q / 100))), a = b * p / 100;
+    return {html: `Hoeveel procent is ${num(a)} van ${b}?`, fields: [{lab: 'antwoord:', ans: p, unit: '%'}],
+      sol: tbl([['percentage', 100, 1, p], ['deel', b, num(b / 100), num(a)]], ['', '', ': 100', '× ' + p]) + `1% van ${b} is ${num(b / 100)}. ${num(a)} : ${num(b / 100)} = ${p}, dus ${num(a)} is ${p}% van ${b}. Korter: ${num(a)} : ${b} × 100 = ${p}.`, hint: 'Het geheel hoort bij 100%. Reken uit hoeveel 1% is.'};
+  },
+  function lijnGrafiek() {
+    const a = pick([-2, -1, -0.5, 0.5, 1, 2, 3, -3]), b = rnd(-4, 4), step = isInt(a) ? 1 : 2;
+    return {html: 'Hieronder zie je een rechte lijn. Stel de formule y = ax + b op.', graph: {x: [-7, 7], yc: 0, curves: [{f: x => a * x + b}], dots: [{x: 0, y: b}, {x: step, y: b + a * step}]},
+      fields: [{lab: 'a =', ans: a}, {lab: 'b =', ans: b}],
+      sol: `De lijn snijdt de y-as in ${pt(0, b)}, dus b = ${num(b)}. Ga vanaf daar ${step} naar rechts: de lijn gaat ${a * step > 0 ? 'omhoog' : 'omlaag'} met ${num(Math.abs(a * step))}${step > 1 ? `, dus per 1 naar rechts ${sg(a)}` : ''}. Dus a = ${num(a)}. De formule is y = ${poly([[a, 'x'], [b, '']])}.`,
+      hint: 'Lees eerst af waar de lijn de y-as snijdt. Kijk dan hoeveel de lijn stijgt of daalt als je 1 (of 2) hokjes naar rechts gaat.'};
+  },
+  function tweePunten() {
+    const b = pick([2, 3, 4, 6, 8, -2, -4, -6, 10, 12]), r = pick([1, 2, 3, 4, 5, 6, -2, -3, -4, 10].filter(v => isInt(-b / v * 2) && v * b !== 0)), a = -b / r;
+    return {html: `Een rechte lijn snijdt de y-as in ${pt(0, b)} en de x-as in ${pt(r, 0)}. Stel de formule y = ax + b op.`, fields: [{lab: 'a =', ans: a}, {lab: 'b =', ans: b}],
+      sol: `Het snijpunt met de y-as geeft het startgetal: b = ${num(b)}. Van ${pt(0, b)} naar ${pt(r, 0)} gaat x met ${sg(r)} en y met ${sg(-b)}. Dus a = ${num(-b)} : ${par(r)} = ${num(a)}. De formule is y = ${poly([[a, 'x'], [b, '']])}.`,
+      hint: 'b lees je af aan het punt op de y-as. a = verandering van y gedeeld door verandering van x.'};
+  }
+];
+
+/* ---- 3.2 ---- */
+function orderTerms(a, b, c) {
+  const t = {a: [a, 'x²'], b: [b, 'x'], c: [c, '']}, o = pick(['abc', 'abc', 'cba', 'bac', 'cab', 'acb']);
+  return poly(o.split('').map(k => t[k]));
+}
+function niceTop() {
+  const a = pick([1, -1, 2, -2, 0.5, -0.5, 3, -3]);
+  let p = rnd(-5, 5);
+  if (isInt(a) && Math.random() < .25) p = pick([-2.5, -1.5, -0.5, 0.5, 1.5, 2.5]);
+  const b = -2 * a * p, c = rnd(-10, 10);
+  return {a, b, c, p, q: a * p * p + b * p + c};
+}
+G.kw = [
+  function dalberg() {
+    const a = pick([-3, -2, -1, -0.5, 0.5, 1, 2, 3, -0.1, 0.25]), b = rnd(-6, 6), c = rnd(-9, 9);
+    return {html: `Is de grafiek van y = ${orderTerms(a, b, c)} een dalparabool of een bergparabool?`, mc: ['dalparabool', 'bergparabool'], ok: a > 0 ? 0 : 1,
+      sol: `Kijk alleen naar het getal voor x²: a = ${num(a)}. ${a > 0 ? 'a > 0, dus een dalparabool (open naar boven).' : 'a < 0, dus een bergparabool (open naar beneden).'} De volgorde van de termen maakt niet uit.`,
+      hint: 'Zoek de term met x². Is het getal ervoor positief of negatief?'};
+  },
+  function top() {
+    const {a, b, c, p, q} = niceTop();
+    return {html: `Bereken de coördinaten van de top van de grafiek van y = ${poly([[a, 'x²'], [b, 'x'], [c, '']])}.`, fields: [{lab: 'x<sub>top</sub> =', ans: p}, {lab: 'y<sub>top</sub> =', ans: q}],
+      sol: `a = ${num(a)} en b = ${num(b)}.<br>x<sub>top</sub> = −b / (2a) = ${MIN}${par(b)} / (2 · ${par(a)}) = ${num(-b)} / ${par(2 * a)} = ${num(p)}<br>y<sub>top</sub> = ${subst(a, b, c, p)} = ${num(q)}<br>De top is ${pt(p, q)}.`,
+      hint: 'Gebruik x<sub>top</sub> = −b / (2a). Vul die x daarna in de formule in.'};
+  },
+  function invullen() {
+    const a = pick([-1, -2, 1, 2, -3]), b = rnd(-6, 6), c = rnd(-8, 8), x0 = pick([-3, -2, -1, 2, 3, 4, -4]), y = a * x0 * x0 + b * x0 + c;
+    const t1 = a * x0 * x0, t2 = b * x0;
+    let steps = `${num(t1)}${b ? ' ' + tm(t2) : ''}${c ? ' ' + tm(c) : ''}`;
+    let warn = a < 0 && x0 < 0 ? `<br>Let op: eerst kwadrateren, dan pas de min. ${par(x0)}² = ${x0 * x0}, dus ${num(a)} · ${x0 * x0} = ${num(t1)}.` : '';
+    return {html: `Gegeven is y = ${poly([[a, 'x²'], [b, 'x'], [c, '']])}. Welke y hoort bij x = ${num(x0)}?`, fields: [{lab: 'y =', ans: y}],
+      sol: `Vul x = ${num(x0)} in, met haakjes: y = ${subst(a, b, c, x0)} = ${steps} = ${num(y)}.${warn}`,
+      hint: 'Zet het negatieve getal tussen haakjes. Eerst kwadrateren, dan vermenigvuldigen, dan optellen.'};
+  },
+  function aantal() {
+    const a = pick([1, -1, 2, -2, 0.5]), p = rnd(-4, 4), q = Math.random() < .15 ? 0 : pick([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]);
+    const b = -2 * a * p, c = a * p * p + q, n = q === 0 ? 1 : (a > 0) === (q < 0) ? 2 : 0;
+    const pos = q === 0 ? 'op de x-as' : q > 0 ? 'boven de x-as' : 'onder de x-as';
+    return {html: `Hoe vaak snijdt de grafiek van y = ${poly([[a, 'x²'], [b, 'x'], [c, '']])} de x-as?`, mc: ['0 keer', '1 keer', '2 keer'], ok: n,
+      sol: `a = ${num(a)}, dus een ${a > 0 ? 'dalparabool' : 'bergparabool'}. x<sub>top</sub> = ${MIN}${par(b)} / (2 · ${par(a)}) = ${num(p)} en y<sub>top</sub> = ${subst(a, b, c, p)} = ${num(q)}. De top ligt ${pos}. ${n === 1 ? 'Dan raakt de parabool de x-as precies één keer.' : n === 2 ? `Een ${a > 0 ? 'dalparabool met de top onder' : 'bergparabool met de top boven'} de x-as snijdt de x-as twee keer.` : `Een ${a > 0 ? 'dalparabool met de top boven' : 'bergparabool met de top onder'} de x-as komt nooit bij de x-as.`}`,
+      hint: 'Bereken de top. Ligt die boven, op of onder de x-as? En is het een dal- of bergparabool?'};
+  },
+  function symas() {
+    let a, b, p;
+    do { a = pick([1, 2, -1, 3, 0.5, -2, 4]); b = pick([-12, -10, -8, -6, -5, -4, -3, -2, 2, 3, 4, 6, 8, 10]); p = -b / (2 * a); } while (!isInt(p * 100));
+    const c = Math.random() < .5 ? 0 : rnd(-9, 9);
+    return {html: `Geef de vergelijking van de symmetrieas van de grafiek van y = ${poly([[a, 'x²'], [b, 'x'], [c, '']])}.`, fields: [{lab: 'x =', ans: p}],
+      sol: `De symmetrieas gaat door de top. x<sub>top</sub> = −b / (2a) = ${MIN}${par(b)} / (2 · ${par(a)}) = ${num(-b)} / ${par(2 * a)} = ${num(p)}. De symmetrieas is de lijn x = ${num(p)}.`,
+      hint: 'De symmetrieas is de verticale lijn door de top: x = x<sub>top</sub>.'};
+  },
+  function grafiekTop() {
+    const a = pick([1, -1, 0.5, 2, -0.5]), p = rnd(-4, 3), q = rnd(-6, 3);
+    return {html: 'Hieronder zie je een parabool. Lees de coördinaten van de top af.', graph: {x: [p - 7, p + 7], yc: q + (a > 0 ? 3 : -3), curves: [{f: x => a * (x - p) ** 2 + q}]},
+      fields: [{lab: 'x<sub>top</sub> =', ans: p}, {lab: 'y<sub>top</sub> =', ans: q}],
+      sol: `De top is het ${a > 0 ? 'laagste' : 'hoogste'} punt van de parabool: ${pt(p, q)}. De symmetrieas is de lijn x = ${num(p)}.`, hint: `Zoek het ${a > 0 ? 'laagste' : 'hoogste'} punt en tel de hokjes vanaf de assen.`};
+  },
+  function context() {
+    if (Math.random() < .5) {
+      let A, X;
+      do { A = pick([0.002, 0.004, 0.005, 0.01, 0.02, 0.025, 0.05]); X = pick([20, 25, 40, 50, 60, 100, 150, 200]); } while (!isInt(2 * A * X * 1000) || A * X * X > 400 || A * X * X < 5);
+      const B = 2 * A * X, H = A * X * X;
+      if (Math.random() < .6) return {html: `Een bal wordt weggeschoten. De baan wordt beschreven door h = ${poly([[-A, 'x²'], [B, 'x']])}. Hierin is h de hoogte in meter en x de horizontale afstand in meter. Hoe hoog komt de bal maximaal?`, fields: [{lab: 'h =', ans: H, unit: 'm'}],
+        sol: `De maximale hoogte is de y-coördinaat van de top. x<sub>top</sub> = −b / (2a) = ${MIN}${num(B)} / (2 · ${MIN}${num(A)}) = ${num(X)}. h = ${MIN}${num(A)} · ${X}² + ${num(B)} · ${X} = ${num(H)}. De bal komt maximaal ${num(H)} meter hoog.`,
+        hint: 'De hoogste hoogte hoort bij de top. Bereken eerst x<sub>top</sub>.'};
+      return {html: `Een bal wordt weggeschoten. De baan wordt beschreven door h = ${poly([[-A, 'x²'], [B, 'x']])}. Hierin is h de hoogte in meter en x de horizontale afstand in meter. Op hoeveel meter afstand komt de bal weer op de grond?`, fields: [{lab: 'x =', ans: 2 * X, unit: 'm'}],
+        sol: `Op de grond is h = 0. Haal x buiten haakjes: h = x(${poly([[-A, 'x'], [B, '']])}). Dat is 0 bij x = 0 (het begin) en bij ${num(A)}x = ${num(B)}, dus x = ${num(B)} : ${num(A)} = ${num(2 * X)}. Of met symmetrie: x<sub>top</sub> = ${num(X)}, dus de bal landt op 2 · ${num(X)} = ${num(2 * X)} meter.`,
+        hint: 'De bal begint bij x = 0. Door de symmetrie landt hij twee keer zo ver als x<sub>top</sub>.'};
+    }
+    let A, Q;
+    do { A = pick([0.05, 0.1, 0.02, 0.5, 0.01, 0.2]); Q = pick([50, 100, 150, 200, 250, 300, 450, 500]); } while (!isInt(2 * A * Q * 100) || 2 * A * Q > 200);
+    const B = 2 * A * Q, Wm = A * Q * Q;
+    if (Math.random() < .5) return {html: `De winst van een bedrijf is W = ${poly([[-A, 'q²'], [B, 'q']])}. Hierin is W de winst in euro en q het aantal verkochte producten. Bij welk aantal is de winst maximaal?`, fields: [{lab: 'q =', ans: Q}],
+      sol: `De maximale winst hoort bij de top. q<sub>top</sub> = −b / (2a) = ${MIN}${num(B)} / (2 · ${MIN}${num(A)}) = ${num(Q)}. Bij ${num(Q)} producten is de winst maximaal.`, hint: 'Gebruik x<sub>top</sub> = −b / (2a), hier met q in plaats van x.'};
+    return {html: `De winst van een bedrijf is W = ${poly([[-A, 'q²'], [B, 'q']])}. Hierin is W de winst in euro en q het aantal verkochte producten. Hoe groot is de maximale winst?`, fields: [{lab: 'W = €', ans: Wm}],
+      sol: `q<sub>top</sub> = ${MIN}${num(B)} / (2 · ${MIN}${num(A)}) = ${num(Q)}. W = ${MIN}${num(A)} · ${Q}² + ${num(B)} · ${Q} = ${num(Wm)}. De maximale winst is € ${num(Wm)}.`, hint: 'Bereken eerst bij welk aantal de top ligt en vul dat in.'};
+  }
+];
+
+/* ---- 3.3 ---- */
+G.vo = [
+  function topvormTop() {
+    const a = pick([1, -1, 2, -2, 3, 0.5, -0.5, 5, -3]), v = rnd(0, 5);
+    let p = rnd(-9, 9), q = rnd(-12, 12);
+    if (v === 0) p = 0; if (v === 1) q = 0; if (!p && !q) q = 3;
+    return {html: `Bepaal de coördinaten van de top van de grafiek van y = ${topvorm(a, p, q)}.`, fields: [{lab: 'x<sub>top</sub> =', ans: p}, {lab: 'y<sub>top</sub> =', ans: q}],
+      sol: `De formule staat in de vorm y = a(x − p)² + q. De top is dan (p, q). ${p < 0 ? `Let op: (x + ${num(-p)}) is hetzelfde als (x − ${par(p)}), dus p = ${num(p)}. ` : ''}${p === 0 ? 'Er staat x², dat is (x − 0)², dus p = 0. ' : ''}${q === 0 ? 'Er staat geen getal achter, dus q = 0. ' : ''}De top is ${pt(p, q)}.`,
+      hint: 'Lees p en q af uit y = a(x − p)² + q. Let op het teken binnen de haakjes.'};
+  },
+  function snijpunten() {
+    const a = pick([1, -1, 2, -3, 4, 0.5, 3]);
+    let m = rnd(-8, 8), n = rnd(-8, 8); if (m === n) n = m + 3;
+    if (Math.random() < .2) m = 0;
+    return {html: `Bereken de x-coördinaten van de snijpunten van de grafiek van y = ${nulvorm(a, m, n)} met de x-as.`, fields: [{lab: 'x =', ans: m}, {lab: 'en x =', ans: n}], set: true,
+      sol: `Op de x-as is y = 0. Een product is 0 als één van de factoren 0 is: ${m === 0 ? 'x = 0' : `${xm(m)} = 0, dus x = ${num(m)}`}, of ${xm(n)} = 0, dus x = ${num(n)}. De snijpunten zijn ${pt(m, 0)} en ${pt(n, 0)}.`,
+      hint: 'Wanneer is een factor tussen haakjes gelijk aan 0? De volgorde van je antwoorden maakt niet uit.'};
+  },
+  function topNulvorm() {
+    const a = pick([1, -1, 2, -2, 0.5, -0.5, 3]);
+    let m = rnd(-7, 6), n = rnd(-6, 8); if (m === n) n = m + 4;
+    const xt = (m + n) / 2, yt = a * (xt - m) * (xt - n);
+    return {html: `Bereken de coördinaten van de top van de grafiek van y = ${nulvorm(a, m, n)}.`, fields: [{lab: 'x<sub>top</sub> =', ans: xt}, {lab: 'y<sub>top</sub> =', ans: yt}],
+      sol: `De snijpunten met de x-as zijn x = ${num(m)} en x = ${num(n)}. De top ligt precies in het midden: x<sub>top</sub> = (${num(m)} + ${par(n)}) / 2 = ${num(xt)}.<br>y<sub>top</sub> = ${num(a)} · (${num(xt)} ${tm(-m)}) · (${num(xt)} ${tm(-n)}) = ${num(a)} · ${par(xt - m)} · ${par(xt - n)} = ${num(yt)}.<br>De top is ${pt(xt, yt)}.`,
+      hint: 'Zoek eerst de snijpunten met de x-as. De top ligt daar precies tussenin.'};
+  },
+  function haakjes() {
+    if (Math.random() < .55) {
+      const a = pick([1, 1, 1, 2, -1, 3]); let m = rnd(-7, 7), n = rnd(-7, 7); if (!m) m = 2; if (!n) n = -3;
+      const B = -a * (m + n), C = a * m * n;
+      let sol = `Werk de haakjes weg, elke term keer elke term: ${fac(m)}${fac(n)} = x · x ${tm(-n)}x ${tm(-m)}x ${tm(m * n)} = ${poly([[1, 'x²'], [-(m + n), 'x'], [m * n, '']])}.`;
+      if (a !== 1) sol += `<br>Daarna alles keer ${num(a)}: y = ${poly([[a, 'x²'], [B, 'x'], [C, '']])}.`;
+      return {html: `Schrijf y = ${nulvorm(a, m, n)} in de vorm y = ax² + bx + c. Geef a, b en c.`, fields: [{lab: 'a =', ans: a}, {lab: 'b =', ans: B}, {lab: 'c =', ans: C}], sol,
+        hint: 'Vermenigvuldig elke term in het eerste haakje met elke term in het tweede haakje.'};
+    }
+    const a = pick([1, -1, 2, 3]), p = pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]), q = rnd(-9, 9);
+    const B = -2 * a * p, C = a * p * p + q;
+    let sol = `(${xm(p)})² = (${xm(p)})(${xm(p)}) = x² ${tm(-p)}x ${tm(-p)}x ${tm(p * p)} = ${poly([[1, 'x²'], [-2 * p, 'x'], [p * p, '']])}.`;
+    if (a !== 1) sol += `<br>Keer ${num(a)}: ${poly([[a, 'x²'], [B, 'x'], [a * p * p, '']])}.`;
+    if (q) sol += `<br>Dan nog ${tm(q)}: y = ${poly([[a, 'x²'], [B, 'x'], [C, '']])}.`;
+    return {html: `Schrijf y = ${topvorm(a, p, q)} in de vorm y = ax² + bx + c. Geef a, b en c.`, fields: [{lab: 'a =', ans: a}, {lab: 'b =', ans: B}, {lab: 'c =', ans: C}], sol,
+      hint: 'Schrijf het kwadraat uit als twee haakjes: (x − p)² = (x − p)(x − p).'};
+  },
+  function aantal() {
+    const v = Math.random(), a = pick([1, -1, 2, -2, 0.5, -0.01, 3.5, 25]);
+    if (v < .15) { const p = rnd(-6, 6); return {html: `Hoe vaak snijdt de grafiek van y = ${topvorm(a, p, 0)} de x-as?`, mc: ['0 keer', '1 keer', '2 keer'], ok: 1, sol: `De top is ${pt(p, 0)}: die ligt precies op de x-as. De parabool raakt de x-as dus één keer. Je kunt het ook zien als ${aPre(a)}${fac(p)}${fac(p)}: twee keer hetzelfde snijpunt.`, hint: 'Waar ligt de top?'}; }
+    if (v < .3) { let m = rnd(-6, 6), n = rnd(-6, 6); if (m === n) n += 2; return {html: `Hoe vaak snijdt de grafiek van y = ${nulvorm(a, m, n)} de x-as?`, mc: ['0 keer', '1 keer', '2 keer'], ok: 2, sol: `In deze vorm lees je de snijpunten zo af: x = ${num(m)} en x = ${num(n)}. Dat zijn twee verschillende snijpunten.`, hint: 'In de vorm a(x − m)(x − n) lees je de snijpunten direct af.'}; }
+    const p = rnd(-9, 9), q = pick([-8, -7, -5, -3, -2, -1, 1, 2, 4, 6, 7, 9]), n = (a > 0) === (q < 0) ? 2 : 0;
+    return {html: `Beredeneer zonder te tekenen hoe vaak de grafiek van y = ${topvorm(a, p, q)} de x-as snijdt.`, mc: ['0 keer', '1 keer', '2 keer'], ok: n,
+      sol: `a = ${num(a)}, dus een ${a > 0 ? 'dalparabool' : 'bergparabool'}. De top is ${pt(p, q)} en ligt ${q > 0 ? 'boven' : 'onder'} de x-as. ${n === 2 ? 'De parabool loopt vanaf de top naar de x-as toe: twee snijpunten.' : 'De parabool loopt vanaf de top van de x-as af: geen snijpunten.'}`,
+      hint: 'Bepaal de top en kijk of het een dal- of bergparabool is.'};
+  },
+  function ontbinden() {
+    let m = rnd(-6, 6), n = rnd(-6, 6); if (m === n) n = m + 1; if (!m && !n) m = 3;
+    const s = -m, t = -n, b = s + t, c = s * t;
+    return {html: `Gegeven is y = ${poly([[1, 'x²'], [b, 'x'], [c, '']])}. Bereken door te ontbinden in factoren de x-coördinaten van de snijpunten met de x-as.`, fields: [{lab: 'x =', ans: m}, {lab: 'en x =', ans: n}], set: true,
+      sol: c === 0 ? `Haal x buiten haakjes: y = x(${poly([[1, 'x'], [b, '']])}). Dat is 0 bij x = 0 en bij x = ${num(-b)}.` : `Zoek twee getallen met product ${num(c)} en som ${num(b)}: dat zijn ${num(s)} en ${num(t)}. Dus y = (x ${tm(s)})(x ${tm(t)}). Dat is 0 bij x = ${num(m)} en bij x = ${num(n)}.`,
+      hint: 'Zoek twee getallen die vermenigvuldigd het losse getal c geven en opgeteld het getal voor x.'};
+  }
+];
+
+/* ---- 3.4 ---- */
+G.hy = [
+  function asymp() {
+    const c = pick([1, 2, 3, 4, 5, 6, 8, 10, 12, 15, -2, -3, -6, -10]), k = rnd(0, 4);
+    let p = rnd(-8, 8), q = rnd(-8, 8), F, step;
+    if (k <= 2) { F = hypF(c, xm(p), q, k === 2 && q !== 0); step = `${xm(p)} = 0 bij x = ${num(p)}`; }
+    else if (k === 3) { const kk = pick([2, 3, 4]); F = hypF(c * 10, poly([[kk, 'x'], [-kk * p, '']]), q); step = `${poly([[kk, 'x'], [-kk * p, '']])} = 0, dus ${kk}x = ${num(kk * p)}, dus x = ${num(p)}`; }
+    else { const kk = pick([2, 3, 5]); p = rnd(1, 6); F = hypF(c * 5, `${num(kk * p)} ${MIN} ${kk}x`, q); step = `${num(kk * p)} ${MIN} ${kk}x = 0, dus ${kk}x = ${num(kk * p)}, dus x = ${num(p)}`; }
+    return {html: `Gegeven is de formule y = ${F}. Geef de vergelijkingen van de asymptoten.`, fields: [{lab: 'verticaal: x =', ans: p}, {lab: 'horizontaal: y =', ans: q}],
+      sol: `Verticale asymptoot: de noemer mag niet 0 worden. ${step}. Dus x = ${num(p)}.<br>Horizontale asymptoot: voor heel grote x wordt de breuk bijna 0, dus y komt steeds dichter bij ${num(q)}. Dus y = ${num(q)}.`,
+      hint: 'Verticaal: voor welke x wordt de noemer 0? Horizontaal: wat blijft er over als de breuk bijna 0 is?'};
+  },
+  function invullen() {
+    const p = rnd(-6, 6), q = rnd(-8, 8), d = pick([1, 2, 3, 4, 5, -1, -2, -3, -5]), x0 = p + d, c = d * pick([1, 2, 3, 4, 5, 6]) * pick([1, 1, -1]), y = c / d + q;
+    return {html: `Gegeven is y = ${hypF(c, xm(p), q)}. Bereken y voor x = ${num(x0)}.`, fields: [{lab: 'y =', ans: y}],
+      sol: `Eerst de noemer: ${num(x0)} ${tm(-p)} = ${num(d)}. Dan de breuk: ${num(c)} : ${par(d)} = ${num(c / d)}.${q ? ` Daarna ${tm(q)}: y = ${num(c / d)} ${tm(q)} = ${num(y)}.` : ` Dus y = ${num(y)}.`}<br>Op de rekenmachine met haakjes: ${num(c)} / (${num(x0)} ${tm(-p)})${q ? ' ' + tm(q) : ''}.`,
+      hint: 'Reken eerst de noemer uit. Op de rekenmachine: zet haakjes om de noemer.'};
+  },
+  function nietInvullen() {
+    const c = pick([2, 3, 5, 6, 7, 9, 12]), p = pick([-7, -5, -4, -3, -2, -1, 1, 2, 3, 4, 6]), q = rnd(-5, 5);
+    return {html: `Welke waarde van x mag je niet invullen in de formule y = ${hypF(c, xm(p), q)}?`, fields: [{lab: 'x =', ans: p}],
+      sol: `Delen door 0 kan niet. De noemer ${xm(p)} is 0 bij x = ${num(p)}. Die waarde mag je dus niet invullen. Daar ligt ook de verticale asymptoot x = ${num(p)}.`,
+      hint: 'Voor welke x wordt de noemer 0?'};
+  },
+  function omgekeerd() {
+    const k = rnd(0, 2);
+    if (k === 0) {
+      const x0 = pick([2, 4, 5, 10, 20, 25, 100]), y0 = pick([3, 5, 6, 10, 12, 15]), C = x0 * y0;
+      const divs = []; for (let i = 2; i <= C; i++) if (C % i === 0 && i !== x0) divs.push(i);
+      const x1 = pick(divs.filter(d => d <= 200)), y1 = C / x1;
+      if (Math.random() < .5) return {html: `y is omgekeerd evenredig met x. Bij x = ${x0} hoort y = ${y0}. Welke y hoort bij x = ${x1}?`, fields: [{lab: 'y =', ans: y1}],
+        sol: `Omgekeerd evenredig: x · y is steeds hetzelfde. ${x0} · ${y0} = ${C}, dus y = ${C} / x. Bij x = ${x1}: y = ${C} : ${x1} = ${num(y1)}.`, hint: 'Bereken eerst het product x · y. Dat blijft gelijk.'};
+      return {html: `y is omgekeerd evenredig met x. Bij x = ${x0} hoort y = ${y0}. Welke x hoort bij y = ${num(y1)}?`, fields: [{lab: 'x =', ans: x1}],
+        sol: `x · y = ${x0} · ${y0} = ${C}. Bij y = ${num(y1)}: x = ${C} : ${num(y1)} = ${x1}.`, hint: 'x · y blijft gelijk. Dus x = product : y.'};
+    }
+    if (k === 1) {
+      const W = pick([2000, 3000, 4000, 6000]), d = pick([10, 15, 20, 25]), C = W * d, d2 = pick([12, 24, 30, 40, 50, 60].filter(v => v !== d && isInt(C / v))), W2 = C / d2;
+      return {html: `Een torenkraan kan ${W} kg tillen als de loopkat op ${d} m van de mast staat. Het maximale gewicht is omgekeerd evenredig met de afstand tot de mast. Hoeveel kg kan de kraan tillen op ${d2} m?`, fields: [{lab: 'gewicht:', ans: W2, unit: 'kg'}],
+        sol: `Gewicht · afstand blijft gelijk: ${W} · ${d} = ${C}. Op ${d2} m: ${C} : ${d2} = ${num(W2)} kg.`, hint: 'Bij omgekeerd evenredig blijft het product gelijk.'};
+    }
+    const A = pick([60, 72, 100, 120, 144, 180, 900]), divs = []; for (let i = 2; i < A; i++) if (A % i === 0) divs.push(i);
+    const b = pick(divs);
+    return {html: `Een rechthoek heeft een oppervlakte van ${A} cm². Hoe lang is de rechthoek als hij ${b} cm breed is?`, fields: [{lab: 'lengte:', ans: A / b, unit: 'cm'}],
+      sol: `lengte · breedte = ${A}, dus lengte = ${A} / breedte. Lengte en breedte zijn omgekeerd evenredig. Bij breedte ${b}: lengte = ${A} : ${b} = ${num(A / b)} cm.`, hint: 'Oppervlakte = lengte · breedte.'};
+  },
+  function tabelMC() {
+    const ask = Math.random() < .6 ? 'omgekeerd' : 'recht';
+    const C = pick([60, 120, 240, 360]), xs = pick([[1, 2, 3, 4], [2, 4, 6, 8], [2, 3, 5, 10], [1, 3, 4, 6]]).filter(x => C % x === 0);
+    while (xs.length < 4) xs.push(xs[xs.length - 1] * 2);
+    const c2 = pick([3, 4, 5, 6]), b3 = pick([2, 3, 4]), a3 = pick([2, 3, 5]);
+    const T = {omgekeerd: [xs, xs.map(x => C / x)], recht: [[1, 2, 3, 4], [1, 2, 3, 4].map(x => c2 * x)], lin: [[1, 2, 3, 4], [1, 2, 3, 4].map(x => a3 * x + b3)]};
+    const keys = shuffle(['omgekeerd', 'recht', 'lin']), L = ['A', 'B', 'C'];
+    const opts = keys.map((k, i) => `<b>${L[i]}</b>${tbl([['x', ...T[k][0]], ['y', ...T[k][1].map(num)]])}`);
+    const expl = keys.map((k, i) => {
+      const [x, y] = T[k];
+      if (k === 'omgekeerd') return `${L[i]}: ${x.map((v, j) => v + ' · ' + num(y[j])).join(', ')}: het product is steeds ${C}, dus omgekeerd evenredig.`;
+      if (k === 'recht') return `${L[i]}: y : x is steeds ${c2}, dus recht evenredig.`;
+      return `${L[i]}: product en verhouding veranderen allebei (bij x = 0 zou y = ${b3} zijn), dus geen van beide.`;
+    }).join('<br>');
+    return {html: `Bij welke tabel is er sprake van een ${ask === 'omgekeerd' ? 'omgekeerd' : 'recht'} evenredig verband?`, mc: opts, ok: keys.indexOf(ask), sol: expl,
+      hint: ask === 'omgekeerd' ? 'Vermenigvuldig in elke kolom x met y. Is dat steeds hetzelfde?' : 'Deel in elke kolom y door x. Is dat steeds hetzelfde?'};
+  },
+  function herken() {
+    const ok = pick([`y = ${Fr(5, 'x + 4')}`, `y = ${Fr(1, 'x')} ${MIN} ${Fr(1, 2)}`, `y = ${Fr(12, 'x − 3')} + 2`]);
+    const opts = shuffle([ok, `y = ${Fr(1, 3)}x + 4`, `y = ${Fr('x + 2', 4)}`, `y = x² ${MIN} 3`]);
+    return {html: 'Welke formule hoort bij een hyperbolisch verband?', mc: opts, ok: opts.indexOf(ok),
+      sol: `Bij een hyperbolisch verband staat de variabele in de noemer. Dat is alleen zo bij ${ok}. Let op: bij ${Fr('x + 2', 4)} staat x in de teller. Dat is gewoon ${Fr(1, 4)}x + ${Fr(1, 2)}, een lineair verband.`,
+      hint: 'Waar staat x: in de teller of in de noemer?'};
+  }
+];
+
+/* ---- 3.5 ---- */
+G.wo = [
+  function randpunt() {
+    const a = pick([1, 2, 3, -2, -1, 0.5, 4, -3, 10]), k = rnd(0, 4);
+    let p = rnd(-7, 7), q = rnd(-9, 9), F, step;
+    if (k <= 1) { F = k === 0 ? aPre(a) + sq(xm(p)) + (q ? ' ' + tm(q) : '') : `${num(q)} ${a < 0 ? MIN : '+'} ${aPre(Math.abs(a))}${sq(xm(p))}`; step = `${xm(p)} = 0 bij x = ${num(p)}`; }
+    else if (k === 2) { p = rnd(1, 8); F = aPre(a) + sq(`${num(p)} ${MIN} x`) + (q ? ' ' + tm(q) : ''); step = `${num(p)} ${MIN} x = 0 bij x = ${num(p)}`; }
+    else if (k === 3) { const kk = pick([2, 3, 5, 4]), mm = pick([1, 2, 3, 7, 6].filter(v => isInt(v / kk * 100))); p = mm / kk; F = aPre(a) + sq(`${kk}x ${MIN} ${mm}`) + (q ? ' ' + tm(q) : ''); step = `${kk}x ${MIN} ${mm} = 0, dus ${kk}x = ${mm}, dus x = ${num(p)}`; }
+    else { p = pick([5.4, 3.1, 2.5, 1.5, 4.2]) * pick([1, -1]); q = pick([0.1, -6.8, 1.5, -2.4]); F = `${num(q)} ${a < 0 ? MIN : '+'} ${aPre(Math.abs(a))}${sq(xm(p))}`; step = `${xm(p)} = 0 bij x = ${num(p)}`; }
+    return {html: `Bepaal de coördinaten van het randpunt van de grafiek van y = ${F}.`, fields: [{lab: 'x =', ans: p}, {lab: 'y =', ans: q}],
+      sol: `Het randpunt ligt waar de term onder het wortelteken 0 is: ${step}. Dan is y = ${num(q)}, want ${num(a)} · √0 = 0. Het randpunt is ${pt(p, q)}.${Math.abs(a) !== 1 ? ` Het getal ${num(a)} voor de wortel verandert daar niets aan.` : ''}`,
+      hint: 'Voor welke x is wat onder het wortelteken staat precies 0? Vul die x daarna in.'};
+  },
+  function invullen() {
+    const a = pick([1, 2, 3, -2, -5, 4, 0.5, -1]), p = rnd(-5, 5), q = rnd(-10, 10), s = rnd(0, 5), x0 = p + s * s, y = a * s + q;
+    return {html: `Gegeven is y = ${aPre(a)}${sq(xm(p))}${q ? ' ' + tm(q) : ''}. Bereken y voor x = ${num(x0)}.`, fields: [{lab: 'y =', ans: y}],
+      sol: `Vul x = ${num(x0)} in: y = ${aPre(a)}${sq(`${num(x0)} ${tm(-p)}`)}${q ? ' ' + tm(q) : ''} = ${aPre(a)}√${s * s}${q ? ' ' + tm(q) : ''} = ${num(a)} · ${s}${q ? ' ' + tm(q) : ''} = ${num(y)}.`,
+      hint: 'Reken eerst uit wat onder het wortelteken komt. Trek daarna de wortel en reken verder.'};
+  },
+  function domein() {
+    const p = pick([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]), a = pick([1, 2, 3, -2, 4]), q = rnd(-6, 6), mir = Math.random() < .3;
+    const inner = mir ? `${num(p)} ${MIN} x` : xm(p);
+    const ok = mir ? `x ≤ ${num(p)}` : `x ≥ ${num(p)}`;
+    const opts = shuffle([ok, mir ? `x ≥ ${num(p)}` : `x ≤ ${num(p)}`, `x ≥ ${num(-p)}`, 'alle waarden van x']);
+    return {html: `Welke waarden van x kun je invullen in y = ${aPre(a)}${sq(inner)}${q ? ' ' + tm(q) : ''}?`, mc: opts, ok: opts.indexOf(ok),
+      sol: `Onder het wortelteken mag geen negatief getal staan: ${inner} ≥ 0. ${mir ? `Dus ${num(p)} ≥ x, oftewel x ≤ ${num(p)}.` : `Dus x ≥ ${num(p)}.`}`,
+      hint: 'Wat onder het wortelteken staat, moet 0 of groter zijn.'};
+  },
+  function opGrafiek() {
+    const c0 = rnd(-4, 6), q = rnd(-3, 6), s = pick([2, 3, 4, 5, 6, 7, 8, 9, 10]), x0 = s * s - c0, yt = s + q, on = Math.random() < .5, y0 = on ? yt : yt + pick([-2, -1, 1, 2]);
+    return {html: `Ligt het punt ${pt(x0, y0)} op de grafiek van y = ${sq(xm(-c0))}${q ? ' ' + tm(q) : ''}?`, mc: ['ja', 'nee'], ok: on ? 0 : 1,
+      sol: `Vul x = ${num(x0)} in: y = ${sq(`${num(x0)} ${tm(c0)}`)}${q ? ' ' + tm(q) : ''} = √${s * s}${q ? ' ' + tm(q) : ''} = ${s}${q ? ' ' + tm(q) : ''} = ${num(yt)}. ${on ? 'Dat is precies de y van het punt, dus het punt ligt op de grafiek.' : `Het punt heeft y = ${num(y0)}, dus het ligt niet op de grafiek.`}`,
+      hint: 'Vul de x van het punt in de formule in. Komt de y van het punt eruit?'};
+  },
+  function herken() {
+    const ok = pick([`y = ${sq('x + 2')}`, `y = 16 ${MIN} ${sq('x − 3')}`, `y = 2${sq('x')}`, `y = ${sq('3x + 2')} ${MIN} 1`]);
+    const opts = shuffle([ok, `y = ${sq('7')} · x + 2`, `y = x${sq('2')}`, `y = ${Fr(4, 'x + 1')}`]);
+    return {html: 'Welke formule hoort bij een wortelverband?', mc: opts, ok: opts.indexOf(ok),
+      sol: `Bij een wortelverband staat de variabele onder het wortelteken. Dat is alleen zo bij ${ok}. Bij √7 · x en x√2 staat alleen een getal onder de wortel: dat zijn gewoon lineaire formules.`,
+      hint: 'Staat x onder het wortelteken, of alleen een getal?'};
+  },
+  function context() {
+    if (Math.random() < .5) {
+      const s = rnd(1, 6), h = 5 * s * s;
+      return {html: `Een steen valt van een hoogte van ${h} meter. Voor de valtijd geldt t = ${sq('0,2h')}. Hierin is t de tijd in seconden en h de hoogte in meter. Hoe lang duurt de val?`, fields: [{lab: 't =', ans: s, unit: 's'}],
+        sol: `Vul h = ${h} in: t = ${sq(`0,2 · ${h}`)} = √${s * s} = ${s} seconden.`, hint: 'Vul h in en reken eerst uit wat onder het wortelteken staat.'};
+    }
+    const hm = pick([1.75, 1.6, 2, 10, 25, 50, 30]), k = Math.sqrt(12.7 * hm);
+    return {html: `Bij helder weer geldt voor de kijkafstand k = ${sq('12,7h')}. Hierin is k de kijkafstand in km en h de ooghoogte in meter. Hoe ver kun je kijken met een ooghoogte van ${num(hm)} meter? Rond af op één decimaal.`, fields: [{lab: 'k =', ans: Math.round(k * 10) / 10, tol: 0.051, unit: 'km'}],
+      sol: `Vul h = ${num(hm)} in: k = ${sq(`12,7 · ${num(hm)}`)} = √${num(12.7 * hm)} ≈ ${k.toFixed(1).replace('.', ',')} km.`, hint: 'Reken eerst 12,7 · h uit en trek daarna de wortel.'};
+  }
+];
+
+/* ================= oefenpaneel ================= */
+const isNice = x => isInt(x * 100);
+const tolOf = f => f.tol !== undefined ? f.tol : isNice(f.ans) ? 1e-6 : 0.011;
+function ansText(q) {
+  if (q.mc) return q.mc[q.ok];
+  if (q.set) return q.fields.map(f => 'x = ' + num(f.ans)).join(' en ');
+  return q.fields.map(f => `${f.lab} ${num(f.ans)}${f.unit ? ' ' + f.unit : ''}`).join(', ');
+}
+const quizzes = [];
+function Quiz(box, cfg) {
+  const st = {q: null, done: false, i: 0, ok: 0, wrong: [], streak: 0, last: null, stats: cfg.key ? store.get(cfg.key, {g: 0, t: 0}) : null, running: !cfg.test};
+  function gen() {
+    const gs = cfg.gens();
+    let g, tries = 0;
+    do { g = pick(gs); tries++; } while (g === st.last && gs.length > 1 && tries < 10);
+    st.last = g;
+    const q = g(); q.gname = g.name; return q;
+  }
+  function head() {
+    if (cfg.test) return `<div class="prog"><i style="width:${st.i / cfg.n * 100}%"></i></div><div class="qh"><span>Som <b>${st.i + 1}</b> van ${cfg.n}</span><span><b>${st.ok}</b> goed</span></div>`;
+    return `<div class="qh"><span>${st.stats.t ? `<b>${st.stats.g}</b> van ${st.stats.t} goed` : 'Nog geen sommen gemaakt'}</span><span>${st.streak >= 2 ? `<b>${st.streak}</b> op rij goed` : ''}</span></div>`;
+  }
+  function render() {
+    const q = st.q;
+    let h = head() + `<div class="qq">${q.html}</div>`;
+    if (q.graph) h += '<div class="fig mini"><svg role="img" aria-label="Grafiek bij de som"></svg></div>';
+    if (q.mc) h += `<div class="opts">${q.mc.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="acts"><button type="button" class="btn2" data-a="hint">Hint</button></div>`;
+    else h += `<div class="fields">${q.fields.map((f, i) => `<label class="fld"><span>${f.lab}</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-f="${i}" aria-label="${plain(f.lab)}">${f.unit ? `<span>${f.unit}</span>` : ''}</label>`).join('')}</div><div class="acts"><button type="button" class="btn" data-a="check">Controleer</button><button type="button" class="btn2" data-a="hint">Hint</button></div><p class="wm" hidden>Vul overal een getal in.</p>`;
+    h += '<div class="hintbox" hidden></div><div class="fb" hidden></div>';
+    box.innerHTML = h;
+    drawMini();
+  }
+  function drawMini() { if (st.q && st.q.graph) draw(box.querySelector('.mini svg'), st.q.graph); }
+  function next() {
+    if (cfg.test && st.i >= cfg.n) return end();
+    st.q = gen(); st.done = false; render();
+    const inp = box.querySelector('input'); if (inp && cfg.focus !== false && box.offsetParent) inp.focus({preventScroll: true});
+  }
+  function finish(ok, given) {
+    st.done = true;
+    if (cfg.test) { if (ok) st.ok++; else st.wrong.push(st.q); st.i++; }
+    else { st.stats.t++; if (ok) st.stats.g++; store.set(cfg.key, st.stats); st.streak = ok ? st.streak + 1 : 0; }
+    const fb = box.querySelector('.fb');
+    fb.hidden = false; fb.className = 'fb ' + (ok ? 'good' : 'wrong');
+    fb.innerHTML = `<b>${ok ? 'Goed!' : 'Niet goed.'}</b>${ok ? '' : ` Het goede antwoord: ${ansText(st.q)}.`}<div class="sol"><b>Uitwerking</b><br>${st.q.sol}</div><button type="button" class="btn" data-a="next">${cfg.test && st.i >= cfg.n ? 'Bekijk je score' : 'Volgende som'}</button>`;
+    box.querySelectorAll('input,[data-a=check],[data-a=hint]').forEach(el => { el.disabled = true; });
+    const qh = box.querySelector('.qh'); if (qh) qh.outerHTML = head();
+    fb.querySelector('[data-a=next]').focus({preventScroll: true});
+    fb.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  }
+  function check() {
+    if (st.done) return;
+    const q = st.q, ins = [...box.querySelectorAll('input[data-f]')], vals = ins.map(i => parseNum(i.value));
+    if (vals.some(v => !Number.isFinite(v))) { box.querySelector('.wm').hidden = false; return; }
+    box.querySelector('.wm').hidden = true;
+    let ok, per;
+    if (q.set) {
+      const A = q.fields.map(f => f.ans).sort((a, b) => a - b), V = vals.slice().sort((a, b) => a - b);
+      ok = A.every((a, i) => Math.abs(a - V[i]) <= tolOf(q.fields[i]));
+      per = ins.map(() => ok);
+    } else {
+      per = q.fields.map((f, i) => Math.abs(f.ans - vals[i]) <= tolOf(f));
+      ok = per.every(Boolean);
+    }
+    ins.forEach((el, i) => el.classList.add(per[i] ? 'ok' : 'no'));
+    finish(ok);
+  }
+  function end() {
+    const n = cfg.n, msg = st.ok >= n * .9 ? 'Top! Dit beheers je.' : st.ok >= n * .7 ? 'Goed bezig. Kijk nog even naar de sommen hieronder.' : 'Lees de uitleg bij de paragrafen nog eens en oefen daar wat sommen. Daarna gaat het vast beter.';
+    box.innerHTML = `<div class="end"><p class="score">${st.ok} van de ${n}</p><p>${msg}</p>${st.wrong.length ? '<p><b>Deze gingen fout:</b></p>' + st.wrong.map((q, wi) => `<details data-w="${wi}"><summary>${plain(q.html).slice(0, 110)}${plain(q.html).length > 110 ? '…' : ''}</summary><div class="qq" style="font-size:17px;margin-top:8px">${q.html}</div>${q.graph ? '<div class="fig mini"><svg></svg></div>' : ''}<p>Goed antwoord: ${ansText(q)}</p><div class="sol">${q.sol}</div></details>`).join('') : ''}<div class="acts" style="margin-top:14px"><button type="button" class="btn" data-a="restart">Nieuwe toetstraining</button></div></div>`;
+  }
+  box.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details[data-w]') && d.open) { const q = st.wrong[+d.dataset.w]; if (q && q.graph) draw(d.querySelector('.mini svg'), q.graph); } }, true);
+  function start() { Object.assign(st, {i: 0, ok: 0, wrong: [], running: true}); next(); }
+  function intro() {
+    box.innerHTML = `<p style="margin:0 0 14px">Tien sommen uit de gekozen paragrafen, door elkaar. Aan het eind zie je je score en de uitwerking van wat fout ging.</p><button type="button" class="btn" data-a="restart">Start de toetstraining</button>`;
+  }
+  box.addEventListener('click', e => {
+    const t = e.target.closest('[data-a],[data-i]'); if (!t || t.disabled) return;
+    if (t.dataset.i !== undefined) {
+      if (st.done) return;
+      const i = +t.dataset.i, ok = i === st.q.ok;
+      box.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; if (j === st.q.ok) b.classList.add('yes'); });
+      if (!ok) t.classList.add('no');
+      finish(ok);
+      return;
+    }
+    const a = t.dataset.a;
+    if (a === 'check') check();
+    else if (a === 'next') next();
+    else if (a === 'restart') start();
+    else if (a === 'hint') { const hb = box.querySelector('.hintbox'); hb.hidden = false; hb.innerHTML = '<b>Hint:</b> ' + st.q.hint; t.disabled = true; }
+  });
+  box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input[data-f]')) { e.preventDefault(); check(); } });
+  const api = {q: () => st.q, redraw: drawMini, started: () => !!st.q || cfg.test, init() { if (cfg.test) intro(); else next(); }};
+  quizzes.push(api);
+  return api;
+}
+const QZ = {
+  lineair: Quiz($('#ex1'), {gens: () => G.lin, key: 'vb:lin', focus: false}),
+  kwadratisch: Quiz($('#ex2'), {gens: () => G.kw, key: 'vb:kw', focus: false}),
+  vormen: Quiz($('#ex3'), {gens: () => G.vo, key: 'vb:vo', focus: false}),
+  hyperbool: Quiz($('#ex4'), {gens: () => G.hy, key: 'vb:hy', focus: false}),
+  wortel: Quiz($('#ex5'), {gens: () => G.wo, key: 'vb:wo', focus: false}),
+};
+const TSEL = new Set(store.get('vb:tsel', ['lin', 'kw', 'vo', 'hy', 'wo']));
+$$('#tp .pill').forEach(b => b.setAttribute('aria-pressed', TSEL.has(b.dataset.t)));
+$('#tp').addEventListener('click', e => {
+  const b = e.target.closest('.pill'); if (!b) return;
+  const t = b.dataset.t;
+  if (TSEL.has(t)) { if (TSEL.size > 1) TSEL.delete(t); } else TSEL.add(t);
+  $$('#tp .pill').forEach(x => x.setAttribute('aria-pressed', TSEL.has(x.dataset.t)));
+  store.set('vb:tsel', [...TSEL]);
+});
+QZ.toets = Quiz($('#ex6'), {gens: () => [...TSEL].flatMap(t => G[t]), test: true, n: 10, focus: false});
+Object.values(QZ).forEach(q => q.init());
+
+/* ================= navigatie ================= */
+const views = ['lineair', 'kwadratisch', 'vormen', 'hyperbool', 'wortel', 'toets'];
+const draws = {lineair: d1, kwadratisch: d2, vormen: d3, hyperbool: d4, wortel: d5};
+const cur = () => views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'lineair';
+function route(scroll) {
+  const v = cur();
+  $$('.les').forEach(s => { s.hidden = s.dataset.v !== v; });
+  $$('#tabs a').forEach(a => { const on = a.getAttribute('href') === '#' + v; a.setAttribute('aria-current', on ? 'page' : 'false'); if (on) a.scrollIntoView({block: 'nearest', inline: 'nearest'}); });
+  if (draws[v]) draws[v]();
+  if (QZ[v]) QZ[v].redraw();
+  if (scroll && scrollY > $('#main').offsetTop) $('#main').scrollIntoView({block: 'start'});
+}
+addEventListener('hashchange', () => route(true));
+const ro = new ResizeObserver(() => { const v = cur(); if (draws[v]) draws[v](); if (QZ[v]) QZ[v].redraw(); });
+['#g1', '#g2', '#g3', '#g4', '#g5'].forEach(id => ro.observe($(id)));
+route(false);
+
+}
+</script>
+</body>
+</html>
