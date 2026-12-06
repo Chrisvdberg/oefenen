@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefenen · wiskunde en natuurkunde</title>
+<meta name="description" content="Interactieve oefentools voor wiskunde en natuurkunde. Gratis, zonder account, werkt op laptop, tablet en telefoon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b5fae%27/%3E%3Cpath d=%27M18 33l9 9 19-20%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lexend-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/lexend-latin-700-normal.woff2) format("woff2")}
+:root{--bg:#fff;--ink:#14202b;--mut:#4a5866;--line:#d3dde7;--paper:#fbfdff;--grid:#e8eff6;--hd:#1b5fae;--acc:#1b5fae;--r1:#d9271c;--r2:#c25f00;--r3:#0a8592;--img:#6b3fd4;--glass:#7eaed6;--hl:#fff2ad;--ok:#137a46;--bad:#c42a20;}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1318);--ink:light-dark(#14202b,#e9eef3);--mut:light-dark(#4a5866,#a3b1be);--line:light-dark(#d3dde7,#2a3642);--paper:light-dark(#fbfdff,#111a22);--grid:light-dark(#e8eff6,#18232d);--hd:light-dark(#1b5fae,#143c69);--acc:light-dark(#1b5fae,#86bbf5);--r1:light-dark(#d9271c,#ff5d4f);--r2:light-dark(#c25f00,#ffb24a);--r3:light-dark(#0a8592,#40cfdb);--img:light-dark(#6b3fd4,#b49cfc);--glass:light-dark(#7eaed6,#5d93c4);--hl:light-dark(#fff2ad,#3a3313);--ok:light-dark(#137a46,#5fd394);--bad:light-dark(#c42a20,#ff7b70)}}
+@supports (color:color-mix(in srgb,red 50%,blue)){:root{}}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+:focus-visible{outline:3px solid var(--r2);outline-offset:2px}
+.in{max-width:1040px;margin:0 auto}
+.hd{background:var(--hd);color:#fff;padding:clamp(30px,5vw,64px) max(5vw,16px) clamp(28px,4vw,48px)}
+.hd h1{font-size:clamp(36px,5.4vw,56px);font-weight:700;line-height:1.05;letter-spacing:-.025em;margin:0}
+.hd p{margin:12px 0 0;max-width:58ch;color:#dce8f6;font-size:clamp(16px,1.9vw,18px)}
+main{padding:clamp(24px,4vw,48px) max(5vw,16px) 8px}
+section+section{margin-top:clamp(28px,4vw,44px)}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.tool{display:flex;flex-direction:column;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.tool:hover,.tool:focus-visible{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);outline:none}
+.top{display:flex;align-items:center;gap:14px}
+.ic{flex:none;width:56px;height:56px;border-radius:14px;background:var(--hd);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:700}
+.ic svg{width:40px;height:40px}
+.tool h3{margin:0;font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.tool .vak{display:block;font-size:13px;color:var(--mut);font-weight:500;letter-spacing:0;margin-bottom:2px}
+.tool p{margin:0;color:var(--mut);max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--hl);font-weight:500;font-size:14px}
+.next{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:8px;background:var(--hd);color:#fff;border-radius:12px;padding:11px 18px;font-weight:500;min-height:44px}
+.next span{transition:transform .15s}
+.tool:hover .next span{transform:translateX(3px)}
+footer{padding:0 max(5vw,16px) 40px}
+footer p{color:var(--mut);font-size:14px;margin:clamp(32px,5vw,56px) 0 0;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+<h1>Oefenen</h1>
+<p>Interactieve oefentools voor wiskunde en natuurkunde, voor in de les en thuis. Gratis, zonder account, werkt op laptop, tablet en telefoon.</p>
+</div></header>
+
+<main><div class="in">
+<h2>Oefentools</h2>
+<div class="tools">
+<a class="tool" href="breuken/">
+<div class="top"><div class="ic" aria-hidden="true">½</div><h3><span class="vak">Wiskunde · breuken</span>Breukensprint</h3></div>
+<p>Snel rekenen met breuken: heel min breuk, min-getallen, over de hele heen, gelijknamig maken, keer en gedeeld door. Met tijd per som, records en uitleg van de snelle route.</p>
+<div class="chips"><span>hoofdrekenen</span><span>sprint op tijd</span><span>fouten herhalen</span></div>
+<span class="next">Start met oefenen <span aria-hidden="true">→</span></span>
+</a>
+<a class="tool" href="lenzen/">
+<div class="top"><div class="ic" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="20" rx="5.5" ry="15" fill="#cfe3f7"/><path d="M3 13h17l15 12" stroke="#ff8a7d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 27h17l15-12" stroke="#ffd27a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3><span class="vak">Natuurkunde · optica</span>Lenzen en brandpunt</h3></div>
+<p>Bolle en holle lenzen, brandpunt en sterkte, constructiestralen stap voor stap, een optische bank om mee te schuiven, de lenzenformule en oog en bril. Met tien oefenvragen per ronde.</p>
+<div class="chips"><span>interactieve tekeningen</span><span>lenzenformule</span><span>oefenvragen</span></div>
+<span class="next">Open de lessen <span aria-hidden="true">→</span></span>
+</a>
+</div>
+</div></main>
+
+<footer><div class="in"><p>Geen account, geen cookies, geen tracking. Scores worden alleen op je eigen apparaat bewaard.</p></div></footer>
+</body>
+</html>

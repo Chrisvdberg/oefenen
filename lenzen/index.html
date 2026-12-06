@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenzen en brandpunt</title>
+<meta name="description" content="Lenzen en brandpunt: interactieve lessen over bolle en holle lenzen, constructiestralen, de lenzenformule, oog en bril. Met oefenvragen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b5fae%27/%3E%3Cellipse cx=%2732%27 cy=%2732%27 rx=%279%27 ry=%2722%27 fill=%27%23cfe3f7%27/%3E%3Cpath d=%27M6 22H32L54 40%27 stroke=%27%23ff5d4f%27 stroke-width=%274%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/lexend-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/lexend-latin-700-normal.woff2) format("woff2")}
+</style>
+<style>
+/* VOICE everyday learning for a teenager: friendly, precise, no fluff
+   IDEA a physics exercise book: constructions on graph paper with laser-red rays
+   PICTURE per lesson a live optical drawing: bundle, construction, optical bench, eye
+   COLOUR white paper, blue-black ink, optics-blue header band, laser red rays, violet image
+   TYPE Lexend 700 for titles + Lexend 400 for text
+   LAYOUT header with lesson tabs; drawing left 3/5 with controls, text right 2/5; stacks on phone */
+:root{--bg:#fff;--ink:#14202b;--mut:#4a5866;--line:#d3dde7;--paper:#fbfdff;--grid:#e8eff6;--hd:#1b5fae;--acc:#1b5fae;--r1:#d9271c;--r2:#c25f00;--r3:#0a8592;--img:#6b3fd4;--glass:#7eaed6;--hl:#fff2ad;--ok:#137a46;--bad:#c42a20}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1318);--ink:light-dark(#14202b,#e9eef3);--mut:light-dark(#4a5866,#a3b1be);--line:light-dark(#d3dde7,#2a3642);--paper:light-dark(#fbfdff,#111a22);--grid:light-dark(#e8eff6,#18232d);--hd:light-dark(#1b5fae,#143c69);--acc:light-dark(#1b5fae,#86bbf5);--r1:light-dark(#d9271c,#ff5d4f);--r2:light-dark(#c25f00,#ffb24a);--r3:light-dark(#0a8592,#40cfdb);--img:light-dark(#6b3fd4,#b49cfc);--glass:light-dark(#7eaed6,#5d93c4);--hl:light-dark(#fff2ad,#3a3313);--ok:light-dark(#137a46,#5fd394);--bad:light-dark(#c42a20,#ff7b70)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,output{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--r2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+<style>
+.hd{background:var(--hd);color:#fff;padding:clamp(22px,3vw,40px) max(5vw,16px) 0}
+.hd h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+.hd p{margin:8px 0 20px;max-width:62ch;color:#dce8f6}
+.home{display:inline-block;color:#dce8f6;text-decoration:none;font-size:14px;font-weight:500;margin-bottom:10px}
+.home:hover{color:#fff;text-decoration:underline}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;display:flex;align-items:center;color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:500;min-height:46px}
+.tabs a:hover{background:rgba(255,255,255,.13)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+</style>
+<div class="wrap">
+<a class="home" href="../">← Alle oefeningen</a>
+<h1>Lenzen en brandpunt</h1>
+<p>Hoe buigt een lens het licht, waar komt het beeld en hoe reken je dat uit? Elke les heeft een tekening die je zelf kunt bedienen.</p>
+<nav class="tabs" id="tabs" aria-label="Lessen">
+<a href="#lens">Wat doet een lens</a>
+<a href="#brandpunt">Brandpunt en sterkte</a>
+<a href="#constructie">Constructie</a>
+<a href="#lab">Lab</a>
+<a href="#formule">Lenzenformule</a>
+<a href="#oog">Oog en bril</a>
+<a href="#oefenen">Oefenen</a>
+</nav>
+</div>
+</header>
+
+<main id="main">
+
+<section class="les band" data-v="lens">
+<style>
+.les[hidden]{display:none}
+.les h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:20px}
+.lg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(min-width:901px){.lg>.pic{position:sticky;top:16px}}
+@media(max-width:900px){.lg{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;height:clamp(290px,36vw,440px);border:1px solid var(--line);border-radius:16px;overflow:hidden;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.fig.short{height:clamp(220px,24vw,290px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;background:var(--bg)}
+.seg button{border:0;background:none;border-radius:9px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:500}
+.seg button:hover{background:var(--grid)}
+.seg button[aria-pressed=true]{background:var(--hd);color:#fff}
+.rng{display:flex;align-items:center;gap:10px;flex:1 1 240px}
+.rng span,.rng output{white-space:nowrap;font-size:14px;color:var(--mut)}
+.rng output{min-width:4.5em;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:44px;background:none;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);margin-top:-9px;box-shadow:0 0 0 1px var(--acc)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.chk:has(input:disabled){opacity:.45;cursor:default}
+.out{margin:12px 0 0;font-size:17px}
+.txt p{margin:0 0 14px;max-width:62ch}
+.txt h3{font-size:20px;margin:22px 0 8px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h3{font-size:18px;margin:0 0 4px}
+.card p{margin:0}
+.try{background:var(--hl);border-radius:14px;padding:14px 16px;margin:6px 0 16px}
+.next{display:inline-flex;align-items:center;margin-top:8px;background:var(--hd);color:#fff;text-decoration:none;border-radius:12px;padding:12px 18px;font-weight:500;min-height:44px}
+.btn{background:var(--hd);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:500;min-height:44px;cursor:pointer}
+.btn2{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:500;min-height:44px;cursor:pointer}
+.btn:disabled,.btn2:disabled{opacity:.4;cursor:default}
+.k{color:var(--acc);font-weight:700}
+.frm{font-weight:500;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;padding:0 10px;border-radius:999px;font-weight:700;color:var(--bg)}
+.c1{background:var(--r1)}.c2{background:var(--r2)}.c3{background:var(--r3)}
+svg text{font:500 14px Lexend,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg .sm{font-size:13px;fill:var(--mut)}
+.ax{stroke:var(--mut);stroke-width:1.4}
+.lp{stroke:var(--glass);stroke-width:1.2;stroke-dasharray:3 5}
+.lens{fill:color-mix(in srgb,var(--glass) 30%,transparent);stroke:var(--glass);stroke-width:2}
+.r1,.r2,.r3,.rf{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.r1{stroke:var(--r1)}.r2{stroke:var(--r2)}.r3{stroke:var(--r3)}
+.rf{stroke:var(--r1);stroke-width:1.1;opacity:.45}
+.vx{stroke-dasharray:5 6;stroke-width:1.6;opacity:.8}
+.a1{fill:var(--r1)}.a2{fill:var(--r2)}.a3{fill:var(--r3)}
+.ob{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}.obh{fill:var(--ink)}
+.im{stroke:var(--img);stroke-width:3.5;stroke-linecap:round}.imh{fill:var(--img)}
+.dash{stroke-dasharray:6 5}
+.pt{fill:var(--ink)}
+.hit{fill:var(--img)}
+.dim{stroke:var(--mut);stroke-width:1.3}
+.bulb{fill:var(--r2);stroke:var(--paper);stroke-width:2}
+</style>
+<div class="wrap">
+<h2>Wat doet een lens?</h2>
+<div class="lg">
+<div class="pic">
+<div class="fig"><svg id="f1" role="img" aria-label="Evenwijdige lichtstralen door een lens"></svg></div>
+<div class="ctl">
+<div class="seg" id="s1t"><button type="button" data-t="1" aria-pressed="true">Bolle lens</button><button type="button" data-t="-1" aria-pressed="false">Holle lens</button></div>
+<label class="rng"><span>platter</span><input type="range" id="b1" min="5" max="20" step="1" value="15" aria-label="Bolling van de lens"><span>boller</span></label>
+<label class="chk"><input type="checkbox" id="l1"> Lampje in het brandpunt</label>
+</div>
+<p class="out" id="o1"></p>
+</div>
+<div class="txt">
+<p>Licht gaat in een rechte lijn. Gaat licht van lucht naar glas of van glas naar lucht, dan verandert het van richting. Dat heet <b>breking</b>. Een lens is een stuk glas met gebogen kanten, zo gevormd dat elke straal een net iets andere knik krijgt.</p>
+<div class="card"><h3>Bolle lens</h3><p>In het midden dikker dan aan de rand. Buigt het licht naar elkaar toe: een evenwijdige bundel komt samen in één punt, het <b>brandpunt F</b>. Ook wel een positieve lens.</p></div>
+<div class="card"><h3>Holle lens</h3><p>In het midden dunner dan aan de rand. Buigt het licht uit elkaar. Achteraf lijken alle stralen uit één punt vóór de lens te komen: dat is het brandpunt van een holle lens. Ook wel een negatieve lens.</p></div>
+<div class="try"><b>Probeer:</b> maak de lens boller. Wat gebeurt er met de afstand tussen de lens en F? Zet daarna een lampje in het brandpunt en kijk hoe het licht de lens uit komt.</div>
+<a class="next" href="#brandpunt">Volgende: brandpunt en sterkte</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="les band" data-v="brandpunt" hidden>
+<style>
+.dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:0 0 6px}
+.dl dt{font-weight:700}
+.dl dd{margin:0}
+@media(max-width:600px){.dl{grid-template-columns:minmax(0,1fr);gap:0}.dl dd{margin-bottom:10px}}
+.tb{border-collapse:collapse;width:100%;font-size:15px;margin:4px 0 18px}
+.tb th{text-align:left;font-weight:500;color:var(--mut);border-bottom:2px solid var(--line);padding:6px 8px}
+.tb td{border-bottom:1px solid var(--line);padding:8px;white-space:nowrap}
+.tb td:last-child{white-space:normal}
+.tb .n{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<div class="wrap">
+<h2>Brandpunt en sterkte</h2>
+<div class="lg">
+<div class="pic">
+<div class="fig"><svg id="f2" role="img" aria-label="Lens met hoofdas, optisch midden, brandpunten en brandpuntsafstand"></svg></div>
+<div class="ctl">
+<div class="seg" id="s2t"><button type="button" data-t="1" aria-pressed="true">Bolle lens</button><button type="button" data-t="-1" aria-pressed="false">Holle lens</button></div>
+<label class="rng"><span>sterkte</span><input type="range" id="S2" min="4" max="20" step="1" value="8" aria-label="Sterkte van de lens in dioptrie"><output id="S2o">8 dpt</output></label>
+</div>
+<p class="out frm" id="o2"></p>
+</div>
+<div class="txt">
+<dl class="dl">
+<dt>Hoofdas</dt><dd>De lijn door het midden van de lens, loodrecht op de lens.</dd>
+<dt>Optisch midden O</dt><dd>Het middelpunt van de lens.</dd>
+<dt>Brandpunt F</dt><dd>Het punt op de hoofdas waar een evenwijdige bundel samenkomt. Een lens heeft er twee: aan elke kant één, even ver van de lens.</dd>
+<dt>Brandpuntsafstand f</dt><dd>De afstand van O tot F.</dd>
+</dl>
+<h3>Sterkte in dioptrie</h3>
+<p>Hoe kleiner f, hoe sterker de lens het licht breekt. De sterkte S reken je uit met <span class="k">S = 1/f</span>. Daarbij moet f in <b>meter</b>. De eenheid van S is de dioptrie (dpt).</p>
+<p>Een holle lens heeft een negatieve brandpuntsafstand en dus een negatieve sterkte. Staat er op een brillenrecept −2,5? Dan zijn het holle glazen.</p>
+<table class="tb">
+<thead><tr><th>f</th><th class="n">S</th><th>Voorbeeld</th></tr></thead>
+<tbody>
+<tr><td>10 cm = 0,10 m</td><td class="n">10 dpt</td><td>loep</td></tr>
+<tr><td>25 cm = 0,25 m</td><td class="n">4 dpt</td><td>lens uit de practicumbak</td></tr>
+<tr><td>50 cm = 0,50 m</td><td class="n">2 dpt</td><td>leesbril</td></tr>
+<tr><td>−40 cm = −0,40 m</td><td class="n">−2,5 dpt</td><td>bril bij bijziendheid</td></tr>
+</tbody>
+</table>
+<a class="next" href="#constructie">Volgende: het beeld construeren</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="les band" data-v="constructie" hidden>
+<style>
+.stp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:inline-flex;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--acc);background:none;padding:0;cursor:pointer;position:relative}
+.dot::after{content:"";position:absolute;inset:-14px}
+.dot.on{background:var(--acc)}
+.qn{color:var(--mut);font-size:14px;margin:0 0 4px!important}
+#t3 h3{font-size:24px;margin:0 0 10px}
+#t3 p{font-size:17px}
+#t3{min-height:12em}
+</style>
+<div class="wrap">
+<h2>Het beeld construeren</h2>
+<div class="lg">
+<div class="pic">
+<div class="fig"><svg id="f3" role="img" aria-label="Constructie van het beeld met drie constructiestralen"></svg></div>
+<div class="ctl">
+<div class="seg" id="s3t"><button type="button" data-t="1" aria-pressed="true">Bolle lens</button><button type="button" data-t="-1" aria-pressed="false">Holle lens</button></div>
+<div class="stp"><button type="button" class="btn2" id="p3">Vorige</button><span class="dots" id="dots3"></span><button type="button" class="btn" id="n3">Volgende stap</button></div>
+</div>
+</div>
+<div class="txt">
+<div id="t3" aria-live="polite"></div>
+<div class="try"><b>Op papier:</b> teken met potlood en geodriehoek, zet pijltjes op de stralen en teken verlengde stralen gestippeld.</div>
+<a class="next" href="#lab">Volgende: het lab</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="les band" data-v="lab" hidden>
+<style>
+.read{margin-bottom:18px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nums div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.nums span{display:block;font-size:13px;color:var(--mut);line-height:1.3}
+.nums b{font-size:clamp(20px,2.4vw,28px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chips span{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--hl);margin:10px 6px 0 0;font-weight:500}
+.read p{margin:10px 0 0}
+.pre{gap:8px}
+.pre>span{color:var(--mut);font-size:14px}
+.pill{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.pill:hover{background:var(--hl)}
+.hint{color:var(--mut);font-size:14px;margin:10px 0 0}
+.zt{width:100%;border-collapse:collapse;font-size:15px}
+.zt th{text-align:left;font-weight:500;color:var(--mut);border-bottom:2px solid var(--line);padding:8px 6px}
+.zt td{border-bottom:1px solid var(--line);padding:9px 6px}
+.zt tr.on td{background:var(--hl)}
+.z1{fill:color-mix(in srgb,var(--r3) 16%,transparent)}.z2{fill:color-mix(in srgb,var(--r2) 18%,transparent)}.z3{fill:color-mix(in srgb,var(--img) 16%,transparent)}
+.z1.on{stroke:var(--r3);stroke-width:2}.z2.on{stroke:var(--r2);stroke-width:2}.z3.on{stroke:var(--img);stroke-width:2}
+svg .zl{font-size:13px}
+.grab{fill:transparent;cursor:grab;touch-action:none}
+.knob{fill:color-mix(in srgb,var(--r2) 25%,transparent);stroke:var(--r2);stroke-width:2;pointer-events:none}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 6px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td:empty{display:none}}
+</style>
+<div class="wrap">
+<h2>Lab: waar komt het beeld?</h2>
+<div class="lg">
+<div class="pic">
+<div class="fig"><svg id="f4" role="img" aria-label="Optische bank met voorwerp, lens en beeld"></svg></div>
+<div class="ctl">
+<div class="seg" id="s4t"><button type="button" data-t="1" aria-pressed="true">Bolle lens</button><button type="button" data-t="-1" aria-pressed="false">Holle lens</button></div>
+<label class="chk"><input type="checkbox" id="fan4"> Meer stralen</label>
+</div>
+<div class="ctl">
+<label class="rng"><span>v</span><input type="range" id="v4" min="1" max="38" step="0.5" value="26" aria-label="Voorwerpsafstand v"><output id="v4o">26 cm</output></label>
+<label class="rng"><span>f</span><input type="range" id="fr4" min="4" max="16" step="1" value="10" aria-label="Brandpuntsafstand f"><output id="fr4o">10 cm</output></label>
+</div>
+<div class="ctl pre" id="pre4"><span>Zet neer als:</span><button type="button" class="pill" data-p="foto">fototoestel</button><button type="button" class="pill" data-p="gelijk">even groot</button><button type="button" class="pill" data-p="beamer">beamer</button><button type="button" class="pill" data-p="f">in F</button><button type="button" class="pill" data-p="loep">loep</button></div>
+<p class="hint">Sleep de pijl naar links of rechts. Pak de punt vast om hem hoger of lager te maken.</p>
+</div>
+<div class="txt">
+<div class="read" id="o4" aria-live="polite"></div>
+<table class="zt stack" id="t4">
+<thead><tr><th>Voorwerp staat</th><th>Beeld</th><th>Voorbeeld</th></tr></thead>
+<tbody>
+<tr data-z="0"><td>verder dan 2F</td><td>verkleind, omgekeerd, reëel</td><td>fototoestel, oog</td></tr>
+<tr data-z="1"><td>precies op 2F</td><td>even groot, omgekeerd, reëel</td><td></td></tr>
+<tr data-z="2"><td>tussen F en 2F</td><td>vergroot, omgekeerd, reëel</td><td>beamer</td></tr>
+<tr data-z="3"><td>precies in F</td><td>geen beeld</td><td></td></tr>
+<tr data-z="4"><td>tussen F en de lens</td><td>vergroot, rechtop, virtueel</td><td>loep</td></tr>
+<tr data-z="5"><td>holle lens, overal</td><td>verkleind, rechtop, virtueel</td><td>bril bij bijziendheid</td></tr>
+</tbody>
+</table>
+<p style="margin-top:14px"><b>Reëel</b> betekent: de stralen komen echt samen, dus je kunt het beeld op een scherm opvangen. <b>Virtueel</b> betekent: de stralen lijken alleen ergens vandaan te komen. Je ziet het beeld als je door de lens kijkt.</p>
+<a class="next" href="#formule">Volgende: de lenzenformule</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="les band" data-v="formule" hidden>
+<style>
+.inp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:600px){.inp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.inp label{display:flex;flex-direction:column;font-size:14px;color:var(--mut)}
+.inp input{font-size:18px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:4px;width:100%;font-variant-numeric:tabular-nums}
+.inp input:disabled{background:var(--hl);font-weight:700;border-color:transparent;opacity:1;-webkit-text-fill-color:var(--ink)}
+.steps p{margin:0 0 6px;font-variant-numeric:tabular-nums}
+.steps .res{font-size:clamp(24px,3vw,32px);font-weight:700;margin:8px 0 10px}
+.steps .err{color:var(--bad);font-weight:500}
+.big{display:flex;align-items:center;gap:12px;font-size:clamp(26px,3.2vw,36px);font-weight:700;margin:6px 0 14px;flex-wrap:wrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05}
+.fr i{font-style:normal;padding:0 6px}
+.fr i:first-child{border-bottom:3px solid currentColor}
+.legend{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0 0 16px}
+.legend b{color:var(--acc)}
+</style>
+<div class="wrap">
+<h2>De lenzenformule</h2>
+<div class="lg">
+<div class="pic">
+<div class="fig short"><svg id="f5" role="img" aria-label="Tekening bij de berekening met voorwerpsafstand en beeldafstand"></svg></div>
+<div class="ctl"><div class="seg" id="s5u"><button type="button" data-u="b" aria-pressed="true">Zoek b</button><button type="button" data-u="v" aria-pressed="false">Zoek v</button><button type="button" data-u="f" aria-pressed="false">Zoek f</button></div></div>
+<div class="inp">
+<label for="cf">f (cm)<input id="cf" type="text" inputmode="decimal" autocomplete="off" value="10"></label>
+<label for="cv">v (cm)<input id="cv" type="text" inputmode="decimal" autocomplete="off" value="15"></label>
+<label for="cb">b (cm)<input id="cb" type="text" inputmode="decimal" autocomplete="off" value="30"></label>
+<label for="cV">V (cm), mag leeg<input id="cV" type="text" inputmode="decimal" autocomplete="off" value="2"></label>
+</div>
+<div class="steps" id="c5" aria-live="polite"></div>
+</div>
+<div class="txt">
+<p>Met de constructie vind je het beeld door te tekenen. Met de lenzenformule reken je het uit.</p>
+<div class="big"><span class="fr"><i>1</i><i>f</i></span>=<span class="fr"><i>1</i><i>v</i></span>+<span class="fr"><i>1</i><i>b</i></span></div>
+<div class="legend"><b>f</b><span>brandpuntsafstand</span><b>v</b><span>voorwerpsafstand: van voorwerp tot lens</span><b>b</b><span>beeldafstand: van lens tot beeld</span></div>
+<p>De <b>vergroting</b> N vertelt hoeveel keer zo groot het beeld is: <span class="k">N = b/v = B/V</span>, met B de beeldgrootte en V de voorwerpsgrootte.</p>
+<div class="card"><h3>Voorbeeld</h3><p>Een bolle lens heeft f = 10 cm. Het voorwerp staat op v = 15 cm.<br>1/b = 1/10 − 1/15 = 0,1000 − 0,0667 = 0,0333<br>b = 1 / 0,0333 = 30 cm<br>N = 30 / 15 = 2: het beeld is twee keer zo groot.</p></div>
+<h3>Let op</h3>
+<p>Gebruik voor f, v en b dezelfde eenheid. Komt b negatief uit, dan is het beeld virtueel: het ligt aan dezelfde kant als het voorwerp. Bij een holle lens vul je f negatief in.</p>
+<p>Op de rekenmachine gebruik je de knop x⁻¹ (of 1/x): typ 10 x⁻¹ − 15 x⁻¹ = en daarna nog een keer x⁻¹.</p>
+<a class="next" href="#oog">Volgende: je oog en een bril</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="les band" data-v="oog" hidden>
+<style>
+.eye{fill:color-mix(in srgb,var(--glass) 12%,var(--paper));stroke:var(--mut);stroke-width:2}
+.iris{stroke:var(--r3);stroke-width:5;stroke-linecap:round}
+.ret{fill:none;stroke:var(--r2);stroke-width:5;stroke-linecap:round}
+.ld{stroke:var(--mut);stroke-width:1}
+.stat{display:inline-block;font-weight:700;padding:0 10px;border-radius:999px;margin-right:6px;color:var(--bg)}
+.stat.ok{background:var(--ok)}.stat.no{background:var(--bad)}
+</style>
+<div class="wrap">
+<h2>Je oog en een bril</h2>
+<div class="lg">
+<div class="pic">
+<div class="fig"><svg id="f6" role="img" aria-label="Doorsnede van een oog met lichtstralen en eventueel een bril"></svg></div>
+<div class="ctl">
+<div class="seg" id="s6m"><button type="button" data-m="n" aria-pressed="true">Normaal</button><button type="button" data-m="b" aria-pressed="false">Bijziend</button><button type="button" data-m="v" aria-pressed="false">Verziend</button></div>
+<label class="chk"><input type="checkbox" id="br6" disabled> Bril op</label>
+</div>
+<p class="out" id="o6" aria-live="polite"></p>
+</div>
+<div class="txt">
+<p>Je oog werkt als een fototoestel. Het hoornvlies en de ooglens vormen samen een sterke bolle lens. Achter in je oog zit het <b>netvlies</b>: het scherm waarop het beeld valt.</p>
+<p>Het beeld op je netvlies is verkleind, omgekeerd en reëel. Je hersenen draaien het weer om.</p>
+<div class="card"><h3>Accommoderen</h3><p>Kijk je naar iets dichtbij, dan maken kleine spiertjes je ooglens boller. De lens wordt sterker en het beeld blijft scherp op het netvlies.</p></div>
+<div class="card"><h3>Bijziend</h3><p>Ver weg zie je wazig. Het oog breekt het licht te sterk, of de oogbal is te lang. De stralen komen vóór het netvlies samen. Een <b>hol</b> brillenglas (negatieve sterkte) spreidt het licht eerst een beetje.</p></div>
+<div class="card"><h3>Verziend</h3><p>Het oog breekt het licht te zwak, of de oogbal is te kort. De stralen zouden pas achter het netvlies samenkomen. Een <b>bol</b> brillenglas (positieve sterkte) bundelt het licht alvast een beetje.</p></div>
+<a class="next" href="#oefenen">Volgende: oefenen</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="les band" data-v="oefenen" hidden>
+<style>
+.quiz{max-width:780px;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,34px);background:var(--bg)}
+.intro{color:var(--mut);margin:-8px 0 18px;max-width:62ch}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc)}
+.qh{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin:12px 0 8px}
+.qq{font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.3;margin:0 0 18px;letter-spacing:-.01em}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 16px;min-height:50px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.yes{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.num{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.num input{width:9em;font-size:20px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.num span{font-weight:500}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px}
+.fb.good{background:color-mix(in srgb,var(--ok) 13%,var(--bg))}
+.fb.wrong{background:color-mix(in srgb,var(--bad) 11%,var(--bg))}
+.fb .btn{display:block;margin-top:12px}
+.end .score{font-size:clamp(48px,8vw,76px);font-weight:700;line-height:1;margin:0 0 8px}
+.end ul{padding-left:20px}
+.warn{color:var(--bad);font-size:14px;margin:8px 0 0}
+</style>
+<div class="wrap">
+<h2>Oefenen</h2>
+<p class="intro">Tien vragen, elke ronde anders. Bij rekenvragen mag je een komma of een punt gebruiken.</p>
+<div class="quiz" id="quiz" aria-live="polite"></div>
+</div>
+</section>
+
+</main>
+
+<footer class="band" style="padding-top:0">
+<div class="wrap"><p style="color:var(--mut);font-size:14px;margin:0;border-top:1px solid var(--line);padding-top:16px">Afstanden in cm, sterkte in dioptrie. De lenzen zijn getekend als dunne lenzen: de knik in de straal gebeurt in het midden van de lens, net als in je natuurkundeboek.</p></div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const r1 = x => x.toFixed(1);
+const nf = (x, d = 1) => Number.isFinite(x) ? (Math.abs(x) < 1e-9 ? 0 : x).toLocaleString('nl-NL', {maximumFractionDigits: d}) : '∞';
+
+/* ---------- drawing helpers ---------- */
+function frame(s, x0, x1, y0, y1, oyF) {
+  const W = s.clientWidth, H = s.clientHeight;
+  const sc = y0 === undefined ? W / (x1 - x0) : Math.min(W / (x1 - x0), H / (y1 - y0));
+  const cx = (x0 + x1) / 2, cy = y0 === undefined ? 0 : (y0 + y1) / 2;
+  const oy = oyF === undefined ? H / 2 + cy * sc : H * oyF;
+  return {W, H, sc, X: x => W / 2 + (x - cx) * sc, Y: y => oy - y * sc};
+}
+const pts = (T, p) => p.map(q => r1(T.X(q[0])) + ',' + r1(T.Y(q[1]))).join(' ');
+const pl = (T, p, c) => `<polyline class="${c}" points="${pts(T, p)}"/>`;
+const ln = (T, a, b, c) => `<line class="${c}" x1="${r1(T.X(a[0]))}" y1="${r1(T.Y(a[1]))}" x2="${r1(T.X(b[0]))}" y2="${r1(T.Y(b[1]))}"/>`;
+const tx = (x, y, t, c = '', an = 'middle') => `<text x="${r1(x)}" y="${r1(y)}" text-anchor="${an}" class="${c}">${t}</text>`;
+const txc = (T, x, y, t, c = '') => tx(Math.min(Math.max(x, 38), T.W - 38), y, t, c);
+function ah(T, a, b, c, t = .5) {
+  const ax = T.X(a[0]), ay = T.Y(a[1]), bx = T.X(b[0]), by = T.Y(b[1]);
+  const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy);
+  if (L < 40) return '';
+  const ux = dx / L, uy = dy / L, d = Math.min(L * t, 110), x = ax + ux * d, y = ay + uy * d, s = 6.5, w = 4.5;
+  return `<polygon class="${c}" points="${r1(x + ux * s)},${r1(y + uy * s)} ${r1(x - ux * s - uy * w)},${r1(y - uy * s + ux * w)} ${r1(x - ux * s + uy * w)},${r1(y - uy * s - ux * w)}"/>`;
+}
+function ray(T, p, k) {
+  let g = pl(T, p, 'r' + k);
+  for (let i = 0; i < p.length - 1; i++) g += ah(T, p[i], p[i + 1], 'a' + k);
+  return g;
+}
+const axis = T => `<line class="ax" x1="0" y1="${r1(T.Y(0))}" x2="${T.W}" y2="${r1(T.Y(0))}"/>`;
+function lens(T, f, hh, x0 = 0, kk = null) {
+  const X = T.X(x0), c = T.Y(0), t = c - hh, b = c + hh, k = kk ?? Math.min(1, 5 / Math.abs(f));
+  let d;
+  if (f > 0) { const w = 5 + 20 * k; d = `M${r1(X)},${r1(t)} Q${r1(X + 2 * w)},${r1(c)} ${r1(X)},${r1(b)} Q${r1(X - 2 * w)},${r1(c)} ${r1(X)},${r1(t)}Z`; }
+  else { const a = 6 + 15 * k; d = `M${r1(X - a)},${r1(t)} L${r1(X + a)},${r1(t)} Q${r1(X + 4 - a)},${r1(c)} ${r1(X + a)},${r1(b)} L${r1(X - a)},${r1(b)} Q${r1(X - 4 + a)},${r1(c)} ${r1(X - a)},${r1(t)}Z`; }
+  return (kk === null ? `<line class="lp" x1="${r1(X)}" y1="0" x2="${r1(X)}" y2="${T.H}"/>` : '') + `<path class="lens" d="${d}"/>`;
+}
+const fp = (T, x, lab) => `<circle class="pt" cx="${r1(T.X(x))}" cy="${r1(T.Y(0))}" r="3.5"/>` + tx(T.X(x), T.Y(0) + 22, lab);
+function arrow(T, x, h, c, dash) {
+  const X = T.X(x), y0 = T.Y(0), y1 = T.Y(h), dir = h >= 0 ? 1 : -1, s = 9;
+  return `<line class="${c}${dash ? ' dash' : ''}" x1="${r1(X)}" y1="${r1(y0)}" x2="${r1(X)}" y2="${r1(y1 + dir * s)}"/><polygon class="${c}h" points="${r1(X)},${r1(y1)} ${r1(X - 6)},${r1(y1 + dir * (s + 4))} ${r1(X + 6)},${r1(y1 + dir * (s + 4))}"/>`;
+}
+function dim(T, x1, x2, y, lab, up) {
+  const a = T.X(x1), b = T.X(x2);
+  return `<line class="dim" x1="${r1(a)}" y1="${r1(y)}" x2="${r1(b)}" y2="${r1(y)}"/><line class="dim" x1="${r1(a)}" y1="${r1(y - 5)}" x2="${r1(a)}" y2="${r1(y + 5)}"/><line class="dim" x1="${r1(b)}" y1="${r1(y - 5)}" x2="${r1(b)}" y2="${r1(y + 5)}"/>` + txc(T, (a + b) / 2, up ? y - 8 : y + 19, lab);
+}
+/* thin lens: a ray hitting the lens at height y leaves with slope m - y/f */
+function cons(v, h, f) {
+  const fin = Math.abs(v - f) > .12;
+  return [0, -h / v, fin ? -h / (v - f) : null].map(m => {
+    if (m === null) return null;
+    const y = h + m * v;
+    return {y, mo: m - y / f};
+  });
+}
+function consDraw(T, v, h, f, R, upto) {
+  const C = cons(v, h, f), fin = Math.abs(v - f) > .12, b = fin ? f * v / (v - f) : Infinity, virt = fin && b < 0;
+  let g = '';
+  C.forEach((c, i) => {
+    if (i >= upto || !c) return;
+    const k = i + 1, A = [-v, h], L = [0, c.y], E = [R, c.y + c.mo * R];
+    if (i === 2 && f > 0 && v < f) g += ln(T, [-f, 0], A, 'r3 vx');
+    if (i === 2 && f < 0) g += ln(T, L, [-f, 0], 'r3 vx');
+    if (virt) { const xb = (i === 0 && f < 0) ? Math.min(b, f) : b; g += ln(T, L, [xb, c.y + c.mo * xb], 'r' + k + ' vx'); }
+    g += ray(T, [A, L, E], k);
+  });
+  return {g, b, fin, virt, yi: fin ? -h * b / v : 0};
+}
+function seg(id, fn) {
+  const el = $(id);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    fn(b.dataset);
+  });
+}
+const setSeg = (id, key, val) => $$(id + ' button').forEach(x => x.setAttribute('aria-pressed', x.dataset[key] === String(val)));
+
+/* ---------- les 1: bundel ---------- */
+const S1 = {t: 1, f: 10, lamp: false};
+function d1() {
+  const s = $('#f1'); if (!s.clientWidth) return;
+  const R = s.clientWidth < 520 ? 28 : 36, T = frame(s, -R, R), f = S1.t * S1.f, hh = T.H * .42;
+  const yM = Math.min(hh / T.sc * .78, 9), lamp = S1.lamp && f > 0;
+  let g = axis(T) + lens(T, f, hh);
+  for (let i = 0; i < 7; i++) {
+    const y = -yM + yM * i / 3;
+    if (lamp) g += ray(T, [[-f, 0], [0, y], [R, y]], 1);
+    else {
+      if (f < 0) g += ln(T, [0, y], [f, 0], 'r1 vx');
+      g += ray(T, [[-R, y], [0, y], [R, y - y / f * R]], 1);
+    }
+  }
+  if (lamp) g += `<circle class="bulb" cx="${r1(T.X(-f))}" cy="${r1(T.Y(0))}" r="8"/>`;
+  g += fp(T, f, 'F') + fp(T, -f, 'F');
+  s.innerHTML = g;
+  $('#o1').innerHTML = lamp
+    ? 'Licht uit het brandpunt gaat na de lens als <b>evenwijdige bundel</b> verder. Dat is precies de omgekeerde weg van een evenwijdige bundel die in F samenkomt.'
+    : f > 0 ? `<b>f = ${nf(f)} cm.</b> De stralen komen samen in het brandpunt F, ${nf(f)} cm achter de lens.`
+    : `<b>f = −${nf(-f)} cm.</b> De stralen gaan uit elkaar. De stippellijnen laten zien dat ze uit F lijken te komen, ${nf(-f)} cm vóór de lens.`;
+}
+seg('#s1t', d => { S1.t = +d.t; $('#l1').disabled = S1.t < 0; d1(); });
+$('#b1').addEventListener('input', e => { S1.f = 25 - e.target.value; d1(); });
+$('#l1').addEventListener('change', e => { S1.lamp = e.target.checked; d1(); });
+
+/* ---------- les 2: brandpunt en sterkte ---------- */
+const S2 = {t: 1, S: 8};
+function d2() {
+  const s = $('#f2'); if (!s.clientWidth) return;
+  const R = s.clientWidth < 520 ? 30 : 38, T = frame(s, -R, R), Sg = S2.t * S2.S, f = 100 / Sg, hh = T.H * .38;
+  const yM = Math.min(hh / T.sc * .7, 7);
+  let g = axis(T) + lens(T, f, hh) + tx(T.W - 10, T.Y(0) - 10, 'hoofdas', 'sm', 'end');
+  for (let i = 0; i < 5; i++) {
+    const y = -yM + yM * i / 2;
+    if (f < 0) g += ln(T, [0, y], [f, 0], 'r1 vx');
+    g += ray(T, [[-R, y], [0, y], [R, y - y / f * R]], 1);
+  }
+  g += fp(T, f, 'F') + fp(T, -f, 'F') + tx(T.X(0) - 10, T.Y(0) + 22, 'O', '', 'end');
+  g += dim(T, 0, f, T.Y(0) + 48, 'f = ' + nf(f) + ' cm');
+  s.innerHTML = g;
+  $('#S2o').textContent = nf(Sg) + ' dpt';
+  $('#o2').innerHTML = `S = ${nf(Sg)} dpt, dus f = 1/S = 1/${nf(Sg)} = ${nf(f / 100, 3)} m = <b>${nf(f, 1)} cm</b>` + (f < 0 ? '. Negatief: een holle lens.' : '.');
+}
+seg('#s2t', d => { S2.t = +d.t; d2(); });
+$('#S2').addEventListener('input', e => { S2.S = +e.target.value; d2(); });
+
+/* ---------- les 3: constructie stap voor stap ---------- */
+const S3 = {t: 1, st: 0};
+const T3 = {
+  '1': [
+    ['Voorwerp en lens', 'Van elk punt van een voorwerp gaat licht alle kanten op. Om te vinden waar het beeld komt, teken je vanuit de punt van de pijl een paar handige stralen: de <b>constructiestralen</b>.'],
+    ['Straal 1', '<span class="chip c1">straal 1</span> loopt evenwijdig aan de hoofdas. Na de lens gaat hij door het brandpunt F <b>achter</b> de lens.'],
+    ['Straal 2', '<span class="chip c2">straal 2</span> gaat door het optisch midden van de lens. Die gaat gewoon rechtdoor.'],
+    ['Straal 3', '<span class="chip c3">straal 3</span> gaat door het brandpunt F <b>vóór</b> de lens. Na de lens loopt hij evenwijdig aan de hoofdas.'],
+    ['Het beeld', 'De stralen snijden elkaar in één punt: daar komt de punt van het beeld. Teken het beeld vanaf de hoofdas tot dat snijpunt. Twee stralen zijn genoeg, de derde is een controle. Dit beeld is <b>omgekeerd, verkleind en reëel</b>: je kunt het opvangen op een scherm.']
+  ],
+  '-1': [
+    ['Voorwerp en lens', 'Ook bij een holle lens teken je vanuit de punt van de pijl de constructiestralen. Ze buigen alleen de andere kant op: van de hoofdas af.'],
+    ['Straal 1', '<span class="chip c1">straal 1</span> loopt evenwijdig aan de hoofdas. Na de lens buigt hij van de as af, alsof hij uit het brandpunt F vóór de lens komt. Verleng hem terug met een stippellijn.'],
+    ['Straal 2', '<span class="chip c2">straal 2</span> gaat door het optisch midden en gaat rechtdoor. Ook die verleng je terug.'],
+    ['Straal 3', '<span class="chip c3">straal 3</span> is gericht op het brandpunt F achter de lens. Na de lens loopt hij evenwijdig aan de hoofdas. Verleng ook hem terug.'],
+    ['Het beeld', 'De stralen zelf komen nergens samen, maar de stippellijnen wel. Daar ligt het beeld: <b>rechtop, verkleind en virtueel</b>. Je ziet het als je door de lens kijkt, maar op een scherm verschijnt niets.']
+  ]
+};
+function d3() {
+  const s = $('#f3'); if (!s.clientWidth) return;
+  const R = s.clientWidth < 520 ? 29 : 33, T = frame(s, -R, R), f = 9 * S3.t, v = 24, h = 6;
+  const c = consDraw(T, v, h, f, R, S3.st);
+  let g = axis(T) + lens(T, f, T.H * .44) + fp(T, f, 'F') + fp(T, -f, 'F') + c.g + arrow(T, -v, h, 'ob') + txc(T, T.X(-v), T.Y(h) - 18, 'voorwerp');
+  if (S3.st >= 4) g += arrow(T, c.b, c.yi, 'im', c.virt) + `<circle class="hit" cx="${r1(T.X(c.b))}" cy="${r1(T.Y(c.yi))}" r="4.5"/>` + txc(T, T.X(c.b), c.yi < 0 ? T.Y(c.yi) + 26 : T.Y(c.yi) - 18, 'beeld');
+  s.innerHTML = g;
+  const [tt, txt] = T3[String(S3.t)][S3.st];
+  $('#t3').innerHTML = `<p class="qn">Stap ${S3.st + 1} van 5</p><h3>${tt}</h3><p>${txt}</p>`;
+  $('#p3').disabled = S3.st === 0;
+  $('#n3').disabled = S3.st === 4;
+  $('#dots3').innerHTML = [0, 1, 2, 3, 4].map(i => `<button type="button" class="dot${i === S3.st ? ' on' : ''}" data-s="${i}" aria-label="Stap ${i + 1}"></button>`).join('');
+}
+seg('#s3t', d => { S3.t = +d.t; d3(); });
+$('#p3').addEventListener('click', () => { S3.st = Math.max(0, S3.st - 1); d3(); });
+$('#n3').addEventListener('click', () => { S3.st = Math.min(4, S3.st + 1); d3(); });
+$('#dots3').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { S3.st = +b.dataset.s; d3(); } });
+
+/* ---------- les 4: lab ---------- */
+const S4 = {t: 1, f: 10, v: 26, h: 7, fan: false};
+let R4 = 40;
+const OY4 = .46;
+const APP = [
+  'Zo werken een fototoestel en je oog: een groot ding wordt klein afgebeeld.',
+  'Het beeld is precies even groot als het voorwerp: v en b zijn allebei 2f.',
+  'Zo werkt een beamer: een klein schermpje wordt groot op de muur geprojecteerd. Het schermpje staat er ondersteboven in.',
+  'De stralen lopen na de lens evenwijdig en komen nergens samen. Er ontstaat geen beeld.',
+  'Zo werkt een loep. Je ziet het vergrote beeld als je door de lens kijkt.',
+  'Een holle lens geeft altijd zo’n beeld, waar het voorwerp ook staat.'
+];
+function d4() {
+  const s = $('#f4'); if (!s.clientWidth) return;
+  R4 = s.clientWidth < 520 ? 30 : 40;
+  const R = R4;
+  $('#v4').max = R - 2;
+  S4.v = Math.min(S4.v, R - 2);
+  const T = frame(s, -R, R, undefined, undefined, OY4), f = S4.t * S4.f, v = S4.v, h = S4.h, hh = T.H * .42;
+  const c = consDraw(T, v, h, f, R, 3);
+  let z;
+  if (f < 0) z = 5; else if (!c.fin) z = 3; else if (Math.abs(v - 2 * f) < .3) z = 1; else if (v > 2 * f) z = 0; else if (v > f) z = 2; else z = 4;
+  let g = '';
+  if (f > 0) {
+    const y = T.H - 32, act = {0: 0, 2: 1, 4: 2}[z];
+    [[-R, -2 * f, 'z1', 'fototoestel'], [-2 * f, -f, 'z2', 'beamer'], [-f, 0, 'z3', 'loep']].forEach(([a, b, cl, l], i) => {
+      a = Math.max(a, -R); if (b <= a) return;
+      const xa = T.X(a), xb = T.X(b);
+      g += `<rect class="${cl}${act === i ? ' on' : ''}" x="${r1(xa + 1)}" y="${y}" width="${r1(xb - xa - 2)}" height="26" rx="6"/>`;
+      if (xb - xa > l.length * 8 + 14) g += tx((xa + xb) / 2, y + 18, l, 'zl');
+    });
+  }
+  g += axis(T) + lens(T, f, hh);
+  [[f, 'F'], [-f, 'F'], [2 * f, '2F'], [-2 * f, '2F']].forEach(([x, l]) => { if (Math.abs(x) < R - 1) g += fp(T, x, l); });
+  if (S4.fan) {
+    const ap = hh / T.sc * .92;
+    for (let i = 0; i <= 10; i++) { const y = -ap + 2 * ap * i / 10, m = (y - h) / v, mo = m - y / f; g += pl(T, [[-v, h], [0, y], [R, y + mo * R]], 'rf'); }
+  }
+  g += c.g;
+  if (c.fin) {
+    g += arrow(T, c.b, c.yi, 'im', c.virt);
+    if (Math.abs(c.b) < R) g += txc(T, T.X(c.b), c.yi < 0 ? T.Y(c.yi) + 26 : T.Y(c.yi) - 18, c.virt ? 'virtueel beeld' : 'beeld');
+  }
+  const X = T.X(-v), Yt = T.Y(h), Y0 = T.Y(0);
+  g += arrow(T, -v, h, 'ob') + txc(T, X, Yt - 20, 'voorwerp');
+  g += `<rect class="grab" data-drag="obj" x="${r1(X - 20)}" y="${r1(Yt)}" width="40" height="${r1(Y0 - Yt + 12)}"/><circle class="knob" cx="${r1(X)}" cy="${r1(Yt)}" r="10"/><circle class="grab" data-drag="tip" cx="${r1(X)}" cy="${r1(Yt)}" r="24"/>`;
+  s.innerHTML = g;
+
+  const N = c.fin ? Math.abs(c.b) / v : Infinity;
+  const props = z === 3 ? ['geen beeld'] : [c.virt ? 'virtueel' : 'reëel', c.yi < 0 ? 'omgekeerd' : 'rechtop', Math.abs(N - 1) < .02 ? 'even groot' : N > 1 ? 'vergroot' : 'verkleind'];
+  const off = c.fin && Math.abs(c.b) >= R ? ' Het beeld ligt zo ver weg dat het buiten de tekening valt.' : '';
+  $('#o4').innerHTML = `<div class="nums"><div><span>voorwerp v</span><b>${nf(v)} cm</b></div><div><span>beeld b</span><b>${c.fin ? nf(c.b) + ' cm' : '∞'}</b></div><div><span>vergroting N</span><b>${c.fin ? nf(N, 2) + '×' : '–'}</b></div></div>`
+    + `<div class="chips">${props.map(p => `<span>${p}</span>`).join('')}</div><p>${APP[z]}${off}</p>`
+    + (c.fin ? `<p class="frm">Controle met de formule: 1/v + 1/b = ${nf(1 / v, 4)} + ${nf(1 / c.b, 4)} = ${nf(1 / v + 1 / c.b, 4)} = 1/f, met f = ${nf(f)} cm.</p>` : '');
+  $$('#t4 tr[data-z]').forEach(r => r.classList.toggle('on', +r.dataset.z === z));
+  $('#v4').value = S4.v; $('#v4o').textContent = nf(S4.v) + ' cm';
+  $('#fr4').value = S4.f; $('#fr4o').textContent = (S4.t < 0 ? '−' : '') + nf(S4.f) + ' cm';
+}
+seg('#s4t', d => { S4.t = +d.t; d4(); });
+$('#fan4').addEventListener('change', e => { S4.fan = e.target.checked; d4(); });
+$('#v4').addEventListener('input', e => { S4.v = +e.target.value; d4(); });
+$('#fr4').addEventListener('input', e => { S4.f = +e.target.value; d4(); });
+$('#pre4').addEventListener('click', e => {
+  const b = e.target.closest('[data-p]'); if (!b) return;
+  const m = {foto: 3, gelijk: 2, beamer: 1.5, f: 1, loep: .6}[b.dataset.p];
+  S4.t = 1; setSeg('#s4t', 't', 1);
+  if (m * S4.f > R4 - 2) S4.f = Math.floor((R4 - 2) / m);
+  S4.v = Math.round(m * S4.f * 2) / 2;
+  d4();
+});
+{
+  const s = $('#f4'); let drag = null;
+  const move = e => {
+    const r = s.getBoundingClientRect(), T = frame(s, -R4, R4, undefined, undefined, OY4);
+    const x = (e.clientX - r.left - T.W / 2) / T.sc, y = (T.H * OY4 - (e.clientY - r.top)) / T.sc;
+    let v = Math.max(1, Math.min(R4 - 2, -x));
+    if (S4.t > 0) { if (Math.abs(v - S4.f) < .5) v = S4.f; else if (Math.abs(v - 2 * S4.f) < .5) v = 2 * S4.f; }
+    S4.v = Math.round(v * 10) / 10;
+    if (drag.tip) S4.h = Math.max(1, Math.min(12, Math.round(y * 10) / 10));
+    d4();
+  };
+  s.addEventListener('pointerdown', e => {
+    const t = e.target.closest('[data-drag]'); if (!t) return;
+    drag = {tip: t.dataset.drag === 'tip'};
+    try { s.setPointerCapture(e.pointerId); } catch (_) {}
+    e.preventDefault(); move(e);
+  });
+  s.addEventListener('pointermove', e => { if (drag) move(e); });
+  const end = () => { drag = null; };
+  s.addEventListener('pointerup', end); s.addEventListener('pointercancel', end);
+}
+
+/* ---------- les 5: lenzenformule ---------- */
+const C5 = {u: 'b', f: 10, v: 15, b: 30, ok: true};
+const num = id => { const t = $(id).value.trim().replace(',', '.'); return t === '' ? NaN : +t; };
+function calc() {
+  ['f', 'v', 'b'].forEach(k => $('#c' + k).disabled = k === C5.u);
+  let f = num('#cf'), v = num('#cv'), b = num('#cb');
+  const V = num('#cV'), q = x => nf(x, 4), st = [];
+  let err = '', res = '';
+  if (C5.u === 'b') {
+    if (!f || !v) err = 'Vul f en v in (niet 0).';
+    else if (v < 0) err = 'v moet positief zijn.';
+    else {
+      const i = 1 / f - 1 / v;
+      st.push('1/b = 1/f − 1/v', `1/b = 1/${nf(f)} − 1/${nf(v)} = ${q(1 / f)} − ${q(1 / v)} = ${q(i)}`);
+      if (Math.abs(i) < 1e-9) err = 'v is gelijk aan f. De stralen lopen na de lens evenwijdig: er is geen beeld.';
+      else { b = 1 / i; res = `b = ${nf(b, 1)} cm`; st.push(`b = 1 / ${q(i)} = ${nf(b, 1)} cm`); }
+    }
+  } else if (C5.u === 'v') {
+    if (!f || !b) err = 'Vul f en b in (niet 0).';
+    else {
+      const i = 1 / f - 1 / b;
+      st.push('1/v = 1/f − 1/b', `1/v = 1/${nf(f)} − 1/${nf(b)} = ${q(1 / f)} − ${q(1 / b)} = ${q(i)}`);
+      if (Math.abs(i) < 1e-9) err = 'b is gelijk aan f: dan zou het voorwerp oneindig ver weg staan.';
+      else { v = 1 / i; res = `v = ${nf(v, 1)} cm`; st.push(`v = 1 / ${q(i)} = ${nf(v, 1)} cm`); if (v < 0) err = 'v komt negatief uit. Dat kan niet bij een gewoon voorwerp: controleer je getallen.'; }
+    }
+  } else {
+    if (!v || !b) err = 'Vul v en b in (niet 0).';
+    else if (v < 0) err = 'v moet positief zijn.';
+    else {
+      const i = 1 / v + 1 / b;
+      st.push('1/f = 1/v + 1/b', `1/f = 1/${nf(v)} + 1/${nf(b)} = ${q(1 / v)} + ${q(1 / b)} = ${q(i)}`);
+      if (Math.abs(i) < 1e-9) err = 'Met deze getallen bestaat geen lens.';
+      else { f = 1 / i; res = `f = ${nf(f, 1)} cm`; st.push(`f = 1 / ${q(i)} = ${nf(f, 1)} cm`, `Sterkte: S = 1/f = 1/${nf(f / 100, 3)} m = ${nf(100 / f, 1)} dpt`); }
+    }
+  }
+  C5.ok = !err && v > 0 && Number.isFinite(f) && Number.isFinite(b);
+  if (!err) {
+    const val = {f, v, b}[C5.u];
+    $('#c' + C5.u).value = nf(val, 2);
+    const N = Math.abs(b) / v;
+    st.push(`N = b / v = ${nf(Math.abs(b), 1)} / ${nf(v)} = ${nf(N, 2)}`);
+    if (Number.isFinite(V) && V > 0) st.push(`B = N × V = ${nf(N, 2)} × ${nf(V)} = ${nf(N * V, 2)} cm`);
+    st.push(b > 0 ? `Het beeld is reëel, omgekeerd en ${Math.abs(N - 1) < .005 ? 'even groot' : N > 1 ? 'vergroot' : 'verkleind'}.` : 'b is negatief: het beeld is virtueel en rechtop.');
+    Object.assign(C5, {f, v, b});
+  } else $('#c' + C5.u).value = '';
+  $('#c5').innerHTML = (res ? `<p class="res">${res}</p>` : '') + st.map(x => `<p>${x}</p>`).join('') + (err ? `<p class="err">${err}</p>` : '');
+  d5();
+}
+function d5() {
+  const s = $('#f5'); if (!s.clientWidth) return;
+  const {f, v, b} = C5;
+  if (!C5.ok) { s.innerHTML = tx(s.clientWidth / 2, s.clientHeight / 2, 'Vul geldige getallen in voor een tekening.', 'sm'); return; }
+  const m = Math.max(v, Math.abs(f)), R = Math.min(Math.max(v, Math.abs(b), Math.abs(f)) * 1.2, 4 * m) + 1;
+  const T = frame(s, -R, R), h = R * .12, c = consDraw(T, v, h, f, R, 2), Y0 = T.Y(0);
+  let g = axis(T) + lens(T, f, T.H * .44) + fp(T, f, 'F') + fp(T, -f, 'F') + c.g + arrow(T, -v, h, 'ob');
+  if (c.fin) g += arrow(T, c.b, c.yi, 'im', c.virt);
+  g += dim(T, -v, 0, Y0 + 42, 'v = ' + nf(v) + ' cm');
+  if (c.fin && Math.abs(c.b) < R) g += b > 0 ? dim(T, 0, c.b, Y0 - 30, 'b = ' + nf(c.b) + ' cm', true) : dim(T, c.b, 0, Y0 + 76, 'b = ' + nf(c.b) + ' cm');
+  s.innerHTML = g;
+}
+seg('#s5u', d => { C5.u = d.u; calc(); });
+['#cf', '#cv', '#cb', '#cV'].forEach(id => $(id).addEventListener('input', calc));
+
+/* ---------- les 6: oog ---------- */
+const S6 = {m: 'n', bril: false};
+const ST6 = {
+  n: [true, 'De stralen komen precies op het netvlies samen.'],
+  b0: [false, 'De stralen komen al vóór het netvlies samen en lopen daarna weer uit elkaar. Op het netvlies valt een vlek: dingen in de verte zijn wazig.'],
+  b1: [true, 'Het holle brillenglas spreidt de stralen eerst een beetje. Daardoor komen ze verder naar achteren samen, precies op het netvlies.'],
+  v0: [false, 'De stralen zouden pas achter het netvlies samenkomen. Op het netvlies valt een vlek in plaats van een punt.'],
+  v1: [true, 'Het bolle brillenglas bundelt de stralen alvast een beetje, zodat ze eerder samenkomen: precies op het netvlies.']
+};
+function d6() {
+  const s = $('#f6'); if (!s.clientWidth) return;
+  const T = frame(s, -34, 18, -15, 15), sc = T.sc, P = (x, y) => r1(T.X(x)) + ',' + r1(T.Y(y));
+  const fe = {n: 20, b: 16.5, v: 24}[S6.m], fb = {n: 0, b: -80.3, v: 134}[S6.m], br = S6.bril && S6.m !== 'n';
+  const co = [12 * Math.cos(.611), 12 * Math.sin(.611)], rt = [12 * Math.cos(.873), 12 * Math.sin(.873)], Rp = r1(12 * sc);
+  let g = `<circle class="eye" cx="${r1(T.X(0))}" cy="${r1(T.Y(0))}" r="${Rp}"/>`;
+  g += `<path class="eye" d="M${P(-co[0], co[1])} Q${P(-17.2, 0)} ${P(-co[0], -co[1])}"/>`;
+  g += `<path class="ret" d="M${P(rt[0], rt[1])} A${Rp} ${Rp} 0 0 1 ${P(rt[0], -rt[1])}"/>`;
+  g += ln(T, [-8.7, 3.3], [-8.7, 6.4], 'iris') + ln(T, [-8.7, -3.3], [-8.7, -6.4], 'iris');
+  g += `<ellipse class="lens" cx="${r1(T.X(-8))}" cy="${r1(T.Y(0))}" rx="${r1({n: 1.5, b: 1.95, v: 1.1}[S6.m] * sc)}" ry="${r1(3.8 * sc)}"/>`;
+  if (br) g += lens(T, fb, 7 * sc, -22, .6) + txc(T, T.X(-22), T.Y(-7) + 20, 'bril');
+  const Ls = br ? [{x: -22, f: fb}, {x: -8, f: fe}] : [{x: -8, f: fe}];
+  const ys = []; let xf = null, ext = '';
+  [-2.4, -1.2, 0, 1.2, 2.4].forEach(y0 => {
+    let x = -34, y = y0, m = 0; const p = [[x, y]];
+    Ls.forEach(L => { y += m * (L.x - x); x = L.x; p.push([x, y]); m -= y / L.f; });
+    const c0 = y - m * x, A = 1 + m * m, B = 2 * m * c0, C = c0 * c0 - 144;
+    const xr = (-B + Math.sqrt(B * B - 4 * A * C)) / (2 * A), yr = m * xr + c0;
+    p.push([xr, yr]); ys.push(yr); g += ray(T, p, 1);
+    if (y0 !== 0) { xf = x - y / m; if (xf > xr + .05) ext += ln(T, [xr, yr], [xf, 0], 'r1 vx'); }
+  });
+  g += ext;
+  if (xf !== null && xf < 17.5) g += `<circle class="hit" cx="${r1(T.X(xf))}" cy="${r1(T.Y(0))}" r="4"/>`;
+  g += ln(T, [-8, 3.9], [-8, 12.6], 'ld') + tx(T.X(-8), T.Y(13.4), 'ooglens');
+  g += ln(T, [8.94, -8], [10.4, -12.3], 'ld') + tx(T.X(10.6), T.Y(-13.1) + 12, 'netvlies');
+  s.innerHTML = g;
+  const [ok, msg] = ST6[S6.m === 'n' ? 'n' : S6.m + (br ? 1 : 0)];
+  $('#o6').innerHTML = `<span class="stat ${ok ? 'ok' : 'no'}">${ok ? 'scherp' : 'wazig'}</span>${msg}`;
+}
+seg('#s6m', d => { S6.m = d.m; $('#br6').disabled = d.m === 'n'; d6(); });
+$('#br6').addEventListener('change', e => { S6.bril = e.target.checked; d6(); });
+
+/* ---------- les 7: oefenen ---------- */
+const MC = [
+  ['Welke lens is in het midden dikker dan aan de rand?', ['Een bolle lens', 'Een holle lens', 'Allebei', 'Geen van beide'], 'Een bolle lens is in het midden het dikst. Daardoor buigt hij het licht naar elkaar toe.'],
+  ['Een evenwijdige lichtbundel valt op een bolle lens. Waar komen de stralen samen?', ['In het brandpunt achter de lens', 'In het optisch midden', 'In het brandpunt vóór de lens', 'Nergens, ze gaan uit elkaar'], 'Evenwijdige stralen komen na een bolle lens samen in het brandpunt F achter de lens.'],
+  ['Hoe loopt een straal die door het optisch midden van een lens gaat?', ['Rechtdoor', 'Door het brandpunt', 'Evenwijdig aan de hoofdas', 'Hij kaatst terug'], 'Door het optisch midden gaat een straal zonder knik rechtdoor.'],
+  ['Een straal gaat door het brandpunt vóór een bolle lens. Hoe loopt hij na de lens?', ['Evenwijdig aan de hoofdas', 'Door het brandpunt achter de lens', 'Rechtdoor', 'Terug naar het brandpunt'], 'Dat is constructiestraal 3: door F de lens in, evenwijdig aan de hoofdas eruit.'],
+  ['Een voorwerp staat verder dan 2f van een bolle lens. Hoe is het beeld?', ['Verkleind, omgekeerd en reëel', 'Vergroot, omgekeerd en reëel', 'Vergroot, rechtop en virtueel', 'Even groot en rechtop'], 'Verder dan 2F geeft een klein, omgekeerd beeld dat je kunt opvangen. Zo werkt een fototoestel.'],
+  ['Een beamer maakt een groot beeld op de muur. Waar staat het schermpje in de beamer?', ['Tussen f en 2f van de lens', 'Verder dan 2f', 'Precies in het brandpunt', 'Tussen het brandpunt en de lens'], 'Tussen f en 2f ontstaat een vergroot, omgekeerd en reëel beeld. Daarom zit het schermpje er ondersteboven in.'],
+  ['Je kijkt door een loep naar een mier. Waar staat de mier?', ['Tussen het brandpunt en de lens', 'Tussen f en 2f', 'Precies op 2f', 'Verder dan 2f'], 'Binnen de brandpuntsafstand krijg je een vergroot, rechtopstaand en virtueel beeld.'],
+  ['Wat betekent het dat een beeld virtueel is?', ['Je kunt het niet op een scherm opvangen', 'Het beeld staat altijd ondersteboven', 'Het beeld is altijd groter', 'Het beeld bestaat alleen op een foto'], 'Bij een virtueel beeld komen de stralen niet echt samen. Ze lijken alleen ergens vandaan te komen, dus een scherm blijft leeg.'],
+  ['Iemand is bijziend: ver weg ziet hij wazig. Welke bril heeft hij nodig?', ['Een bril met holle glazen', 'Een bril met bolle glazen', 'Een zonnebril', 'Geen bril, een loep'], 'Bij bijziendheid komen de stralen vóór het netvlies samen. Een holle lens spreidt het licht eerst, zodat het beeld verder naar achteren komt.'],
+  ['Een lens heeft een sterkte van −4 dpt. Wat voor lens is dat?', ['Een holle lens met f = −25 cm', 'Een bolle lens met f = 25 cm', 'Een holle lens met f = −4 cm', 'Een bolle lens met f = 4 cm'], 'Een negatieve sterkte hoort bij een holle lens. f = 1/S = 1/−4 = −0,25 m = −25 cm.'],
+  ['Lens A heeft f = 5 cm en lens B heeft f = 20 cm. Welke lens is het sterkst?', ['Lens A', 'Lens B', 'Ze zijn even sterk', 'Dat kun je niet zeggen'], 'Hoe kleiner f, hoe sterker de lens. A heeft S = 1/0,05 = 20 dpt, B heeft S = 1/0,20 = 5 dpt.'],
+  ['Een voorwerp staat precies in het brandpunt van een bolle lens. Wat gebeurt er?', ['Er ontstaat geen beeld', 'Er ontstaat een heel klein beeld', 'Er ontstaat een even groot beeld', 'Er ontstaat een verkleind, virtueel beeld'], 'Vanuit F lopen de stralen na de lens evenwijdig. Ze komen nergens samen, dus er is geen beeld.']
+];
+const TRI = [[10,15,30],[10,30,15],[10,20,20],[12,18,36],[12,20,30],[12,36,18],[15,20,60],[15,30,30],[8,12,24],[6,9,18],[20,30,60],[20,25,100],[6,10,15],[4,12,6],[5,6,30],[9,18,18],[24,40,60],[20,60,30]];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const NUM = [
+  () => { const f = pick([10, 20, 25, 40, 50]); return {q: `Een bolle lens heeft een brandpuntsafstand van ${f} cm. Hoe groot is de sterkte?`, ans: 100 / f, unit: 'dpt', e: `f = ${f} cm = ${nf(f / 100, 2)} m, dus S = 1/f = 1/${nf(f / 100, 2)} = ${nf(100 / f, 2)} dpt.`}; },
+  () => { const S = pick([2, 4, 5, 8, 10]); return {q: `Een lens heeft een sterkte van +${S} dpt. Hoe groot is de brandpuntsafstand?`, ans: 100 / S, unit: 'cm', e: `f = 1/S = 1/${S} = ${nf(1 / S, 3)} m = ${nf(100 / S, 1)} cm.`}; },
+  () => { const [f, v, b] = pick(TRI); return {q: `Een voorwerp staat ${v} cm voor een bolle lens met f = ${f} cm. Op welke afstand achter de lens ontstaat het beeld?`, ans: b, unit: 'cm', e: `1/b = 1/f − 1/v = 1/${f} − 1/${v} = ${nf(1 / f - 1 / v, 4)}, dus b = ${b} cm.`}; },
+  () => { const [f, v, b] = pick(TRI); return {q: `Een bolle lens met f = ${f} cm maakt een scherp beeld op ${b} cm achter de lens. Hoe ver staat het voorwerp van de lens?`, ans: v, unit: 'cm', e: `1/v = 1/f − 1/b = 1/${f} − 1/${b} = ${nf(1 / f - 1 / b, 4)}, dus v = ${v} cm.`}; },
+  () => { const [, v, b] = pick(TRI), V = pick([2, 3, 4, 5]); return {q: `Een voorwerp van ${V} cm hoog staat ${v} cm voor een lens. Het beeld ontstaat ${b} cm achter de lens. Hoe hoog is het beeld?`, ans: V * b / v, unit: 'cm', e: `N = b/v = ${b}/${v} = ${nf(b / v, 2)}, dus B = N × V = ${nf(b / v, 2)} × ${V} = ${nf(V * b / v, 2)} cm.`}; }
+];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const Q = {qs: [], i: 0, ok: 0, done: false, wrong: []};
+function newQuiz() {
+  const mc = shuffle(MC.slice()).slice(0, 6).map(([q, a, e]) => ({q, e, opts: shuffle(a.map((t, i) => ({t, ok: i === 0})))}));
+  const nu = shuffle(NUM.slice()).slice(0, 4).map(g => g());
+  Object.assign(Q, {qs: shuffle([...mc, ...nu]), i: 0, ok: 0, done: false, wrong: []});
+  rq();
+}
+function rq() {
+  const box = $('#quiz'), n = Q.qs.length;
+  if (Q.i >= n) {
+    const msg = Q.ok >= 9 ? 'Top! Jij snapt lenzen.' : Q.ok >= 7 ? 'Goed bezig. Kijk nog even naar de vragen hieronder.' : 'Lees de uitleg nog eens door en probeer het lab. Daarna gaat het vast beter.';
+    box.innerHTML = `<div class="end"><p class="score">${Q.ok} van de ${n}</p><p>${msg}</p>${Q.wrong.length ? `<p><b>Deze gingen fout:</b></p><ul>${Q.wrong.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}<button type="button" class="btn" id="qr">Nieuwe vragen</button></div>`;
+    return;
+  }
+  const q = Q.qs[Q.i];
+  Q.done = false;
+  box.innerHTML = `<div class="prog"><i style="width:${Q.i / n * 100}%"></i></div><div class="qh"><span>Vraag ${Q.i + 1} van ${n}</span><span>${Q.ok} goed</span></div><p class="qq">${q.q}</p>`
+    + (q.opts ? `<div class="opts">${q.opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o.t}</button>`).join('')}</div>`
+      : `<div class="num"><input id="qa" type="text" inputmode="decimal" autocomplete="off" aria-label="Je antwoord"><span>${q.unit}</span><button type="button" class="btn" id="qc">Controleer</button></div><p class="warn" id="qw" hidden>Vul een getal in.</p>`)
+    + `<div class="fb" id="fb" hidden></div>`;
+}
+function answer(ok, txt) {
+  const q = Q.qs[Q.i];
+  Q.done = true;
+  if (ok) Q.ok++; else Q.wrong.push(q.q);
+  const fb = $('#fb');
+  fb.hidden = false; fb.className = 'fb ' + (ok ? 'good' : 'wrong');
+  fb.innerHTML = `<b>${ok ? 'Goed!' : 'Niet goed.'}</b> ${txt}<button type="button" class="btn" id="qn">${Q.i + 1 < Q.qs.length ? 'Volgende vraag' : 'Bekijk je score'}</button>`;
+  $('#qn').focus({preventScroll: true});
+}
+function checkNum() {
+  if (Q.done) return;
+  const q = Q.qs[Q.i], val = parseFloat($('#qa').value.replace(/\s/g, '').replace(',', '.'));
+  if (!Number.isFinite(val)) { $('#qw').hidden = false; return; }
+  $('#qw').hidden = true; $('#qa').disabled = true; $('#qc').disabled = true;
+  const ok = Math.abs(val - q.ans) <= Math.max(Math.abs(q.ans) * .02, .06);
+  answer(ok, (ok ? '' : `Het goede antwoord is ${nf(q.ans, 2)} ${q.unit}. `) + q.e);
+}
+$('#quiz').addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('[data-i]') && !Q.done) {
+    const q = Q.qs[Q.i], b = t.closest('[data-i]'), o = q.opts[+b.dataset.i];
+    $$('#quiz .opt').forEach((x, i) => { x.disabled = true; if (q.opts[i].ok) x.classList.add('yes'); });
+    if (!o.ok) b.classList.add('no');
+    answer(o.ok, (o.ok ? '' : `Het goede antwoord is: ${q.opts.find(x => x.ok).t.toLowerCase()}. `) + q.e);
+  } else if (t.id === 'qc') checkNum();
+  else if (t.id === 'qn') { Q.i++; rq(); }
+  else if (t.id === 'qr') newQuiz();
+});
+$('#quiz').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'qa') checkNum(); });
+
+/* ---------- tabellen op telefoon ---------- */
+$$('.stack').forEach(t => { const hs = [...t.querySelectorAll('thead th')].map(h => h.textContent); t.querySelectorAll('tbody tr').forEach(r => [...r.cells].forEach((c, i) => { c.dataset.l = hs[i]; })); });
+
+/* ---------- navigatie ---------- */
+const views = ['lens', 'brandpunt', 'constructie', 'lab', 'formule', 'oog', 'oefenen'];
+const draws = {lens: d1, brandpunt: d2, constructie: d3, lab: d4, formule: d5, oog: d6};
+const cur = () => views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'lens';
+function route(scroll) {
+  const v = cur();
+  $$('.les').forEach(s => { s.hidden = s.dataset.v !== v; });
+  $$('#tabs a').forEach(a => { const on = a.getAttribute('href') === '#' + v; a.setAttribute('aria-current', on ? 'page' : 'false'); if (on) a.scrollIntoView({block: 'nearest', inline: 'nearest'}); });
+  if (draws[v]) draws[v]();
+  if (v === 'oefenen' && !Q.qs.length) newQuiz();
+  if (scroll && scrollY > $('#main').offsetTop) $('#main').scrollIntoView({block: 'start'});
+}
+addEventListener('hashchange', () => route(true));
+const ro = new ResizeObserver(() => { const v = cur(); if (draws[v]) draws[v](); });
+['#f1', '#f2', '#f3', '#f4', '#f5', '#f6'].forEach(id => ro.observe($(id)));
+calc();
+route(false);
+}
+</script>
+</body>
+</html>

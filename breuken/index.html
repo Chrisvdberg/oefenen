@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Breukensprint</title>
+<meta name="description" content="Snel rekenen met breuken: heel min breuk, min-getallen, gemengde getallen. Gratis, zonder account.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b5fae%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 font-family=%27Arial%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3E%C2%BD%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/lexend-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/lexend-latin-700-normal.woff2) format("woff2")}
+:root{--bg:#fff;--ink:#14202b;--mut:#4a5866;--line:#d3dde7;--paper:#fbfdff;--grid:#e8eff6;--hd:#1b5fae;--acc:#1b5fae;--r1:#d9271c;--r2:#c25f00;--r3:#0a8592;--img:#6b3fd4;--glass:#7eaed6;--hl:#fff2ad;--ok:#137a46;--bad:#c42a20;--ok-bg:#e3f2ea;--bad-bg:#fae6e4;--warn-bg:#fbeedd;--acc-bg:#e8f0f9}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1318);--ink:light-dark(#14202b,#e9eef3);--mut:light-dark(#4a5866,#a3b1be);--line:light-dark(#d3dde7,#2a3642);--paper:light-dark(#fbfdff,#111a22);--grid:light-dark(#e8eff6,#18232d);--hd:light-dark(#1b5fae,#143c69);--acc:light-dark(#1b5fae,#86bbf5);--r1:light-dark(#d9271c,#ff5d4f);--r2:light-dark(#c25f00,#ffb24a);--r3:light-dark(#0a8592,#40cfdb);--img:light-dark(#6b3fd4,#b49cfc);--glass:light-dark(#7eaed6,#5d93c4);--hl:light-dark(#fff2ad,#3a3313);--ok:light-dark(#137a46,#5fd394);--bad:light-dark(#c42a20,#ff7b70)}}
+@supports (color:color-mix(in srgb,red 50%,blue)){:root{--ok-bg:color-mix(in srgb,var(--ok) 14%,var(--bg));--bad-bg:color-mix(in srgb,var(--bad) 12%,var(--bg));--warn-bg:color-mix(in srgb,var(--r2) 14%,var(--bg));--acc-bg:color-mix(in srgb,var(--acc) 10%,var(--bg))}}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--r2);outline-offset:2px}
+/* kopbalk, zelfde als de natuurkunde-app */
+.hd{background:var(--hd);color:#fff;padding:clamp(20px,3vw,34px) 16px clamp(18px,2.6vw,28px)}
+.hd .in{max-width:780px;margin:0 auto}
+.home{display:inline-block;color:#dce8f6;text-decoration:none;font-size:14px;font-weight:500;margin-bottom:8px}
+.home:hover{color:#fff;text-decoration:underline}
+.hd h1{font-size:clamp(30px,4.4vw,44px);font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0}
+.hd p{margin:6px 0 0;color:#dce8f6;max-width:62ch}
+body.playing .hd{padding:12px 16px}
+body.playing .hd h1{font-size:22px}
+body.playing .hd p,body.playing .home{display:none}
+.wrap{max-width:780px;margin:0 auto;padding:22px 16px 48px}
+.screen{display:none}
+.screen.on{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.label{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:24px 0 10px}
+.screen>.label:first-child{margin-top:4px}
+
+/* ---------- breuken ---------- */
+.num{display:inline-flex;align-items:center;white-space:nowrap;vertical-align:middle}
+.sg{margin-right:.05em}
+.fr{display:inline-flex;flex-direction:column;align-items:center;font-size:.66em;line-height:1.08;margin:0 .06em}
+.fr .fn{padding:0 .2em .05em;border-bottom:.09em solid currentColor;min-width:1.1em;text-align:center}
+.fr .fd{padding:.05em .2em 0;text-align:center}
+.int + .fr{margin-left:.12em}
+.tips .fr,.tip .fr,.tl .fr{font-size:.78em}
+.op{margin:0 .12em;font-weight:400}
+.box{display:inline-block;width:1em;height:1.3em;border:.06em dashed currentColor;border-radius:.14em;opacity:.5;vertical-align:middle}
+.fill{display:inline-flex;align-items:center;color:var(--ok);background:var(--ok-bg);border-radius:.2em;padding:0 .12em}
+
+/* ---------- start ---------- */
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.chip{display:flex;align-items:center;gap:12px;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:64px;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--acc)}
+.chip .ck{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;color:transparent;font-weight:700}
+.chip .nm{font-weight:500;font-size:16px;flex:1}
+.chip .ex{font-size:21px;color:var(--mut);white-space:nowrap}
+.chip.on{border-color:var(--acc);background:var(--acc-bg)}
+.chip.on .ck{background:var(--hd);border-color:var(--hd);color:#fff}
+.chip.on .ex{color:var(--ink)}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg button{flex:1;min-width:200px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;text-align:left}
+.seg button:hover{border-color:var(--acc)}
+.seg button.on{border-color:var(--acc);background:var(--acc-bg)}
+.seg .t{font-weight:700;font-size:17px}
+.seg .s{font-size:13px;color:var(--mut);margin-top:2px}
+.go{display:block;width:100%;margin-top:22px;background:var(--hd);color:#fff;border:0;border-radius:12px;padding:16px;font-size:20px;font-weight:700;min-height:56px}
+.go:hover{filter:brightness(1.08)}
+.go:active{transform:translateY(1px)}
+.rec{margin-top:12px;text-align:center;color:var(--mut);font-size:15px;min-height:1.3em}
+.rec b{color:var(--ink);font-weight:500}
+.tips{margin-top:24px}
+.tips summary{font-weight:700;font-size:18px;cursor:pointer}
+.tips ol{margin:12px 0 0;padding-left:22px}
+.tips li{font-size:16.5px;line-height:2.1;margin-bottom:4px}
+
+/* ---------- spel ---------- */
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}
+.clock{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;min-width:3.2em}
+.clock.low{color:var(--bad)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pill{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:500;font-variant-numeric:tabular-nums;font-size:15px}
+.pill.hot{background:var(--hl);border-color:transparent}
+.stop{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:40px;color:var(--mut)}
+.qcard{position:relative;overflow:hidden;padding:30px 12px 34px;text-align:center;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.q{font-size:clamp(44px,11vw,76px);font-weight:500;line-height:1.1;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;min-height:2.2em}
+.tbar{position:absolute;left:0;bottom:0;height:6px;width:0;background:var(--ok)}
+.qcard.good{animation:pulse .35s ease-out}
+@keyframes pulse{0%{background-color:var(--ok-bg)}100%{background-color:var(--paper)}}
+.ansrow{display:flex;gap:10px;margin-top:14px}
+#inp{flex:1;min-width:0;font:inherit;font-size:28px;font-weight:500;padding:10px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+#inp:focus{outline:none;border-color:var(--acc)}
+#inp:disabled{opacity:.5}
+.ok{background:var(--hd);color:#fff;border:0;border-radius:12px;padding:0 24px;font-size:19px;font-weight:700}
+.shake{animation:shake .3s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.preview{min-height:54px;display:flex;align-items:center;gap:8px;font-size:28px;padding:6px 4px;color:var(--ink)}
+.preview .hint{font-size:14px;color:var(--mut);line-height:1.5}
+.preview .hint b{font-weight:500;color:var(--ink)}
+.preview .raw{color:var(--mut)}
+.preview .err{font-size:15px;color:var(--bad);font-weight:500}
+.fb{display:none;margin-top:6px;border-radius:12px;padding:14px 16px;background:var(--bad-bg)}
+.fb.on{display:block}
+.fb .h{font-weight:700;color:var(--bad);font-size:18px}
+.fb .yours{color:var(--mut);font-size:19px;margin-top:6px}
+.fb .yours .num{text-decoration:line-through;color:var(--bad)}
+.fb .right{font-size:32px;font-weight:500;margin:8px 0 10px;display:flex;align-items:center;flex-wrap:wrap}
+.tip{font-size:17px;line-height:2.2}
+.next{margin-top:12px;background:var(--hd);color:#fff;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:500;font-size:16px}
+.kbd{font-size:12px;opacity:.75;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:1px 6px;margin-left:6px}
+.pad{display:none;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+body.pad-on .pad{display:grid}
+.pad button{height:58px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:24px;font-weight:500;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.pad button:active{background:var(--hl)}
+.pad .k-ok{grid-column:span 2;background:var(--hd);color:#fff;border-color:var(--hd);font-weight:700}
+.pad .k-sm{font-size:15px}
+.padtoggle{display:block;margin:16px auto 0;background:none;border:0;color:var(--mut);font-size:14px;text-decoration:underline}
+
+/* ---------- uitslag ---------- */
+.endhead{font-size:clamp(26px,3.4vw,34px);font-weight:700;letter-spacing:-.02em;margin:4px 0 4px}
+.endsub{color:var(--mut);font-size:16px;margin-bottom:14px}
+.endsub.rec-new{color:var(--acc);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat .v{font-size:clamp(22px,2.6vw,30px);font-weight:700;font-variant-numeric:tabular-nums}
+.stat .k{font-size:13px;color:var(--mut);line-height:1.3}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{flex:1;min-width:180px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:48px;font-weight:500;font-size:16px}
+.btn:hover{border-color:var(--acc)}
+.btn.main{background:var(--hd);border-color:var(--hd);color:#fff}
+.catrow{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);font-size:16px}
+.catrow:last-child{border-bottom:0}
+.catrow .cn{font-weight:500}
+.catrow .cs{color:var(--mut);font-size:14px}
+.tm{font-weight:500;font-variant-numeric:tabular-nums;padding:3px 10px;border-radius:999px;font-size:14px;white-space:nowrap}
+.tm.g{background:var(--ok-bg);color:var(--ok)}
+.tm.o{background:var(--warn-bg);color:var(--r2)}
+.tm.r{background:var(--bad-bg);color:var(--bad)}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:12px 2px;border-bottom:1px solid var(--line);align-items:center}
+.row:last-child{border-bottom:0}
+.row .qq{font-size:25px;display:flex;align-items:center;flex-wrap:wrap}
+.row .yr{font-size:16px;color:var(--mut);margin-left:14px;display:inline-flex;align-items:center;gap:6px}
+.row .yr .num{color:var(--bad);text-decoration:line-through}
+.row .tl{grid-column:1/-1;font-size:15.5px;background:var(--hl);border-radius:12px;padding:6px 12px;line-height:2.2}
+.row .tl b{font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:17px;transition:.2s;pointer-events:none;z-index:9;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){.qcard.good,.shake{animation:none}.toast{transition:none}}
+@media (max-width:520px){.qcard{padding:22px 10px 26px}.clock{font-size:28px}.pill{font-size:13px;padding:4px 9px}.ok{padding:0 16px}.chip .ex{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+  <a class="home" href="../">← Alle oefeningen</a>
+  <h1>Breukensprint</h1>
+  <p>Snel rekenen met breuken. Leer de snelle route en houd je tijd bij.</p>
+</div></header>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="s-start" class="screen on">
+    <div class="label">Wat ga je oefenen?</div>
+    <div class="chips" id="chips"></div>
+    <div class="label">Hoe?</div>
+    <div class="seg" id="modes">
+      <button data-m="sprint"><div class="t">Sprint</div><div class="s">60 seconden: zoveel mogelijk goed</div></button>
+      <button data-m="reeks"><div class="t">20 sommen</div><div class="s">Zo snel mogelijk, elke fout kost 5 s</div></button>
+    </div>
+    <button class="go" id="go">Start</button>
+    <div class="rec" id="rec"></div>
+    <details class="card tips" open><summary>Snelle trucs</summary><ol id="tiplist"></ol></details>
+  </section>
+
+  <!-- SPEL -->
+  <section id="s-game" class="screen">
+    <div class="hud">
+      <div class="clock" id="clock">1:00</div>
+      <div class="pills"><span class="pill" id="h1"></span><span class="pill" id="h2"></span></div>
+      <button class="stop" id="stop">Stop</button>
+    </div>
+    <div class="card qcard" id="qcard"><div class="q" id="q"></div><div class="tbar" id="tbar"></div></div>
+    <div class="ansrow" id="ansrow">
+      <input id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="antwoord" aria-label="antwoord">
+      <button class="ok" id="okbtn">OK</button>
+    </div>
+    <div class="preview" id="prev"></div>
+    <div class="fb" id="fb">
+      <div class="h">Niet goed</div>
+      <div class="yours">Jij: <span id="fbYours"></span></div>
+      <div class="right" id="fbRight"></div>
+      <div class="tip" id="fbTip"></div>
+      <button class="next" id="next">Verder <span class="kbd">Enter</span></button>
+    </div>
+    <div class="pad" id="pad">
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="bs">⌫</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="/">/</button>
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k=" " class="k-sm">spatie</button>
+      <button data-k="-">−</button><button data-k="0">0</button><button data-k="ok" class="k-ok">OK</button>
+    </div>
+    <button class="padtoggle" id="padtoggle">Toetsen op scherm aan/uit</button>
+  </section>
+
+  <!-- UITSLAG -->
+  <section id="s-end" class="screen">
+    <div class="endhead" id="endhead"></div>
+    <div class="endsub" id="endsub"></div>
+    <div class="stats" id="stats"></div>
+    <div class="btns">
+      <button class="btn main" id="again">Nog een keer</button>
+      <button class="btn" id="retry"></button>
+      <button class="btn" id="back">Andere onderdelen</button>
+    </div>
+    <div class="label">Per onderdeel</div>
+    <div class="card" id="percat"></div>
+    <div class="label">Alle sommen</div>
+    <div class="card" id="list"></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ================= rekenen met breuken ================= */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a||1}
+const lcm=(a,b)=>a/gcd(a,b)*b;
+function R(n,d=1){if(d<0){n=-n;d=-d}const g=gcd(n,d);return {n:n/g,d:d/g}}
+const eq=(a,b)=>a.n===b.n&&a.d===b.d;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const coprimes=d=>{const r=[];for(let a=1;a<d;a++)if(gcd(a,d)===1)r.push(a);return r};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const MIN='−';
+
+/* ================= weergave ================= */
+const fr=(n,d)=>`<span class="fr"><span class="fn">${n}</span><span class="fd">${d}</span></span>`;
+const I=k=>`<span class="num"><span class="int">${k<0?MIN+(-k):k}</span></span>`;
+const F=(n,d)=>`<span class="num">${fr(n,d)}</span>`;
+const M=(w,n,d)=>n===0?I(w):w===0?F(n,d):`<span class="num"><span class="int">${w}</span>${fr(n,d)}</span>`;
+const NEG=h=>`<span class="num"><span class="sg">${MIN}</span>${h}</span>`;
+const op=v=>`<span class="op">${v}</span>`;
+function H(r,hint='mixed'){
+  const neg=r.n<0,n=Math.abs(r.n),d=r.d;let b;
+  if(d===1)b=`<span class="int">${n}</span>`;
+  else if(hint==='mixed'&&n>d)b=`<span class="int">${Math.floor(n/d)}</span>${fr(n%d,d)}`;
+  else b=fr(n,d);
+  return `<span class="num">${neg?`<span class="sg">${MIN}</span>`:''}${b}</span>`;
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* tokens van een som */
+const N=(r,hint='mixed')=>({t:'n',r,hint});
+const OP=v=>({t:'op',v});
+const BOX={t:'box'}, EQ={t:'op',v:'='};
+function renderQ(tokens){
+  return tokens.map(k=>k.t==='n'?H(k.r,k.hint):k.t==='box'?'<span class="box"></span>':op(k.v)).join('');
+}
+function renderSolved(q){
+  if(q.tokens.some(k=>k.t==='box'))
+    return q.tokens.map(k=>k.t==='n'?H(k.r,k.hint):k.t==='box'?`<span class="fill">${H(q.ans)}</span>`:op(k.v)).join('');
+  return renderQ(q.tokens)+op('=')+`<span class="fill">${H(q.ans)}</span>`;
+}
+const keyQ=tokens=>tokens.map(k=>k.t==='n'?`${k.r.n}/${k.r.d}`:k.t==='box'?'?':k.v).join(' ');
+
+/* uitleg n − a/d via "1 heel loshalen" */
+function heelMin(n,a,d){
+  if(n===1) return `${I(1)} − ${F(a,d)} = ${F(d-a,d)}`;
+  return `${I(n)} − ${F(a,d)} = ${I(n-1)} + (${I(1)} − ${F(a,d)}) = ${I(n-1)} + ${F(d-a,d)} = ${M(n-1,d-a,d)}`;
+}
+
+/* ================= soorten sommen ================= */
+const DENS=[2,2,3,3,4,4,5,6,8,10,12];
+const PAIRS=[[2,3],[2,4],[2,5],[2,6],[2,8],[3,4],[3,6],[4,8],[4,6],[2,10],[5,10],[3,12],[4,12],[3,5]];
+
+const CATS={
+  aanvul:{naam:'Aanvullen tot 1',ex:()=>I(1)+op('−')+F(3,8),doel:3,gen(){
+    const d=pick([2,3,4,5,6,7,8,9,10,12]),a=pick(coprimes(d)),ans=R(d-a,d);
+    if(Math.random()<.35) return {tokens:[N(R(a,d)),OP('+'),BOX,EQ,N(R(1))],ans,
+      tip:`Wat mist er nog tot ${F(d,d)}? ${d} − ${a} = ${d-a}, dus ${F(d-a,d)}.`};
+    return {tokens:[N(R(1)),OP('−'),N(R(a,d))],ans,
+      tip:`${I(1)} = ${F(d,d)}, dus ${F(d,d)} − ${F(a,d)} = ${F(d-a,d)}. Alleen de teller: ${d} − ${a} = ${d-a}.`};
+  }},
+
+  heel:{naam:'Heel ± breuk',ex:()=>I(2)+op('−')+F(1,2),doel:4,gen(){
+    const x=Math.random();
+    if(x<.5){
+      const n=rnd(2,9),d=pick(DENS),a=pick(coprimes(d));
+      return {tokens:[N(R(n)),OP('−'),N(R(a,d))],ans:R(n*d-a,d),
+        tip:`Haal 1 heel los: ${heelMin(n,a,d)}. Niet gelijknamig maken.`};
+    }
+    if(x<.7){
+      const n=rnd(1,9),d=pick(DENS),a=pick(coprimes(d)),first=Math.random()<.5;
+      return {tokens:first?[N(R(n)),OP('+'),N(R(a,d))]:[N(R(a,d)),OP('+'),N(R(n))],ans:R(n*d+a,d),
+        tip:`Heel plus breuk: gewoon samen opschrijven. ${I(n)} + ${F(a,d)} = ${M(n,a,d)}.`};
+    }
+    const m=rnd(1,5),n=m+rnd(1,4),d=pick(DENS),a=pick(coprimes(d));
+    return {tokens:[N(R(n)),OP('−'),N(R(m*d+a,d))],ans:R(n*d-(m*d+a),d),
+      tip:`Eerst de helen: ${I(n)} − ${I(m)} = ${I(n-m)}. Dan ${heelMin(n-m,a,d)}.`};
+  }},
+
+  neg:{naam:'Met min-getallen',ex:()=>H(R(-1,3))+op('+')+I(4),doel:6,gen(){
+    const n=rnd(1,6),d=pick(DENS),a=pick(coprimes(d)),D=M(n-1,d-a,d),diff=R(n*d-a,d),k=rnd(0,4);
+    const negDiff=R(-diff.n,diff.d);
+    if(k===0) return {tokens:[N(R(-a,d)),OP('+'),N(R(n))],ans:diff,
+      tip:`Draai om: ${heelMin(n,a,d)}.`};
+    if(k===1) return {tokens:[N(R(a,d)),OP('−'),N(R(n))],ans:negDiff,
+      tip:`Je haalt meer weg dan er is, dus het antwoord is negatief. Verschil: ${heelMin(n,a,d)}. Antwoord: ${NEG(D)}.`};
+    if(k===2) return {tokens:[N(R(-n)),OP('+'),N(R(a,d))],ans:negDiff,
+      tip:`Je begint op ${I(-n)} en gaat ${F(a,d)} omhoog: je blijft onder 0. Verschil: ${heelMin(n,a,d)}. Antwoord: ${NEG(D)}.`};
+    if(k===3) return {tokens:[N(R(-n)),OP('−'),N(R(a,d))],ans:R(-(n*d+a),d),
+      tip:`Min en nog eens min: je gaat verder omlaag. ${I(n)} + ${F(a,d)} = ${M(n,a,d)}, dus ${NEG(M(n,a,d))}.`};
+    const m=rnd(1,4),p=m+rnd(1,4);
+    return {tokens:[N(R(-(m*d+a),d)),OP('+'),N(R(p))],ans:R(p*d-(m*d+a),d),
+      tip:`Draai om: ${I(p)} − ${M(m,a,d)}. Eerst de helen: ${I(p)} − ${I(m)} = ${I(p-m)}. Dan ${heelMin(p-m,a,d)}.`};
+  }},
+
+  over:{naam:'Over de hele heen',ex:()=>M(2,1,3)+op('−')+F(2,3),doel:7,gen(){
+    const d=pick([3,4,5,6,8,10,12,3,4,5]),cp=coprimes(d),k=rnd(0,2);
+    let c,a;
+    if(k===0){
+      const m=rnd(1,6); do{c=pick(cp);a=pick(cp)}while(!(a>c));
+      const ans=R(m*d+c-a,d);
+      return {tokens:[N(R(m*d+c,d)),OP('−'),N(R(a,d))],ans,
+        tip:`Eerst naar de hele: ${M(m,c,d)} − ${F(c,d)} = ${I(m)}. Nog ${H(R(a-c,d))} eraf: ${I(m)} − ${H(R(a-c,d))} = ${H(ans)}.`};
+    }
+    if(k===1){
+      const m=rnd(1,6); do{c=pick(cp);a=pick(cp)}while(!(a+c>d));
+      const ans=R(m*d+c+a,d),need=d-c;
+      return {tokens:[N(R(m*d+c,d)),OP('+'),N(R(a,d))],ans,
+        tip:`Eerst vol maken: ${M(m,c,d)} + ${F(need,d)} = ${I(m+1)}. Nog ${H(R(a-need,d))} erbij: ${H(ans)}.`};
+    }
+    const q=rnd(1,4),p=q+rnd(1,4),w=p-q; do{c=pick(cp);a=pick(cp)}while(!(a>c));
+    const ans=R(p*d+c-(q*d+a),d);
+    return {tokens:[N(R(p*d+c,d)),OP('−'),N(R(q*d+a,d))],ans,
+      tip:`Eerst de helen: ${I(p)} − ${I(q)} = ${I(w)}, dus ${M(w,c,d)} − ${F(a,d)}. Naar de hele: ${M(w,c,d)} − ${F(c,d)} = ${I(w)}. Nog ${H(R(a-c,d))} eraf: ${H(ans)}.`};
+  }},
+
+  gelijk:{naam:'Breuk ± breuk',ex:()=>F(1,2)+op('+')+F(1,3),doel:10,gen(){
+    let [b,d]=pick(PAIRS); if(Math.random()<.5)[b,d]=[d,b];
+    let x=R(pick(coprimes(b)),b),y=R(pick(coprimes(d)),d);
+    const plus=Math.random()<.55;
+    if(!plus&&x.n*y.d<y.n*x.d)[x,y]=[y,x];
+    const L=lcm(x.d,y.d),xn=x.n*L/x.d,yn=y.n*L/y.d,rn=plus?xn+yn:xn-yn,ans=R(rn,L),o=plus?'+':'−';
+    const tail=(ans.d===L&&rn<L)?'':` = ${H(ans)}`;
+    return {tokens:[N(x),OP(o),N(y)],ans,
+      tip:`Verschillende noemers: hier wél gelijknamig maken. Noemer ${L}: ${F(xn,L)} ${o} ${F(yn,L)} = ${F(rn,L)}${tail}.`};
+  }},
+
+  keer:{naam:'Keer en gedeeld door',ex:()=>I(3)+op('×')+F(2,3),doel:7,gen(){
+    const k=rnd(0,5);
+    if(k===0){
+      const n=rnd(2,9),d=pick([2,3,4,5,6,8,10]),a=pick(coprimes(d)),ans=R(n*a,d),first=Math.random()<.5;
+      const tail=(ans.d===d&&n*a<d)?'':` = ${H(ans)}`;
+      return {tokens:first?[N(R(n)),OP('×'),N(R(a,d))]:[N(R(a,d)),OP('×'),N(R(n))],ans,
+        tip:`Heel keer breuk: alleen de teller keer. ${n} × ${a} = ${n*a}, dus ${F(n*a,d)}${tail}.`};
+    }
+    if(k===1){
+      const d=pick([2,3,4,5,6,8,10]),a=pick(coprimes(d)),m=rnd(2,6),n=d*m;
+      return {tokens:[N(R(a,d)),OP(Math.random()<.5?'van':'×'),N(R(n))],ans:R(a*m),
+        tip:`${F(1,d)} van ${n} is ${n} : ${d} = ${m}. Dus ${F(a,d)} van ${n} is ${a} × ${m} = ${a*m}.`};
+    }
+    if(k===2){
+      const b=pick([2,3,4,5,6]),d=pick([2,3,4,5,6]),a=pick(coprimes(b)),c=pick(coprimes(d)),ans=R(a*c,b*d);
+      const tail=ans.d===b*d?'':` = ${H(ans)}`;
+      const kruis=(gcd(a,d)>1||gcd(c,b)>1)?' Sneller: eerst kruislings wegdelen.':'';
+      return {tokens:[N(R(a,b)),OP('×'),N(R(c,d))],ans,
+        tip:`Teller × teller, noemer × noemer: ${F(a*c,b*d)}${tail}.${kruis}`};
+    }
+    if(k===3){
+      const n=rnd(1,8),d=rnd(2,8);
+      return {tokens:[N(R(n)),OP(':'),N(R(1,d))],ans:R(n*d),
+        tip:`Hoe vaak past ${F(1,d)} in ${n}? In 1 past hij ${d} keer, dus ${n} × ${d} = ${n*d}.`};
+    }
+    if(k===4){
+      const d=pick([3,4,5]),a=pick(coprimes(d).filter(v=>v>1)),n=a*rnd(1,4),ans=R(n*d,a);
+      return {tokens:[N(R(n)),OP(':'),N(R(a,d),'frac')],ans,
+        tip:`Delen door een breuk = keer het omgekeerde: ${I(n)} × ${F(d,a)} = ${F(n*d,a)} = ${H(ans)}.`};
+    }
+    const d=pick([2,3,4,5]),a=pick(coprimes(d)),n=rnd(2,5),ans=R(a,d*n);
+    const tail=ans.d===d*n?'':` = ${H(ans)}`;
+    return {tokens:[N(R(a,d)),OP(':'),N(R(n))],ans,
+      tip:`Breuk gedeeld door ${n}: de noemer keer ${n}. ${F(a,d)} : ${n} = ${F(a,d*n)}${tail}.`};
+  }},
+};
+const ORDER=['aanvul','heel','neg','over','gelijk','keer'];
+
+/* ================= antwoord lezen ================= */
+function parseAnswer(raw){
+  const s=raw.replace(/[−–—]/g,'-').replace(/\s+/g,' ').trim();
+  if(!s) return null;
+  if(/[.,]/.test(s)) return {error:'Schrijf je antwoord als breuk, niet als kommagetal.'};
+  const m=s.match(/^(-)?\s*(?:(\d+)\s+(\d+)\s*\/\s*(\d+)|(\d+)\s*\/\s*(\d+)|(\d+))$/);
+  if(!m) return {error:'Typ zo: 1 1/2 of 3/2 of -2 1/4'};
+  const sg=m[1]?-1:1;let w=0,n=0,d=1,html,simple=true;
+  if(m[2]!==undefined){
+    w=+m[2];n=+m[3];d=+m[4];
+    if(d===0) return {error:'De noemer mag geen 0 zijn.'};
+    if(n===0||n>=d||gcd(n,d)!==1) simple=false;
+    html=M(w,n,d);
+  }else if(m[5]!==undefined){
+    n=+m[5];d=+m[6];
+    if(d===0) return {error:'De noemer mag geen 0 zijn.'};
+    if(n===0||d===1||gcd(n,d)!==1) simple=false;
+    html=F(n,d);
+  }else{w=+m[7];html=I(w)}
+  if(sg<0) html=NEG(html);
+  return {r:R(sg*(w*d+n),d),simple,html};
+}
+
+/* ================= opslag ================= */
+const store={
+  get(k,def){try{const v=localStorage.getItem(k);return v==null?def:JSON.parse(v)}catch(e){return def}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+
+/* ================= toestand ================= */
+const $=id=>document.getElementById(id);
+const SPRINT=60, REEKS=20, PENALTY=5;
+const S={
+  mode:store.get('bs:mode','sprint'),
+  cats:new Set(store.get('bs:cats',['aanvul','heel','neg','over']).filter(c=>CATS[c])),
+  base:'sprint',running:false,log:[],q:null,qStart:0,t0:0,fb:false,pauseAt:0,
+  streak:0,bestStreak:0,queue:null,total:Infinity,recent:[],raf:0
+};
+if(!S.cats.size) S.cats.add('heel');
+const catsKey=()=>[...S.cats].sort().join('+');
+
+const screens={start:$('s-start'),game:$('s-game'),end:$('s-end')};
+function show(name){Object.entries(screens).forEach(([k,el])=>el.classList.toggle('on',k===name));document.body.classList.toggle('playing',name==='game');window.scrollTo(0,0)}
+
+const fmtClock=s=>{s=Math.max(0,Math.floor(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+const fmtS=t=>t.toFixed(1).replace('.',',')+' s';
+const fmtTime=t=>t<60?fmtS(t):`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+const tClass=(ok,t,doel)=>!ok?'r':t<=doel?'g':t<=2*doel?'o':'r';
+
+/* ================= startscherm ================= */
+function buildStart(){
+  $('chips').innerHTML=ORDER.map(c=>`<button class="chip${S.cats.has(c)?' on':''}" data-c="${c}"><span class="ck">✓</span><span class="nm">${CATS[c].naam}</span><span class="ex">${CATS[c].ex()}</span></button>`).join('');
+  document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+  updRec();
+}
+function updRec(){
+  const ck=catsKey();
+  if(S.mode==='sprint'){
+    const rec=store.get('bs:sprint:'+ck,null),h=store.get('bs:hist:sprint:'+ck,[]);
+    $('rec').innerHTML=rec==null?'Nog geen record met deze onderdelen.':`Record: <b>${rec} goed</b>${h.length>1?` · laatste keren: ${h.slice(-5).join(' · ')}`:''}`;
+  }else{
+    const rec=store.get('bs:reeks:'+ck,null),h=store.get('bs:hist:reeks:'+ck,[]);
+    $('rec').innerHTML=rec==null?'Nog geen record met deze onderdelen.':`Record: <b>${fmtTime(rec)}</b>${h.length>1?` · laatste keren: ${h.slice(-5).map(fmtTime).join(' · ')}`:''}`;
+  }
+}
+$('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  const c=b.dataset.c;
+  if(S.cats.has(c)){if(S.cats.size>1)S.cats.delete(c)}else S.cats.add(c);
+  store.set('bs:cats',[...S.cats]);buildStart();
+});
+$('modes').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  S.mode=b.dataset.m;store.set('bs:mode',S.mode);buildStart();
+});
+$('tiplist').innerHTML=[
+  `<b>Heel min breuk:</b> haal 1 heel los. ${I(2)} − ${F(1,2)} = ${I(1)} + (${I(1)} − ${F(1,2)}) = ${M(1,1,2)}. Niet gelijknamig maken!`,
+  `<b>Aanvullen tot 1:</b> ${I(1)} − ${F(3,8)} = ${F(5,8)}, want 8 − 3 = 5.`,
+  `<b>Min-getal voorop:</b> draai om. ${H(R(-1,3))} + ${I(4)} = ${I(4)} − ${F(1,3)} = ${M(3,2,3)}.`,
+  `<b>Antwoord onder 0:</b> reken het verschil en zet er een min voor. ${F(1,2)} − ${I(3)}: verschil ${M(2,1,2)}, dus ${NEG(M(2,1,2))}.`,
+  `<b>Over de hele heen:</b> stap via het hele getal. ${M(2,1,3)} − ${F(2,3)}: eerst ${F(1,3)} eraf geeft ${I(2)}, dan nog ${F(1,3)} eraf geeft ${M(1,2,3)}.`,
+  `<b>Gelijknamig maken</b> alleen bij twee breuken met verschillende noemers: ${F(1,2)} + ${F(1,3)} = ${F(3,6)} + ${F(2,6)} = ${F(5,6)}.`
+].map(t=>`<li>${t}</li>`).join('');
+
+/* ================= spel ================= */
+const qEl=$('q'),inp=$('inp'),prev=$('prev'),fbEl=$('fb'),bar=$('tbar'),clockEl=$('clock');
+const touch=window.matchMedia&&matchMedia('(pointer: coarse)').matches;
+function setPad(on){document.body.classList.toggle('pad-on',on);inp.setAttribute('inputmode',on?'none':'text');store.set('bs:pad',on)}
+setPad(store.get('bs:pad',touch));
+$('padtoggle').addEventListener('click',()=>setPad(!document.body.classList.contains('pad-on')));
+
+function makeQ(){
+  const cats=[...S.cats];let q;
+  for(let i=0;i<40;i++){
+    const c=pick(cats);q=CATS[c].gen();q.cat=c;q.key=keyQ(q.tokens);
+    if(!S.recent.includes(q.key))break;
+  }
+  S.recent.push(q.key);if(S.recent.length>12)S.recent.shift();
+  return q;
+}
+
+function start(mode,queue){
+  S.base=mode==='retry'?S.base:mode;
+  S.mode=mode==='retry'?S.mode:mode;
+  S.run=mode;
+  S.queue=queue?shuffle(queue.slice()):null;
+  S.total=mode==='reeks'?REEKS:mode==='retry'?S.queue.length:Infinity;
+  S.log=[];S.streak=0;S.bestStreak=0;S.recent=[];S.fb=false;S.running=true;
+  show('game');
+  S.t0=performance.now();
+  nextQ();
+  cancelAnimationFrame(S.raf);loop();
+}
+function nextQ(){
+  if(S.fb&&S.run!=='sprint')S.t0+=performance.now()-S.pauseAt;
+  S.fb=false;fbEl.classList.remove('on');
+  if(S.run!=='sprint'&&S.log.length>=S.total)return finish();
+  S.q=S.queue?S.queue[S.log.length]:makeQ();
+  qEl.innerHTML=renderQ(S.q.tokens);
+  inp.value='';inp.disabled=false;updPreview();
+  bar.style.width='0';
+  S.qStart=performance.now();
+  if(!touch||!document.body.classList.contains('pad-on'))inp.focus({preventScroll:true});
+  hud();
+}
+function hud(){
+  const good=S.log.filter(x=>x.ok).length,wrong=S.log.length-good;
+  if(S.run==='sprint'){
+    $('h1').textContent=`✓ ${good}`;
+    $('h1').className='pill';
+  }else{
+    $('h1').textContent=`${Math.min(S.log.length+(S.fb?0:1),S.total)} / ${S.total}`;
+    $('h1').className='pill';
+  }
+  const h2=$('h2');
+  if(S.run==='sprint'){h2.textContent=`${S.streak} op rij`;h2.className='pill'+(S.streak>=5?' hot':'')}
+  else{h2.textContent=wrong?`✗ ${wrong}`:`${S.streak} op rij`;h2.className='pill'+(!wrong&&S.streak>=5?' hot':'')}
+}
+function loop(){
+  if(!S.running)return;
+  const now=performance.now();
+  if(S.run==='sprint'){
+    const left=SPRINT-(now-S.t0)/1000;
+    clockEl.textContent=fmtClock(Math.ceil(Math.max(0,left)));
+    clockEl.classList.toggle('low',left<=10);
+    if(left<=0)return finish();
+  }else{
+    clockEl.classList.remove('low');
+    if(!S.fb)clockEl.textContent=fmtClock((now-S.t0)/1000);
+  }
+  if(!S.fb&&S.q){
+    const t=(now-S.qStart)/1000,doel=CATS[S.q.cat].doel;
+    bar.style.width=(Math.min(1,t/(2*doel))*100)+'%';
+    bar.style.background=t<=doel?'var(--good)':t<=2*doel?'var(--warn)':'var(--bad)';
+  }
+  S.raf=requestAnimationFrame(loop);
+}
+function updPreview(){
+  const p=parseAnswer(inp.value);
+  if(!p)prev.innerHTML='<span class="hint">Typ bijvoorbeeld <b>1 1/2</b> (spatie tussen heel en breuk), <b>3/2</b> of <b>-1/4</b>. Enter = nakijken.</span>';
+  else if(p.error)prev.innerHTML=`<span class="raw">${esc(inp.value)}</span>`;
+  else prev.innerHTML=p.html;
+}
+function shake(){const a=$('ansrow');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
+let toastT;
+function toast(html){const t=$('toast');t.innerHTML=html;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
+
+function submit(){
+  if(!S.running)return;
+  if(S.fb){nextQ();return}
+  const p=parseAnswer(inp.value);
+  if(!p){shake();return}
+  if(p.error){prev.innerHTML=`<span class="err">${p.error}</span>`;shake();return}
+  const t=(performance.now()-S.qStart)/1000,ok=eq(p.r,S.q.ans);
+  S.log.push({q:S.q,p,ok,t});
+  if(ok){
+    S.streak++;S.bestStreak=Math.max(S.bestStreak,S.streak);
+    const c=$('qcard');c.classList.remove('good');void c.offsetWidth;c.classList.add('good');
+    if(!p.simple)toast(`Goed. Wel vereenvoudigen: ${p.html} = ${H(S.q.ans)}`);
+    nextQ();
+  }else{
+    S.streak=0;S.fb=true;S.pauseAt=performance.now();
+    inp.disabled=true;
+    $('fbYours').innerHTML=p.html;
+    $('fbRight').innerHTML=renderSolved(S.q);
+    $('fbTip').innerHTML=S.q.tip;
+    fbEl.classList.add('on');
+    hud();
+    $('next').focus({preventScroll:true});
+    fbEl.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+}
+$('okbtn').addEventListener('click',submit);
+$('next').addEventListener('click',()=>{if(S.fb)nextQ()});
+inp.addEventListener('input',updPreview);
+/* pointerdown alleen om focus in het invoerveld te houden; de actie zelf op click (voorkomt spookklikken als de layout verschuift) */
+$('pad').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('pad').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const k=b.dataset.k;
+  if(k==='ok')return submit();
+  if(S.fb||!S.running)return;
+  if(k==='bs')inp.value=inp.value.slice(0,-1);
+  else inp.value+=k;
+  updPreview();
+});
+document.addEventListener('keydown',e=>{
+  if(!screens.game.classList.contains('on'))return;
+  if(e.key==='Enter'){e.preventDefault();submit()}
+  else if(e.key==='Escape'){finish()}
+  else if(!S.fb&&document.activeElement!==inp&&/^[0-9\/ \-]$/.test(e.key)){inp.focus({preventScroll:true})}
+});
+$('stop').addEventListener('click',()=>finish());
+
+/* ================= uitslag ================= */
+function finish(){
+  if(!S.running)return;
+  S.running=false;cancelAnimationFrame(S.raf);
+  const now=performance.now();
+  if(S.fb&&S.run!=='sprint')S.t0+=now-S.pauseAt;
+  const elapsed=(now-S.t0)/1000;
+  const L=S.log,good=L.filter(x=>x.ok),wrong=L.length-good.length;
+  const avg=good.length?good.reduce((s,x)=>s+x.t,0)/good.length:0;
+  const pct=L.length?Math.round(100*good.length/L.length)+'%':'–';
+  const ck=catsKey();
+  let head='',sub='',subNew=false,stats=[];
+  const complete=S.run!=='reeks'||L.length>=REEKS;
+
+  if(S.run==='sprint'){
+    const sc=good.length,k='bs:sprint:'+ck,rec=store.get(k,null);
+    head=`${sc} goed in 60 seconden`;
+    if(rec==null){if(sc>0){store.set(k,sc);sub='Eerste score met deze onderdelen.'}}
+    else if(sc>rec){store.set(k,sc);sub=`Nieuw record! Vorige record: ${rec}.`;subNew=true}
+    else sub=`Record: ${rec} goed.`;
+    if(sc>0||L.length){const hk='bs:hist:sprint:'+ck,h=store.get(hk,[]);h.push(sc);store.set(hk,h.slice(-10))}
+    stats=[[sc,'goed'],[pct,'juist'],[good.length?fmtS(avg):'–','gem. tijd per goede som'],[S.bestStreak,'langst op rij']];
+  }else if(S.run==='reeks'){
+    const score=elapsed+wrong*PENALTY;
+    if(complete){
+      const k='bs:reeks:'+ck,rec=store.get(k,null);
+      head=`Eindtijd ${fmtTime(score)}`;
+      if(rec==null){store.set(k,score);sub='Eerste tijd met deze onderdelen.'}
+      else if(score<rec){store.set(k,score);sub=`Nieuw record! Vorige record: ${fmtTime(rec)}.`;subNew=true}
+      else sub=`Record: ${fmtTime(rec)}.`;
+      const hk='bs:hist:reeks:'+ck,h=store.get(hk,[]);h.push(score);store.set(hk,h.slice(-10));
+    }else{head=`Gestopt na ${L.length} sommen`;sub='Niet afgemaakt, telt niet mee voor het record.'}
+    stats=[[fmtTime(score),wrong?`eindtijd (incl. ${wrong} × 5 s)`:'eindtijd'],[`${good.length}/${L.length}`,'goed'],[good.length?fmtS(avg):'–','gem. tijd per goede som'],[S.bestStreak,'langst op rij']];
+  }else{
+    head=`Herhaling: ${good.length} van ${L.length} goed`;
+    sub=wrong?'Bekijk de uitleg hieronder nog een keer.':'Alles goed.';
+    stats=[[`${good.length}/${L.length}`,'goed'],[good.length?fmtS(avg):'–','gem. tijd per goede som'],[S.bestStreak,'langst op rij']];
+  }
+  $('endhead').textContent=head;
+  const es=$('endsub');es.textContent=sub;es.className='endsub'+(subNew?' rec-new':'');
+  $('stats').innerHTML=stats.map(([v,k])=>`<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join('');
+
+  /* per onderdeel */
+  const by={};
+  L.forEach(x=>{const c=x.q.cat;(by[c]=by[c]||{n:0,w:0,ts:[]});by[c].n++;if(x.ok)by[c].ts.push(x.t);else by[c].w++});
+  const cats=ORDER.filter(c=>by[c]);
+  $('percat').innerHTML=cats.length?cats.map(c=>{
+    const o=by[c],a=o.ts.length?o.ts.reduce((s,t)=>s+t,0)/o.ts.length:null,doel=CATS[c].doel;
+    const cls=a==null?'r':tClass(true,a,doel);
+    return `<div class="catrow"><div><div class="cn">${CATS[c].naam}</div><div class="cs">${o.n} ${o.n===1?'som':'sommen'}, ${o.w} fout · doel ${doel} s per som</div></div><div></div><span class="tm ${cls}">${a==null?'–':'gem. '+fmtS(a)}</span></div>`;
+  }).join(''):'<div class="cs">Geen sommen gemaakt.</div>';
+
+  /* alle sommen */
+  $('list').innerHTML=L.length?L.map(x=>{
+    const doel=CATS[x.q.cat].doel,cls=tClass(x.ok,x.t,doel);
+    let tl='';
+    if(!x.ok)tl=`<div class="tl"><b>Zo gaat het:</b> ${x.q.tip}</div>`;
+    else if(x.t>doel)tl=`<div class="tl"><b>Sneller:</b> ${x.q.tip}</div>`;
+    else if(!x.p.simple)tl=`<div class="tl"><b>Goed, wel vereenvoudigen:</b> ${x.p.html} = ${H(x.q.ans)}</div>`;
+    return `<div class="row"><div class="qq">${renderSolved(x.q)}${x.ok?'':`<span class="yr">jij: ${x.p.html}</span>`}</div><span class="tm ${cls}">${x.ok?'':'✗ '}${fmtS(x.t)}</span>${tl}</div>`;
+  }).join(''):'<div class="cs">Geen sommen gemaakt.</div>';
+
+  /* fouten en trage sommen opnieuw */
+  const seen=new Set();
+  S.retryQ=L.filter(x=>!x.ok||x.t>CATS[x.q.cat].doel).map(x=>x.q).filter(q=>!seen.has(q.key)&&seen.add(q.key));
+  const rb=$('retry');
+  rb.style.display=S.retryQ.length?'':'none';
+  rb.textContent=`Oefen de ${S.retryQ.length} ${S.retryQ.length===1?'fout of trage som':'fouten en trage sommen'}`;
+  show('end');
+}
+$('again').addEventListener('click',()=>start(S.base));
+$('retry').addEventListener('click',()=>start('retry',S.retryQ));
+$('back').addEventListener('click',()=>{buildStart();show('start')});
+$('go').addEventListener('click',()=>start(S.mode));
+
+buildStart();
+updPreview();
+
+})();
+</script>
+</body>
+</html>
