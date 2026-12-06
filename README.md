@@ -9,3 +9,5 @@ Korte oefentools voor wiskunde en natuurkunde, te gebruiken via https://www.vdbe
 Elke tool is één zelfstandig HTML-bestand zonder externe afhankelijkheden. Geen account, geen cookies, geen tracking; scores staan alleen in de browser van de gebruiker (localStorage).
 
 Nieuwe tool toevoegen: maak een map met een `index.html` en zet een kaart op de beginpagina (`index.html`).
+
+Gemaakt door Claude, prompts door Chris.
