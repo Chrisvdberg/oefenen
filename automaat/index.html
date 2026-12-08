@@ -42,7 +42,7 @@ h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0;font-weight:700;le
   <div class="top">
     <div>
       <h1>Elementaire cellulaire automaat</h1>
-      <p class="lede">Elke cel kijkt naar zichzelf en zijn twee buren. Die drie bits vormen een getal 0 tot 7, en bit nummer zoveel van de regel bepaalt of de cel in de volgende rij leeft.</p>
+      <p class="lede">Elke cel kijkt naar zichzelf en zijn twee buren. Die drie bits vormen een getal 0 tot 7, en bit nummer zoveel van de regel bepaalt of de cel in de volgende rij leeft. <a href="#uitleg">Stap voor stap uitgelegd</a></p>
     </div>
     <div class="rule">
       <label for="r">Regel</label>
@@ -103,6 +103,127 @@ h2{font-size:22px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
 .more p{margin:0 0 10px;max-width:65ch}
 pre{background:var(--soft);border-radius:6px;padding:12px 14px;font-size:14px;overflow-x:auto;margin:0}
 </style>
+<style>
+.uitleg{border-top:1px solid var(--line)}
+.uitleg h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+.uitleg>p{margin:0 0 10px;max-width:65ch}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:18px 0 28px}
+.steps li{background:var(--soft);border-radius:10px;padding:14px 16px}
+.steps b{display:block;margin-bottom:4px}
+.steps code{font-weight:700}
+.walk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 40px;align-items:start}
+@media(max-width:820px){.walk{grid-template-columns:minmax(0,1fr)}}
+.wg{--s:clamp(24px,6.6vw,38px);display:grid;grid-template-columns:3.2em repeat(9,var(--s));gap:5px;align-items:center;justify-content:start}
+.wl{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.wl.n{text-align:center}
+.wc{width:var(--s);height:var(--s);border:1px solid var(--mute);border-radius:4px;background:var(--bg)}
+.wc.on{background:var(--cell);border-color:var(--cell)}
+.wc.todo{border:1px dashed var(--line)}
+.wc.src{outline:3px solid var(--acc);outline-offset:2px}
+.wc.cur{outline:3px dashed var(--acc);outline-offset:2px}
+.wrule{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.wrule input{width:4.5em;height:44px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);text-align:right;font-weight:700}
+.wrule button,.wnav button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer}
+.wrule button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.why{background:var(--soft);border-radius:10px;padding:16px 18px;min-height:220px}
+.why p{margin:0 0 10px}
+.why .big{font-size:20px;font-weight:700;margin-top:4px}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,2.6em));gap:4px;margin:6px 0 12px;font-variant-numeric:tabular-nums;text-align:center}
+.bits span{padding:6px 0 2px;border-radius:6px;background:var(--bg);font-weight:700}
+.bits span small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.bits span.use{background:var(--acc);color:#fff}
+.bits span.use small{color:#fff}
+.wnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.wnav .pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.wnav button:disabled{opacity:.4;cursor:default}
+</style>
+<section class="band uitleg" id="uitleg">
+  <h2>Stap voor stap: zo rekent de automaat</h2>
+  <p>Het regelnummer is een opzoektabel van 8 antwoorden. Elke nieuwe rij wordt cel voor cel uit de rij erboven berekend. Het voorbeeld hieronder gebruikt regel 90 op een raster van 9 cellen.</p>
+  <ol class="steps">
+    <li><b>1. Regelnummer naar binair</b>90 = 64 + 16 + 8 + 2, dus regel 90 is <code>01011010</code>. Dat zijn 8 bits: bit 7 links, bit 0 rechts.</li>
+    <li><b>2. Elk bit hoort bij een buurt</b>Bit 7 hoort bij buurt <code>111</code>, bit 6 bij <code>110</code>, en zo verder tot bit 0 bij <code>000</code>. Dat is de rij vakjes bovenaan deze pagina.</li>
+    <li><b>3. Kijk naar de rij erboven</b>Een cel kijkt naar drie cellen in de rij erboven: linksboven, recht erboven en rechtsboven. Samen vormen die een binair getal van 0 tot 7.</li>
+    <li><b>4. Zoek het bit op</b>Dat getal wijst één bit van de regel aan. Is dat bit 1, dan leeft de cel, anders is hij dood. Daarna volgt de volgende cel en daarna de volgende rij.</li>
+  </ol>
+  <div class="wrule">
+    <label for="wr-r">Regel in dit voorbeeld</label>
+    <input id="wr-r" type="number" min="0" max="255" value="90" inputmode="numeric">
+    <span id="wr-pre"></span>
+  </div>
+  <div class="walk">
+    <div class="wg" id="wg" aria-label="Raster van 9 cellen en 5 rijen"></div>
+    <div>
+      <div class="why" id="why" aria-live="polite"></div>
+      <div class="wnav">
+        <button id="w-prev">← Vorige cel</button>
+        <button id="w-next" class="pri">Volgende cel →</button>
+        <button id="w-row">Rij afmaken</button>
+        <button id="w-reset">Opnieuw</button>
+        <button id="w-big">Bekijk deze regel in het grote raster</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+{
+const $=id=>document.getElementById(id);
+const W=9,R=5,TOT=(R-1)*W;
+let sr=90,step=0;
+const bin=r=>r.toString(2).padStart(8,'0');
+function rows(){
+  let row=Array(W).fill(0);row[4]=1;const out=[row];
+  for(let g=1;g<R;g++){const p=row;row=p.map((_,i)=>(sr>>((p[(i+W-1)%W]<<2)|(p[i]<<1)|p[(i+1)%W]))&1);out.push(row)}
+  return out;
+}
+function render(){
+  const rs=rows(),cr=step?Math.floor((step-1)/W)+1:0,cc=step?(step-1)%W:-1;
+  const L=(cc+W-1)%W,Rn=(cc+1)%W;
+  let h='<span></span>'+rs[0].map((_,i)=>`<span class="wl n">${i+1}</span>`).join('');
+  rs.forEach((row,r)=>{
+    h+=`<span class="wl">rij ${r+1}</span>`;
+    row.forEach((v,c)=>{
+      const known=r===0||(r-1)*W+c<step;
+      let k='wc';
+      if(!known)k+=' todo';else if(v)k+=' on';
+      if(step&&r===cr-1&&(c===cc||c===L||c===Rn))k+=' src';
+      if(step&&r===cr&&c===cc)k+=' cur';
+      h+=`<span class="${k}"></span>`;
+    });
+  });
+  $('wg').innerHTML=h;
+  let t;
+  if(!step){
+    t=`<p>Rij 1 is de startrij: alleen cel 5 leeft. De regel speelt hier nog geen rol.</p><p>Regel ${sr} is binair <b>${bin(sr)}</b>.</p><p>Klik op <b>Volgende cel</b> om cel 1 van rij 2 uit te rekenen.</p>`;
+  }else{
+    const p=rs[cr-1],l=p[L],m=p[cc],r=p[Rn],idx=(l<<2)|(m<<1)|r,bit=(sr>>idx)&1;
+    const rand=cc===0?' Cel 1 heeft links geen buur; de rand loopt rond, dus cel 9 telt als linkerbuur.':cc===W-1?' Cel 9 heeft rechts geen buur; de rand loopt rond, dus cel 1 telt als rechterbuur.':'';
+    t=`<p>Rij ${cr+1}, cel ${cc+1} kijkt naar rij ${cr}, cellen ${L+1}, ${cc+1} en ${Rn+1}.${rand}</p>
+<p>Die cellen zijn ${l}, ${m} en ${r}: buurt <b>${l}${m}${r}</b>. Binair is dat het getal <b>${idx}</b>.</p>
+<p>Bit ${idx} van regel ${sr}:</p>
+<div class="bits">${[...bin(sr)].map((d,i)=>`<span${7-i===idx?' class="use"':''}>${d}<small>bit ${7-i}</small></span>`).join('')}</div>
+<p class="big">Bit ${idx} is ${bit}, dus cel ${cc+1} ${bit?'leeft':'is dood'}.</p>`;
+    if(step===TOT)t+=`<p>Alle rijen zijn berekend. Zo gaat het door, rij na rij, ook in het grote raster.</p>`;
+  }
+  $('why').innerHTML=t;
+  $('w-prev').disabled=step===0;$('w-next').disabled=$('w-row').disabled=step===TOT;
+  $('w-big').textContent=`Bekijk regel ${sr} in het grote raster`;
+  for(const b of $('wr-pre').children)b.setAttribute('aria-pressed',+b.dataset.r===sr);
+}
+$('wr-pre').innerHTML=[90,30,1].map(r=>`<button data-r="${r}">${r}</button>`).join(' ');
+$('wr-pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sr=+b.dataset.r;$('wr-r').value=sr;step=0;render()}});
+$('wr-r').addEventListener('input',()=>{const v=+$('wr-r').value;if(Number.isInteger(v)&&v>=0&&v<=255){sr=v;step=0;render()}});
+$('wr-r').addEventListener('blur',()=>{$('wr-r').value=sr});
+$('w-next').addEventListener('click',()=>{if(step<TOT){step++;render()}});
+$('w-prev').addEventListener('click',()=>{if(step>0){step--;render()}});
+$('w-row').addEventListener('click',()=>{step=Math.min(TOT,step===0?W:Math.ceil(step/W)*W+(step%W===0?W:0));render()});
+$('w-reset').addEventListener('click',()=>{step=0;render()});
+$('w-big').addEventListener('click',()=>{const r=$('r');r.value=sr;r.dispatchEvent(new Event('input'));r.scrollIntoView({behavior:'smooth',block:'center'})});
+$('uitleg').addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('w-next').click();if(e.key==='ArrowLeft')$('w-prev').click()});
+render();
+}
+</script>
+
 <section class="band more">
   <div class="cols">
     <div>
