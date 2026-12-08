@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cellulaire automaat</title>
+<meta name="description" content="Elementaire cellulaire automaat: kies een regel van 0 tot 255 en zie het patroon generatie na generatie groeien. Gratis, zonder account.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b5fae%27/%3E%3Cpath fill=%27white%27 d=%27M28 12h8v8h-8zM20 20h8v8h-8zM36 20h8v8h-8zM12 28h8v8h-8zM44 28h8v8h-8zM20 36h8v8h-8zM36 36h8v8h-8zM28 44h8v8h-8z%27/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/lexend-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/lexend-latin-700-normal.woff2) format("woff2")}
+:root{--bg:#fff;--ink:#14202b;--mut:#4a5866;--line:#d3dde7;--paper:#fbfdff;--grid:#e8eff6;--hd:#1b5fae;--acc:#1b5fae;--r1:#d9271c;--r2:#c25f00;--r3:#0a8592;--img:#6b3fd4;--glass:#7eaed6;--hl:#fff2ad;--ok:#137a46;--bad:#c42a20;--ok-bg:#e3f2ea;--bad-bg:#fae6e4;--warn-bg:#fbeedd;--acc-bg:#e8f0f9}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1318);--ink:light-dark(#14202b,#e9eef3);--mut:light-dark(#4a5866,#a3b1be);--line:light-dark(#d3dde7,#2a3642);--paper:light-dark(#fbfdff,#111a22);--grid:light-dark(#e8eff6,#18232d);--hd:light-dark(#1b5fae,#143c69);--acc:light-dark(#1b5fae,#86bbf5);--r1:light-dark(#d9271c,#ff5d4f);--r2:light-dark(#c25f00,#ffb24a);--r3:light-dark(#0a8592,#40cfdb);--img:light-dark(#6b3fd4,#b49cfc);--glass:light-dark(#7eaed6,#5d93c4);--hl:light-dark(#fff2ad,#3a3313);--ok:light-dark(#137a46,#5fd394);--bad:light-dark(#c42a20,#ff7b70)}}
+:root{--mute:var(--mut);--cell:var(--ink);--soft:var(--grid);--acc:var(--r1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--r2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.hd{background:var(--hd);color:#fff}.hd .band{padding-bottom:clamp(20px,3vw,32px)}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.home{display:inline-block;color:#dce8f6;text-decoration:none;font-size:14px;font-weight:500;margin-bottom:10px}.home:hover{color:#fff;text-decoration:underline}
+.lede{margin:10px 0 0;color:#dce8f6;max-width:60ch}
+.rule{display:flex;align-items:center;gap:12px}
+.rule label{font-weight:600}
+.rule input{color:var(--ink);width:5.2em;height:52px;padding:0 10px;border:2px solid #fff;border-radius:6px;background:var(--bg);font-size:28px;font-weight:800;text-align:right}
+.step{width:44px;height:52px;border:2px solid rgba(255,255,255,.5);border-radius:6px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;font-weight:700}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.presets button{min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:transparent;color:#fff;cursor:pointer}
+.presets button[aria-pressed=true]{background:#fff;color:#14202b;border-color:#fff}
+</style>
+<header class="hd"><div class="band">
+  <a class="home" href="../">← Alle oefeningen</a>
+  <div class="top">
+    <div>
+      <h1>Elementaire cellulaire automaat</h1>
+      <p class="lede">Elke cel kijkt naar zichzelf en zijn twee buren. Die drie bits vormen een getal 0 tot 7, en bit nummer zoveel van de regel bepaalt of de cel in de volgende rij leeft.</p>
+    </div>
+    <div class="rule">
+      <label for="r">Regel</label>
+      <button class="step" id="dn" aria-label="Regel min één">−</button>
+      <input id="r" type="number" min="0" max="255" value="30" inputmode="numeric">
+      <button class="step" id="up" aria-label="Regel plus één">+</button>
+    </div>
+  </div>
+  <div class="presets" id="pre"></div>
+</div></header>
+
+<style>
+.key{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:8px 0 0}
+.pat{border:1px solid var(--line);border-radius:8px;padding:10px 6px 8px;background:var(--bg);cursor:pointer;display:grid;justify-items:center;gap:6px}
+.pat:hover{border-color:var(--mute)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:min(66px,100%)}
+.c{aspect-ratio:1;border:1px solid var(--ink);background:var(--bg)}
+.c.on{background:var(--cell)}
+.out{width:calc(min(66px,100%) / 3);aspect-ratio:1;border:2px solid var(--acc);background:var(--bg)}
+.out.on{background:var(--acc)}
+.idx{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bin{margin-top:10px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bin b{color:var(--acc);letter-spacing:.08em}
+@media(max-width:600px){.key{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="band" style="padding-bottom:8px">
+  <div class="key" id="key" aria-label="Regeltabel: klik een patroon om de uitkomst om te zetten"></div>
+  <div class="bin" id="bin"></div>
+</section>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-bottom:14px}
+.ctl label{display:flex;align-items:center;gap:8px}
+.ctl input[type=range]{width:180px;accent-color:var(--acc)}
+.ctl select{height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px}
+.ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.num{font-variant-numeric:tabular-nums;font-weight:700;min-width:2.5ch;display:inline-block;text-align:right}
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--hd);color:#fff;font-weight:700;cursor:pointer}
+.grid{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:clamp(8px,1.5vw,16px);overflow:auto;max-height:78vh}
+canvas{display:block;margin:0 auto;image-rendering:pixelated}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+</style>
+<section class="band" style="padding-top:20px">
+  <div class="ctl">
+    <label for="g">Generaties <input id="g" type="range" min="8" max="200" value="32"> <span class="num" id="gv">32</span></label>
+    <label for="st">Start <select id="st"><option value="one">Eén cel in het midden</option><option value="rnd">Willekeurig</option></select></label>
+    <label for="wr"><input id="wr" type="checkbox" checked> Randen lopen rond</label>
+    <button class="btn" id="re">Opnieuw willekeurig</button>
+  </div>
+  <div class="grid"><canvas id="cv" role="img" aria-label="Patroon van de automaat"></canvas></div>
+  <div class="meta" id="meta"></div>
+</section>
+
+<style>
+.more{border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px 48px}
+h2{font-size:22px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+.more p{margin:0 0 10px;max-width:65ch}
+pre{background:var(--soft);border-radius:6px;padding:12px 14px;font-size:14px;overflow-x:auto;margin:0}
+</style>
+<section class="band more">
+  <div class="cols">
+    <div>
+      <h2>Zo werkt de regel</h2>
+      <p>De buurt <code>links, midden, rechts</code> wordt gelezen als binair getal: <code>index = (links&lt;&lt;2) | (midden&lt;&lt;1) | rechts</code>. De nieuwe waarde is <code>(regel &gt;&gt; index) &amp; 1</code>. Daarmee codeert elk getal van 0 tot 255 een eigen automaat: 256 regels in totaal.</p>
+      <p>Regel 30 levert chaos uit één cel, regel 90 een Sierpiński-driehoek, regel 110 is Turing-volledig en regel 184 gedraagt zich als verkeer.</p>
+    </div>
+    <div>
+      <h2>Verder lezen</h2>
+      <p><a href="https://nl.wikipedia.org/wiki/Cellulaire_automaat">Cellulaire automaat op Wikipedia (Nederlands)</a></p>
+      <p><a href="https://en.wikipedia.org/wiki/Elementary_cellular_automaton">Elementary cellular automaton op Wikipedia (Engels)</a></p>
+      <p><a href="https://en.wikipedia.org/wiki/Rule_30">Rule 30</a> · <a href="https://en.wikipedia.org/wiki/Rule_90">Rule 90</a> · <a href="https://en.wikipedia.org/wiki/Rule_110">Rule 110</a> · <a href="https://en.wikipedia.org/wiki/Rule_184">Rule 184</a></p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const P=[[30,'Chaos'],[90,'Sierpiński'],[110,'Turing-volledig'],[184,'Verkeer'],[45,'Asymmetrisch'],[73,'Strepen'],[150,'XOR-driehoek'],[60,'Pascal mod 2']];
+let rule=30,seed=1;
+try{const s=JSON.parse(localStorage.getItem('ca-state')||'null');if(s){rule=s.r|0;$('g').value=s.g;$('st').value=s.s;$('wr').checked=s.w}}catch(e){}
+
+$('pre').innerHTML=P.map(([r,n])=>`<button data-r="${r}">${r} · ${n}</button>`).join('');
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setRule(+b.dataset.r)});
+$('key').addEventListener('click',e=>{const p=e.target.closest('.pat');if(p)setRule(rule^(1<<+p.dataset.i))});
+$('r').addEventListener('input',()=>{const v=+$('r').value;if(Number.isInteger(v)&&v>=0&&v<=255)setRule(v,true)});
+$('r').addEventListener('blur',()=>{$('r').value=rule});
+$('up').addEventListener('click',()=>setRule((rule+1)&255));
+$('dn').addEventListener('click',()=>setRule((rule+255)&255));
+$('g').addEventListener('input',draw);
+$('st').addEventListener('change',draw);
+$('wr').addEventListener('change',draw);
+$('re').addEventListener('click',()=>{seed=(Math.random()*1e9)|0;$('st').value='rnd';draw()});
+
+function setRule(r,typing){rule=r;if(!typing)$('r').value=r;draw()}
+
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+function key(){
+  let h='';
+  for(let i=7;i>=0;i--){
+    const on=(rule>>i)&1,b=[(i>>2)&1,(i>>1)&1,i&1];
+    h+=`<button class="pat" data-i="${i}" aria-label="Buurt ${b.join('')} geeft ${on}"><span class="tri">${b.map(x=>`<span class="c${x?' on':''}"></span>`).join('')}</span><span class="out${on?' on':''}"></span><span class="idx">${b.join('')} → ${on}</span></button>`;
+  }
+  $('key').innerHTML=h;
+  $('bin').innerHTML=`Regel ${rule} in binair, bit 7 tot 0: <b>${rule.toString(2).padStart(8,'0')}</b>`;
+  for(const b of $('pre').children)b.setAttribute('aria-pressed',+b.dataset.r===rule);
+}
+
+function run(gens,wrap,start){
+  const w=gens*2+1;let row=new Uint8Array(w);
+  if(start==='one')row[gens]=1;else{const r=rng(seed);for(let i=0;i<w;i++)row[i]=r()<.5?1:0}
+  const rows=[row];
+  for(let g=0;g<gens;g++){
+    const nx=new Uint8Array(w);
+    for(let i=0;i<w;i++){
+      const l=i>0?row[i-1]:(wrap?row[w-1]:0),m=row[i],r=i<w-1?row[i+1]:(wrap?row[0]:0);
+      nx[i]=(rule>>((l<<2)|(m<<1)|r))&1;
+    }
+    rows.push(row=nx);
+  }
+  return {w,rows};
+}
+
+const cv=$('cv'),ctx=cv.getContext('2d');
+function draw(){
+  key();
+  const gens=+$('g').value,wrap=$('wr').checked,start=$('st').value;
+  $('gv').textContent=gens;
+  const {w,rows}=run(gens,wrap,start);
+  const avail=cv.parentElement.clientWidth-32;
+  const s=Math.max(2,Math.min(18,Math.floor(avail/w)));
+  const dpr=window.devicePixelRatio||1;
+  cv.width=w*s*dpr;cv.height=rows.length*s*dpr;
+  cv.style.width=w*s+'px';cv.style.height=rows.length*s+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cs=getComputedStyle(document.body);
+  ctx.fillStyle=cs.backgroundColor;ctx.fillRect(0,0,w*s,rows.length*s);
+  ctx.fillStyle=cs.color;
+  const gap=s>=6?1:0;
+  let alive=0;
+  rows.forEach((row,y)=>{for(let x=0;x<w;x++)if(row[x]){alive++;ctx.fillRect(x*s,y*s,s-gap,s-gap)}});
+  $('meta').textContent=`${w} cellen breed, ${rows.length} rijen (start plus ${gens} generaties), ${alive} levende cellen.`;
+  try{localStorage.setItem('ca-state',JSON.stringify({r:rule,g:gens,s:start,w:wrap}))}catch(e){}
+}
+const ro=new ResizeObserver(()=>draw());ro.observe(cv.parentElement);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+$('r').value=rule;draw();
+}
+</script>
+</body>
+</html>
